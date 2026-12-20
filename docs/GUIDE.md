@@ -1,5 +1,7 @@
 # Complete guide to building Antigravity animated themes
 
+English | [中文](GUIDE.zh-CN.md)
+
 This guide explains how Antigravity loads UI theme plugins, documents the platform limits, and gives repeatable steps to build SVG animations, dual-layer `chatColumn` rails, and `<= 4 MiB` Animated WebP wallpapers.
 
 ## How Antigravity themes work

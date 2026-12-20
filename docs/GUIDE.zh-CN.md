@@ -1,0 +1,184 @@
+# Antigravity 动态主题完整制作指南
+
+[English](GUIDE.md) | 中文
+
+这份指南介绍 Google Antigravity 如何加载 UI 主题插件、平台硬性边界，以及可复现地制作纯 SVG 动画、`chatColumn` 不变形双轨、静态省电预设和 `<= 4 MiB` Animated WebP 动态壁纸的完整步骤。
+
+## Antigravity 主题的工作原理
+
+Antigravity 从全局插件目录自动发现主题插件：macOS / Linux 为 `~/.gemini/config/plugins/<dir>/`，Windows 为 `%USERPROFILE%\.gemini\config\plugins\<dir>\`。一个主题插件由三部分组成：
+
+1. `plugin.json`：插件清单文件。Antigravity 会忽略未知顶层字段，因此**不要**使用 VS Code 的 `package.json`。
+2. `themes/<id>.json`：最多注册 32 套 JSONC 预设（单个文件 `<= 64 KiB`），包含 `id`、`label`、`mode`、`seeds`、`syntax` 和 `wallpapers`。
+3. `assets/`：存放图标与壁纸文件，使用相对路径引用且必须位于插件目录内部。
+
+### 平台硬性边界
+
+Antigravity 将壁纸渲染在被动的 `<img>` 元素中，设计效果前请先了解这些限制：
+
+- 壁纸内**不执行任何 JavaScript**，无法响应打字、悬停、思考状态或工具调用事件。
+- 主题插件不能任意修改应用 DOM 组件样式、给真实输入框加霓虹边框或播放音频。
+- `wallpapers.home` 底部带有固定渐隐遮罩（过渡到 `seeds.background`）：`0%–12%` 为 `100%`，`35%` 为 `60%`，`55%` 为 `25%`，`72%` 为 `7%`，`85%–100%` 为 `0%`。请将人物、频谱与徽章尽量放在画面上半区 `65%` 内。
+- SVG 壁纸必须 `<= 512 KiB`，为合法 UTF-8 XML，根节点声明 `<svg xmlns="http://www.w3.org/2000/svg">`，禁止 `<!DOCTYPE>` 子集和任何外部资源链接（通过 `<img src="data:image/svg+xml,...">` 渲染）。
+- 位图壁纸（`.webp`、`.png`、`.jpg`、`.jpeg`）必须 `<= 4 MiB`；支持动态 `.webp`，**不支持 `.gif`**。
+- 聊天区壁纸位于正文与半透明代码块下方，请保持中央阅读区干净透明，角落立绘不透明度控制在 `15%–25%`。
+
+### 如何选择 SVG 与 Animated WebP
+
+需要锐利几何线条、极小体积（`2–180 KiB`）以及原生 `prefers-reduced-motion: reduce` 控制时用 SVG；需要人物眨眼、咖啡热气、飘发、多层发光与烟花等有机逐帧动画时用 Animated WebP（上限 `4 MiB`）。
+
+| 能力 | 安全模式 SVG | Animated WebP |
+| --- | --- | --- |
+| 最大体积 | `512 KiB` | `4 MiB` |
+| 眨眼/飘发等逐帧动作 | 静态 PNG 难以实现 | 原生逐帧动画 |
+| 光晕与高密度粒子 | 受限（避免重滤镜） | 完整光栅表现 |
+| 锐利 3D 矢量线与边轨 | 原生矢量 | 光栅化 |
+| `prefers-reduced-motion` 控制 | 原生 CSS 媒体查询 | 不受 WebP 内 CSS 控制 |
+
+本仓库混合使用两种格式：`03a`、`03b`、`04` 首页用 `1280×720` Animated WebP，同时配了单帧 `-static` 静态省电预设；`01`、`02` 首页用纯 SVG 动画；全部预设的 `chat` 与 `chatColumn` 均使用轻量 SVG。
+
+## 纯 SVG 特效的安全写法
+
+Chromium 会在 `<img src="data:image/svg+xml,...">` 中执行声明式 CSS 与 SMIL 动画，遵循以下规则可避免静默失效：
+
+1. 位图素材只在 `<defs>` 内以 `data:image/webp;base64,...` 内嵌一次，复用时用 `<use href="#id"/>`（不要重复内嵌，不要用 `xlink:href`）。
+2. 单个 SVG 图形（星星、频谱条、圆盘）加上 `transform-box: fill-box; transform-origin: center;`；全局圆环使用显式用户坐标（如 `transform-origin: 1420px 385px;`）。
+3. 避免对 `feGaussianBlur` 做动画以免拉高 GPU 占用；改用多层半透明描边、径向渐变与动画 `<mask>` 扫光。
+4. 用 CSS 3D 变换实现倾斜星轨圆环：
+
+```css
+@keyframes holo-3d-gyro {
+  from { transform: perspective(900px) rotateX(62deg) rotateY(22deg) rotateZ(0deg); }
+  to { transform: perspective(900px) rotateX(62deg) rotateY(22deg) rotateZ(360deg); }
+}
+```
+
+5. 用 `stroke-dashoffset` 搭配 `stroke-dasharray` 制作电路脉冲与星座流光。
+6. 把所有 SMIL `<animateMotion>` 包裹在 `<g class="smil-live">` 内，因为 `@media (prefers-reduced-motion: reduce)` 不会自动暂停 SMIL 时间轴：
+
+```css
+.smil-static { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .smil-live { display: none; }
+  .smil-static { opacity: 0.85; }
+}
+```
+
+7. 凡是作用在纯垂直或纯水平 `<line>` 上的 `<linearGradient>`，务必设置 `gradientUnits="userSpaceOnUse"` 并给出显式坐标；否则默认 `objectBoundingBox` 会因零宽/零高而退化，导致线条不可见。
+
+## 如何制作不变形的 `chatColumn` 双轨
+
+Antigravity 将 `wallpapers.chatColumn` 贴合阅读列两侧（比正文左右各宽 `3rem`），并以 `object-fit: fill` 拉伸渲染 SVG。若根节点使用单一 `viewBox`，宽屏会横向拉扁、窄屏会裁切。
+
+做法是**根节点不写 `viewBox`**，改为内部嵌套两条窄条 `<svg>` 分别锚定左右边缘：
+
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 48 1000" preserveAspectRatio="xMinYMid meet">
+    <!-- 左轨元素放在 x=0..48 内 -->
+  </svg>
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 48 1000" preserveAspectRatio="xMaxYMid meet">
+    <!-- 右轨元素放在 x=0..48 内 -->
+  </svg>
+</svg>
+```
+
+在 `900×500` 宽窗口下每侧轨道缩至约 `24px`，在 `450×800` 窄窗口下约为 `38.4px`，均停留在最外侧边距内不干扰正文。
+
+## 将视频转为 `<= 4 MiB` Animated WebP
+
+### 准备干净的源视频
+
+用 AI 视频工具（如 Veo、Runway、Kling）生成素材时，建议指定：固定机位、纯深色（`#0B0E1A`）或浅晴空（`#F7F9FE`）背景、无 UI 控件、无字幕文字，且主体动作保持在画面上半区 `65%` 内。如果源视频自带模拟界面边框，先记下干净区域的像素裁剪坐标。
+
+### 选择循环模式
+
+- `--loop-mode pingpong`：适合眨眼、轻微晃动、云层飘动等可逆往返动作（如 `03a-day-terrace-home.webp`）。
+- `--loop-mode xfade`：适合热气上升、花瓣飘落、烟花扩散等单向动作（如 `03b-night-observatory-home.webp` 与 `04-overclock-home.webp`，避免热气倒流）。
+
+### 运行 `scripts/video_to_webp.py`
+
+先安装支持 `libwebp_anim` 的 `ffmpeg`，用 `ffmpeg -encoders | grep libwebp_anim` 确认可用。
+
+```bash
+python3 scripts/video_to_webp.py \
+  --input source.mp4 \
+  --output assets/custom-night-home.webp \
+  --bg "#0B0E1A" \
+  --canvas 1280x720 \
+  --crop 1015:459:265:76 \
+  --place 265:0 \
+  --feather 155:0:36:120 \
+  --start 5.5 \
+  --end 9.85 \
+  --loop-mode xfade \
+  --fade 0.85 \
+  --max-mb 3.85
+```
+
+脚本仅用 Python 标准库（`struct`、`zlib`）生成余弦羽化灰度遮罩，叠加到目标底色画布上，并按 `1280×720@16fps q=76` 到 `960×540@10fps q=56` 阶梯降档，直到文件体积小于 `--max-mb`。
+
+## 从源码重新生成全套产物
+
+本仓库全部构建脚本均位于 `scripts/`，不含任何个人本机路径（外部工具统一从 `PATH` 查找）：
+
+1. **重建 4 等分 Q 版 sprite sheet**（需 `ffmpeg`）：
+
+```bash
+python3 scripts/rebuild_chibi_sheet.py
+```
+
+2. **用自备源视频重建 3 张 Animated WebP 首页**（原始视频未随仓库分发；需支持 `libwebp_anim` 的 `ffmpeg` 与 `webpmux`）：
+
+```bash
+python3 scripts/build_video_wallpapers.py \
+  --day-night-video path/to/day-night.mp4 \
+  --overclock-video path/to/overclock.mp4 \
+  --out-dir assets
+```
+
+3. **重建全部 SVG、3 张单帧静态 WebP 与 8 套主题 JSON**（需 `cwebp` 与 `webpmux`）：
+
+```bash
+python3 scripts/build_theme.py
+```
+
+4. **构建确定性纯净运行时 Release ZIP**（不含源 PNG、`docs/`、`scripts/`）：
+
+```bash
+python3 scripts/build_release.py --write-sha-file
+```
+
+### 为 Animated WebP 提供静态省电预设
+
+因为 `@media (prefers-reduced-motion: reduce)` 无法暂停 `<img>` 里的 Animated WebP 播放，`scripts/build_theme.py` 会通过 `webpmux -get frame 1` 提取每张动态壁纸的第 1 帧作为轻量静态 WebP（`13–20 KiB`），并注册成对的 `-static` 预设，同时复用相同的 `prefers-reduced-motion` 聊天区 SVG。
+
+## 校验与排错
+
+### 运行本地校验脚本
+
+```bash
+python3 scripts/validate_plugin.py
+agy plugin validate --strict .
+```
+
+`validate_plugin.py` 会检查 `plugin.json` 字段、主题 JSON 大小（`<= 64 KiB`）、WCAG AA 对比度（`>= 4.5:1`）、壁纸路径安全边界、SVG XML 与 `prefers-reduced-motion`、`.smil-live` 包裹、WebP `<= 4 MiB` 限制以及 `Loop Count: 0`（需 `webpmux`）。
+
+### 查询本机插件实时注册状态（macOS / Linux）
+
+```bash
+: "${ANTIGRAVITY_LS_ADDRESS:=localhost:5387}"
+curl -sS -X POST "http://${ANTIGRAVITY_LS_ADDRESS}/exa.language_server_pb.LanguageServerService/GetAllPlugins" \
+  -H "Content-Type: application/json" \
+  -H "x-codeium-csrf-token: ${ANTIGRAVITY_CSRF_TOKEN}" \
+  -d '{}' | jq '[.plugins[]? | select(.path | endswith("/antigravity-gemini-chan-universe")) | {name, version, disabled: (.disabled // false), themeCount: (.themes | length)}]'
+```
+
+### 常见问题
+
+- **插件列表里没有出现**：确认清单文件名为 `plugin.json`（不是 `package.json`），运行 `python3 scripts/validate_plugin.py` 确认无报错，并在 UI 缓存未刷新时重启 Antigravity。
+- **SVG 壁纸变空白或回退**：检查文件是否 `<= 512 KiB`、根节点是否声明 `xmlns="http://www.w3.org/2000/svg"`、是否混入外部 URL 或 `<!DOCTYPE>`。
+- **垂直/水平渐变线消失**：为 `<linearGradient>` 加上 `gradientUnits="userSpaceOnUse"` 和显式坐标。
+- **`chatColumn` 被拉伸压到正文上**：移除根节点 `viewBox`，改为嵌套 `xMinYMid meet` 和 `xMaxYMid meet` 左右双轨 `<svg>`。
+- **首页下半部分变暗**：这是 Antigravity 首页内置的 `72%–100%` 渐隐遮罩，将主体上移到画面上 `65%` 即可。
+- **Animated WebP 不显示**：确认文件 `<= 4 MiB` 且文件头为 `RIFF....WEBP`（不要使用 `.gif`）。
