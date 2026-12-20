@@ -1,0 +1,75 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify tag matches plugin.json version
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          from pathlib import Path
+          tag = os.environ["GITHUB_REF_NAME"]
+          ver = json.loads(Path("plugin.json").read_text(encoding="utf-8"))["version"]
+          assert tag == f"v{ver}", f"Tag '{tag}' does not match plugin.json version 'v{ver}'"
+          print(f"OK tag matches version: {tag}")
+          EOF
+
+      - name: Validate plugin before releasing
+        run: python3 scripts/validate_plugin.py
+
+      - name: Build deterministic release ZIP and SHA-256
+        run: python3 scripts/build_release.py --out-dir dist --write-sha-file
+
+      - name: Verify marketplace.json SHA-256 if present
+        run: |
+          python3 - <<'EOF'
+          import json
+          from pathlib import Path
+          mp_path = Path("marketplace/marketplace.json")
+          if not mp_path.is_file():
+              print("No marketplace/marketplace.json found; skipping")
+              raise SystemExit(0)
+          manifest = json.loads(Path("plugin.json").read_text(encoding="utf-8"))
+          sha_file = Path("dist") / f"{manifest['name']}-v{manifest['version']}.zip.sha256"
+          built_sha = sha_file.read_text(encoding="utf-8").split()[0]
+          mp = json.loads(mp_path.read_text(encoding="utf-8"))
+          mp_sha = mp["plugins"][0]["source"]["sha256"]
+          assert mp_sha == built_sha, f"marketplace sha256 {mp_sha} != built zip {built_sha}"
+          print(f"OK marketplace.json sha256 matches built ZIP: {built_sha}")
+          EOF
+
+      - name: Extract release notes from CHANGELOG.md
+        run: |
+          python3 - <<'EOF'
+          import json, re
+          from pathlib import Path
+          ver = json.loads(Path("plugin.json").read_text(encoding="utf-8"))["version"]
+          text = Path("CHANGELOG.md").read_text(encoding="utf-8")
+          m = re.search(rf"^## \[{re.escape(ver)}\][^\n]*\n(.*?)(?=^## \[|\Z)", text, re.S | re.M)
+          assert m, f"Section ## [{ver}] not found in CHANGELOG.md"
+          notes = m.group(1).strip() + "\n"
+          Path("dist/RELEASE_NOTES.md").write_text(notes, encoding="utf-8")
+          print(notes)
+          EOF
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          body_path: dist/RELEASE_NOTES.md
+          files: |
+            dist/*.zip
+            dist/*.zip.sha256

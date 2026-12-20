@@ -1,0 +1,145 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate plugin schema, SVGs, WebPs, and WCAG AA contrast
+        run: python3 scripts/validate_plugin.py
+
+      - name: Compile-check Python scripts
+        run: python3 -m py_compile scripts/*.py
+
+      - name: Syntax-check install.sh
+        run: bash -n install.sh
+
+      - name: Check install.ps1 is pure ASCII (PowerShell 5.1 safe)
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+          data = Path("install.ps1").read_bytes()
+          bad = [b for b in data if b > 127]
+          assert not bad, f"install.ps1 contains {len(bad)} non-ASCII bytes"
+          print(f"OK install.ps1 pure ASCII ({len(data)} bytes)")
+          EOF
+
+      - name: Check CHANGELOG contains plugin.json version
+        run: |
+          python3 - <<'EOF'
+          import json
+          from pathlib import Path
+          ver = json.loads(Path("plugin.json").read_text(encoding="utf-8"))["version"]
+          cl = Path("CHANGELOG.md").read_text(encoding="utf-8")
+          assert f"## [{ver}]" in cl, f"CHANGELOG.md missing heading '## [{ver}]'"
+          print(f"OK CHANGELOG.md contains ## [{ver}]")
+          EOF
+
+      - name: Check no leaked local absolute paths
+        run: |
+          if git grep -nE '/Users/|\.user_uploaded|C:\\Users\\[A-Za-z]' -- ':!assets' ':!.github/workflows/ci.yml'; then
+            echo "ERROR: local path leaked in tracked files" >&2
+            exit 1
+          fi
+          echo "OK no leaked local paths"
+
+      - name: Verify deterministic release ZIP build
+        run: |
+          d1="$(mktemp -d)"
+          d2="$(mktemp -d)"
+          s1="$(python3 scripts/build_release.py --out-dir "$d1" --sha-only)"
+          s2="$(python3 scripts/build_release.py --out-dir "$d2" --sha-only)"
+          echo "sha1=$s1"
+          echo "sha2=$s2"
+          test "$s1" = "$s2"
+          echo "OK deterministic ZIP build verified"
+
+  install-unix:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test install, reinstall version reporting, and uninstall
+        run: |
+          set -euo pipefail
+          TEST_HOME="$(mktemp -d)"
+          trap 'rm -rf "$TEST_HOME"' EXIT
+          TARGET="$TEST_HOME/.gemini/config/plugins/antigravity-gemini-chan-universe"
+
+          out1="$(HOME="$TEST_HOME" bash install.sh)"
+          echo "$out1"
+          echo "$out1" | grep -q "已安装 v"
+
+          out2="$(HOME="$TEST_HOME" bash install.sh)"
+          echo "$out2"
+          echo "$out2" | grep -q "已从 v"
+
+          entries="$(ls -1A "$TARGET" | LC_ALL=C sort | tr '\n' ' ')"
+          echo "entries=$entries"
+          test "$entries" = "ASSETS-LICENSE.md LICENSE README.md assets plugin.json themes "
+
+          theme_count="$(ls -1 "$TARGET/themes"/*.json | wc -l | tr -d ' ')"
+          echo "theme_count=$theme_count"
+          test "$theme_count" -eq 8
+
+          HOME="$TEST_HOME" bash install.sh --uninstall
+          test ! -e "$TARGET"
+          HOME="$TEST_HOME" bash install.sh --uninstall
+
+  install-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test install.ps1 under PowerShell 7 (pwsh)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $tmpHome = Join-Path $env:RUNNER_TEMP "agy-test-pwsh"
+          New-Item -ItemType Directory -Force -Path $tmpHome | Out-Null
+          $env:USERPROFILE = $tmpHome
+          $target = Join-Path $tmpHome ".gemini\config\plugins\antigravity-gemini-chan-universe"
+
+          $out1 = (& .\install.ps1) | Out-String
+          Write-Host $out1
+          $out2 = (& .\install.ps1) | Out-String
+          Write-Host $out2
+
+          $expected = @("ASSETS-LICENSE.md", "LICENSE", "README.md", "assets", "plugin.json", "themes")
+          $actual = @(Get-ChildItem -Name $target)
+          $diff = Compare-Object -ReferenceObject $expected -DifferenceObject $actual -CaseSensitive
+          Write-Host "entries=$($actual -join ',')"
+          if ($diff) { throw "Unexpected entries: $($diff | Out-String)" }
+          $count = (Get-ChildItem (Join-Path $target "themes\*.json")).Count
+          if ($count -ne 8) { throw "Expected 8 themes, got $count" }
+
+          & .\install.ps1 -Uninstall
+          if (Test-Path $target) { throw "Uninstall did not remove $target" }
+
+      - name: Test install.ps1 under Windows PowerShell 5.1
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $tmpHome = Join-Path $env:RUNNER_TEMP "agy-test-winps"
+          New-Item -ItemType Directory -Force -Path $tmpHome | Out-Null
+          $env:USERPROFILE = $tmpHome
+          $target = Join-Path $tmpHome ".gemini\config\plugins\antigravity-gemini-chan-universe"
+
+          & .\install.ps1
+          & .\install.ps1
+
+          $count = (Get-ChildItem (Join-Path $target "themes\*.json")).Count
+          if ($count -ne 8) { throw "Expected 8 themes, got $count" }
+
+          & .\install.ps1 -Uninstall
+          if (Test-Path $target) { throw "Uninstall did not remove $target" }
