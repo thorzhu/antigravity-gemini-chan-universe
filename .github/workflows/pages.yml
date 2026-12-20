@@ -34,7 +34,7 @@ jobs:
           cp assets/*.svg assets/*.webp _site/assets/
           touch _site/.nojekyll
           ls -lh _site _site/themes _site/assets
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
