@@ -1,30 +1,103 @@
+param(
+    [switch]$Uninstall,
+    [string]$Ref = $(if ($env:GEMINI_THEME_REF) { $env:GEMINI_THEME_REF } else { "main" })
+)
+
 $ErrorActionPreference = "Stop"
 
-$ScriptDir = $PSScriptRoot
+$RepoSlug = "thorzhu/antigravity-gemini-chan-universe"
 $PluginName = "antigravity-gemini-chan-universe"
-$TargetDir = Join-Path $env:USERPROFILE ".gemini\config\plugins\$PluginName"
+$UserHome = if ($env:USERPROFILE) { $env:USERPROFILE } else { [Environment]::GetFolderPath("UserProfile") }
+$TargetDir = Join-Path $UserHome ".gemini\config\plugins\$PluginName"
 
-New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null
-foreach ($sub in @("assets", "themes")) {
-    $dest = Join-Path $TargetDir $sub
-    if (Test-Path $dest) {
-        Remove-Item -Recurse -Force $dest
+if ($Uninstall) {
+    if (Test-Path $TargetDir) {
+        Remove-Item -Recurse -Force $TargetDir
+        Write-Host "Uninstalled $PluginName ($TargetDir removed)."
+    } else {
+        Write-Host "$PluginName is not installed at $TargetDir."
     }
-    Copy-Item -Recurse (Join-Path $ScriptDir $sub) $dest
+    Write-Host "If this theme is currently active, switch back to Default under Settings > Appearance > Preset."
+    return
 }
 
-Copy-Item -Force (Join-Path $ScriptDir "plugin.json") (Join-Path $TargetDir "plugin.json")
-foreach ($doc in @("README.md", "LICENSE")) {
-    $src = Join-Path $ScriptDir $doc
-    if (Test-Path $src) {
-        Copy-Item -Force $src (Join-Path $TargetDir $doc)
-    }
+function Test-ValidPluginSource {
+    param([string]$Dir)
+    if ([string]::IsNullOrWhiteSpace($Dir)) { return $false }
+    return (
+        (Test-Path (Join-Path $Dir "plugin.json") -PathType Leaf) -and
+        (Test-Path (Join-Path $Dir "assets") -PathType Container) -and
+        (Test-Path (Join-Path $Dir "themes") -PathType Container)
+    )
 }
 
-Write-Host "Installed $PluginName to $TargetDir"
-Write-Host "Next steps in Antigravity:"
-Write-Host "  1. Open Customizations / Plugins -> Gemini-Chan Universe -> Themes."
-Write-Host "  2. Click Apply on any of the 5 presets."
-Write-Host "  3. Open New chat or a conversation to preview Home, Chat, and chatColumn wallpapers."
-Write-Host "  4. Switch presets or revert to Default anytime under Settings > Appearance > Preset."
-Write-Host "  5. If the UI cache has not surfaced the plugin yet, refresh or restart Antigravity."
+$ScriptDir = $PSScriptRoot
+$TmpDir = $null
+
+try {
+    $SrcDir = $null
+    if (Test-ValidPluginSource $ScriptDir) {
+        $SrcDir = $ScriptDir
+        Write-Host "Local repository detected. Installing to $TargetDir ..."
+    } else {
+        [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+        $TmpDir = Join-Path ([IO.Path]::GetTempPath()) ("antigravity-gemini-chan-" + [guid]::NewGuid().ToString("N"))
+        $ZipPath = Join-Path $TmpDir "theme.zip"
+        $ExtractDir = Join-Path $TmpDir "extract"
+        New-Item -ItemType Directory -Force -Path $ExtractDir | Out-Null
+
+        $ZipUrl = "https://github.com/$RepoSlug/archive/$Ref.zip"
+        Write-Host "Downloading $RepoSlug ($Ref) from GitHub ..."
+
+        $Downloaded = $false
+        for ($attempt = 1; $attempt -le 3; $attempt++) {
+            try {
+                Invoke-WebRequest -Uri $ZipUrl -OutFile $ZipPath -UseBasicParsing
+                $Downloaded = $true
+                break
+            } catch {
+                if ($attempt -eq 3) { throw }
+                Start-Sleep -Seconds 2
+            }
+        }
+        if (-not $Downloaded) {
+            throw "Download failed. Check your network or download the ZIP from GitHub manually."
+        }
+
+        Expand-Archive -Path $ZipPath -DestinationPath $ExtractDir -Force
+        $FirstDir = Get-ChildItem -Path $ExtractDir -Directory | Select-Object -First 1
+        if ($null -eq $FirstDir -or -not (Test-ValidPluginSource $FirstDir.FullName)) {
+            throw "Downloaded archive is incomplete (missing plugin.json, assets/, or themes/). Aborted without modifying existing install."
+        }
+        $SrcDir = $FirstDir.FullName
+    }
+
+    New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null
+    foreach ($sub in @("assets", "themes")) {
+        $dest = Join-Path $TargetDir $sub
+        if (Test-Path $dest) {
+            Remove-Item -Recurse -Force $dest
+        }
+        Copy-Item -Recurse (Join-Path $SrcDir $sub) $dest
+    }
+
+    Copy-Item -Force (Join-Path $SrcDir "plugin.json") (Join-Path $TargetDir "plugin.json")
+    foreach ($doc in @("README.md", "LICENSE")) {
+        $src = Join-Path $SrcDir $doc
+        if (Test-Path $src) {
+            Copy-Item -Force $src (Join-Path $TargetDir $doc)
+        }
+    }
+
+    Write-Host ""
+    Write-Host "Installed $PluginName to $TargetDir"
+    Write-Host "Next steps in Antigravity:"
+    Write-Host "  1. Open Customizations / Plugins -> Gemini-Chan Universe -> Themes."
+    Write-Host "  2. Click Apply on any of the 5 presets."
+    Write-Host "  3. Open New chat to preview the Home wallpaper. Switch or revert to Default under Settings > Appearance > Preset."
+    Write-Host "Tip: Refresh or restart Antigravity if the plugin does not appear immediately."
+} finally {
+    if ($TmpDir -and (Test-Path $TmpDir)) {
+        Remove-Item -Recurse -Force $TmpDir
+    }
+}
