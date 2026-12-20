@@ -12,8 +12,12 @@
    ```
    > 注：不同版本的 `cwebp` 编码器可能产生细微的 base64 字节差异；若重新运行后仅 base64 载荷变动且视觉一致，请保留原有已提交 SVG，仅提交你确实修改的文件。
 2. **仅修改单个预设**：也可以直接编辑 `themes/<id>.json`。
-3. **基于视频生成动态壁纸**：使用 `scripts/video_to_webp.py` 将自定义 MP4 裁剪并转换为 `<= 4 MiB` 的无缝循环 Animated WebP（详见 [docs/GUIDE.md](docs/GUIDE.md)）；如需从原始双视频复现当前 3 张动态壁纸，请使用 `scripts/build_video_wallpapers.py --day-night-video <path> --overclock-video <path>`（原始视频未随仓库分发）。
+3. **基于视频生成动态壁纸**：使用 `scripts/video_to_webp.py` 将自定义 MP4 裁剪并转换为 `<= 4 MiB` 的无缝循环 Animated WebP（详见 [中文制作指南](docs/GUIDE.zh-CN.md) 或 [English Guide](docs/GUIDE.md)）；如需从原始双视频复现当前 3 张动态壁纸，请使用 `scripts/build_video_wallpapers.py --day-night-video <path> --overclock-video <path>`（原始视频未随仓库分发）。
 4. **重建 Q 版 sprite sheet**：`python3 scripts/rebuild_chibi_sheet.py`（从 `assets/chibi-frames/*.png` 无损拼接并校验 3 条接缝 `max_alpha == 0`）。
+5. **用本仓库模板开新角色主题**：点击 **Use this template** 后，运行脚手架批量替换插件 ID、作者与仓库地址：
+   ```bash
+   python3 scripts/init_template.py --name my-theme --display-name "My Theme" --author your-handle
+   ```
 
 ## 必须遵守的硬性规则
 

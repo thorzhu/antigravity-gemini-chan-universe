@@ -9,7 +9,7 @@
 
 An open-source animated UI theme plugin for Google Antigravity with **5 animated presets plus 3 static power-saving variants (8 presets total)**, featuring 3 looping video-derived Home wallpapers, 2 full-effect SVG Home wallpapers, and unobstructed, WCAG AA high-contrast Chat views.
 
-> Tested with: Antigravity desktop app `2.42.0` / `agy` CLI `1.5.30`
+> Tested with: Antigravity desktop app `2.42.0` / `agy` CLI `1.5.30` · 🌐 [Try all 8 presets live](https://thorzhu.github.io/antigravity-gemini-chan-universe/) · 📖 [Authoring Guide (EN)](docs/GUIDE.md) / [中文](docs/GUIDE.zh-CN.md)
 
 ## Live previews
 
@@ -145,6 +145,15 @@ python3 scripts/build_video_wallpapers.py \
 
 > `marketplace/marketplace.json` is prepared for future Marketplace submission validation. The `agy` CLI does not currently expose a command to add a custom marketplace directly, so use the install options above.
 
-Read [docs/GUIDE.md](docs/GUIDE.md) for platform boundaries, SVG 3D/SMIL recipes, undistorted `chatColumn` layout, static power-saving presets, and video conversion steps.
+Read [docs/GUIDE.md](docs/GUIDE.md) ([中文版](docs/GUIDE.zh-CN.md)) for platform boundaries, SVG 3D/SMIL recipes, undistorted `chatColumn` layout, static power-saving presets, and video conversion steps.
+
+After clicking **Use this template** to build your own character theme, scaffold plugin IDs and repo links in one command:
+
+```bash
+python3 scripts/init_template.py \
+  --name my-char-theme \
+  --display-name "My Character Theme" \
+  --author your-github-username
+```
 
 </details>

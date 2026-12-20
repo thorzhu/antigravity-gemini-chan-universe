@@ -9,7 +9,7 @@
 
 Google Antigravity 的开源自定义动态主题插件：内置 **5 套动态预设 + 3 套静态省电预设（共 8 套）**，含 3 套会动的视频级首页壁纸与 2 套星轨/剧场动画首页，聊天区护眼、高对比度、不挡代码。
 
-> 已测试版本：Antigravity 桌面端 `2.42.0` / `agy` CLI `1.5.30`
+> 已测试版本：Antigravity 桌面端 `2.42.0` / `agy` CLI `1.5.30` · 🌐 [在线试穿全部 8 套主题](https://thorzhu.github.io/antigravity-gemini-chan-universe/) · 📖 [中文制作指南](docs/GUIDE.zh-CN.md)
 
 ## 效果预览
 
@@ -212,17 +212,23 @@ antigravity-gemini-chan-universe/
     video_to_webp.py          # General MP4 -> looping <=4 MiB WebP converter
     validate_plugin.py        # Portable schema, SVG, WebP, and WCAG AA validator
     build_release.py          # Deterministic runtime-only release ZIP packager
+    init_template.py          # Scaffold CLI after clicking 'Use this template'
+  site/
+    index.html                # GitHub Pages interactive 8-preset live playground
   marketplace/
     marketplace.json          # Catalog metadata prepared for Marketplace submission
   docs/
-    GUIDE.md                  # Complete Antigravity theme authoring and video pipeline guide
+    GUIDE.md                  # Complete authoring guide (English)
+    GUIDE.zh-CN.md            # Complete authoring guide (Chinese)
     preview-home.png          # 5-preset Home preview sheet
     preview-chat.png          # 5-preset Chat plus chatColumn preview sheet
     preview-webp-frames.png   # Keyframe audit sheet for the 3 Animated WebP assets
     social-preview.png        # 1280x640 GitHub Social Preview image
   .github/
+    dependabot.yml            # Weekly GitHub Actions dependency updates
     workflows/ci.yml          # Linux, macOS, and Windows (pwsh + 5.1) CI
     workflows/release.yml     # Tag-driven GitHub Release publisher
+    workflows/pages.yml       # GitHub Pages deployment for site/
     ISSUE_TEMPLATE/           # Bug and theme request forms
     PULL_REQUEST_TEMPLATE.md  # PR checklist
   install.sh                  # macOS / Linux installer (--ref, --uninstall, version report)
@@ -236,9 +242,17 @@ antigravity-gemini-chan-universe/
   README.md / README.en.md    # Chinese and English READMEs
 ```
 
-### 完整制作指南
+### 完整制作指南与模板二创
 
-查看 [docs/GUIDE.md](docs/GUIDE.md) 了解 Antigravity 主题限制、SVG 3D 与 SMIL 动画写法、`chatColumn` 不变形双轨布局、静态省电预设做法，以及从源码重新生成全套产物的完整步骤。
+- 中文制作指南：[docs/GUIDE.zh-CN.md](docs/GUIDE.zh-CN.md) · English Guide：[docs/GUIDE.md](docs/GUIDE.md)
+- 点击本仓库右上角 **Use this template** 创建自己的角色主题仓库后，可运行一键重命名脚手架：
+
+```bash
+python3 scripts/init_template.py \
+  --name my-char-theme \
+  --display-name "My Character Theme" \
+  --author your-github-username
+```
 
 </details>
 
