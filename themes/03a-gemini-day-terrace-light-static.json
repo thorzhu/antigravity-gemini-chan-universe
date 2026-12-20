@@ -1,0 +1,62 @@
+{
+  "id": "03a-gemini-day-terrace-light-static",
+  "label": "Gemini娘 · 彩虹晴空露台 · 静态省电 (Light)",
+  "mode": "light",
+  "seeds": {
+    "background": "#F7F9FE",
+    "foreground": "#1B223D",
+    "primary": "#4353D6",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#006B8F",
+    "sidebar": "#EEF2FB",
+    "card": "#FFFFFF",
+    "homeGlow": "#7CA2FF38",
+    "border": "#D5DDF0",
+    "cardBorder": "#D5DDF0",
+    "link": "#2855C7",
+    "success": "#0A704E",
+    "warning": "#8F5300",
+    "error": "#C92646",
+    "sidebarStrong": "#E5ECFA",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#A7B6DA",
+    "cardBorderStrong": "#A7B6DA"
+  },
+  "syntax": {
+    "comment": "#5C688A",
+    "punctuation": "#465173",
+    "operator": "#465173",
+    "keyword": "#C2186A",
+    "string": "#8F5300",
+    "attrValue": "#8F5300",
+    "function": "#2855C7",
+    "builtin": "#2855C7",
+    "className": "#7338C2",
+    "variable": "#006B8F",
+    "property": "#006B8F",
+    "attrName": "#006B8F",
+    "number": "#B84414",
+    "constant": "#B84414",
+    "regex": "#0A704E",
+    "inserted": "#0A704E",
+    "tag": "#C92646",
+    "deleted": "#C92646"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/03a-day-terrace-home-static.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/03a-day-terrace-chat.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chatColumn": {
+      "src": "assets/03a-day-terrace-column.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}
