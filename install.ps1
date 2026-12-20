@@ -72,6 +72,22 @@ try {
         $SrcDir = $FirstDir.FullName
     }
 
+    $OldVersion = $null
+    $OldManifest = Join-Path $TargetDir "plugin.json"
+    if (Test-Path $OldManifest -PathType Leaf) {
+        try {
+            $OldVersion = (Get-Content -Raw -Path $OldManifest | ConvertFrom-Json).version
+        } catch {
+            $OldVersion = $null
+        }
+    }
+    $NewVersion = $null
+    try {
+        $NewVersion = (Get-Content -Raw -Path (Join-Path $SrcDir "plugin.json") | ConvertFrom-Json).version
+    } catch {
+        $NewVersion = $null
+    }
+
     New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null
     foreach ($sub in @("assets", "themes")) {
         $dest = Join-Path $TargetDir $sub
@@ -82,7 +98,7 @@ try {
     }
 
     Copy-Item -Force (Join-Path $SrcDir "plugin.json") (Join-Path $TargetDir "plugin.json")
-    foreach ($doc in @("README.md", "LICENSE")) {
+    foreach ($doc in @("README.md", "LICENSE", "ASSETS-LICENSE.md")) {
         $src = Join-Path $SrcDir $doc
         if (Test-Path $src) {
             Copy-Item -Force $src (Join-Path $TargetDir $doc)
@@ -90,7 +106,13 @@ try {
     }
 
     Write-Host ""
-    Write-Host "Installed $PluginName to $TargetDir"
+    if ($OldVersion -and $NewVersion) {
+        Write-Host "Updated $PluginName from v$OldVersion to v$NewVersion at $TargetDir"
+    } elseif ($NewVersion) {
+        Write-Host "Installed $PluginName v$NewVersion to $TargetDir"
+    } else {
+        Write-Host "Installed $PluginName to $TargetDir"
+    }
     Write-Host "Next steps in Antigravity:"
     Write-Host "  1. Open Customizations / Plugins -> Gemini-Chan Universe -> Themes."
     Write-Host "  2. Click Apply on any of the 5 presets."

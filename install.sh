@@ -121,6 +121,16 @@ else
   fi
 fi
 
+read_version() {
+  local manifest="$1"
+  if [ -f "${manifest}" ]; then
+    sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "${manifest}" | head -n 1
+  fi
+}
+
+OLD_VERSION="$(read_version "${TARGET_DIR}/plugin.json" || true)"
+NEW_VERSION="$(read_version "${SRC_DIR}/plugin.json" || true)"
+
 mkdir -p "${TARGET_DIR}"
 rm -rf "${TARGET_DIR}/assets" "${TARGET_DIR}/themes"
 
@@ -134,9 +144,18 @@ fi
 if [ -f "${SRC_DIR}/LICENSE" ]; then
   cp "${SRC_DIR}/LICENSE" "${TARGET_DIR}/LICENSE"
 fi
+if [ -f "${SRC_DIR}/ASSETS-LICENSE.md" ]; then
+  cp "${SRC_DIR}/ASSETS-LICENSE.md" "${TARGET_DIR}/ASSETS-LICENSE.md"
+fi
 
 echo ""
-echo "安装完成：${TARGET_DIR}"
+if [ -n "${OLD_VERSION}" ] && [ -n "${NEW_VERSION}" ]; then
+  echo "已从 v${OLD_VERSION} 更新到 v${NEW_VERSION}：${TARGET_DIR}"
+elif [ -n "${NEW_VERSION}" ]; then
+  echo "已安装 v${NEW_VERSION}：${TARGET_DIR}"
+else
+  echo "安装完成：${TARGET_DIR}"
+fi
 echo "接下来只需 3 步："
 echo "  1. 打开 Antigravity 左侧 Customizations / Plugins（插件）-> Gemini娘 · 全套星穹宇宙。"
 echo "  2. 打开 Themes，选一套喜欢的预设并点击 Apply（应用）。"
