@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 安全漏洞私密报告 (Security Policy)
+    url: https://github.com/thorzhu/antigravity-gemini-chan-universe/security/advisories/new
+    about: 如涉及安装脚本或打包安全问题，请勿公开贴出细节，点击此处私下反馈。

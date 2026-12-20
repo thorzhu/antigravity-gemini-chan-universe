@@ -1,0 +1,32 @@
+name: Theme / Preset Request / 新主题或配色建议
+description: 提议新的预设、配色调整或壁纸素材投稿
+title: "[Theme]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: 主题创意或改进建议
+      placeholder: 描述你想要的视觉风格、深浅色模式、动态效果或配色调整
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 模式
+      options:
+        - Dark（深色）
+        - Light（浅色）
+        - Dark + Light 成对
+    validations:
+      required: true
+  - type: textarea
+    id: assets-license
+    attributes:
+      label: 素材来源与授权确认（如包含图片/视频）
+      placeholder: 例如：纯 SVG 自绘，或作者原创/AI 生成并同意按 CC BY-NC 4.0 分发
+  - type: textarea
+    id: references
+    attributes:
+      label: 参考图或配色（可选）
+      placeholder: 可附上色值、参考链接或草图

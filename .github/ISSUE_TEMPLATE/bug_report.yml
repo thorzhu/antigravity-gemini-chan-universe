@@ -1,0 +1,64 @@
+name: Bug report / 问题反馈
+description: 反馈主题显示异常、安装失败或脚本报错
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: antigravity-version
+    attributes:
+      label: Antigravity 版本
+      description: 桌面端可在「关于 / About」查看；CLI 可运行 `agy --version`
+      placeholder: 例如 Antigravity 2.42.0 / agy 1.5.30
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: 操作系统
+      options:
+        - macOS
+        - Windows 11 / 10 (PowerShell 5.1)
+        - Windows 11 / 10 (PowerShell 7+)
+        - Linux
+    validations:
+      required: true
+  - type: dropdown
+    id: preset
+    attributes:
+      label: 受影响的预设
+      options:
+        - 全部 / 安装阶段
+        - 01-gemini-hologram-dark（全息星穹指挥舱）
+        - 02-gemini-twin-theater-dark（双子剧场微缩生态）
+        - 03a-gemini-day-terrace-light（彩虹晴空露台）
+        - 03a-gemini-day-terrace-light-static（彩虹晴空露台 · 静态省电）
+        - 03b-gemini-night-observatory-dark（星穹观测站）
+        - 03b-gemini-night-observatory-dark-static（星穹观测站 · 静态省电）
+        - 04-gemini-overclock-dark（超频律动舱）
+        - 04-gemini-overclock-dark-static（超频律动舱 · 静态省电）
+    validations:
+      required: true
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: 安装方式
+      options:
+        - AI Agent 一句话安装
+        - curl | bash (install.sh)
+        - irm | iex (install.ps1)
+        - Release 纯净 ZIP 手动解压
+        - git clone / 本地安装
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述与复现步骤
+      placeholder: 请描述发生了什么、预期行为是什么，以及报错输出（注意遮掉个人路径/邮箱）
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: 截图（可选）
+      description: 如有显示问题，请拖入截图（注意遮挡私人对话与本地路径）
