@@ -120,6 +120,41 @@ python3 scripts/video_to_webp.py \
 
 The script generates a grayscale cosine alpha mask with Python stdlib (`struct` and `zlib`), composites the feathered clip onto the target hex canvas, and tries encoding from `1280x720@16fps q=76` down to `960x540@10fps q=56` until the output fits below `--max-mb`.
 
+## Regenerate everything from source
+
+All build scripts used to generate this plugin live in `scripts/` with no hardcoded personal paths (required tools are resolved from `PATH`).
+
+1. **Rebuild the 4-equal-cell chibi sprite sheet** (`assets/chibi-frames/*.png` -> `assets/gemini-chibi-sheet.png`, requires `ffmpeg`):
+
+```bash
+python3 scripts/rebuild_chibi_sheet.py
+```
+
+2. **Rebuild the 3 Animated WebP Home wallpapers** from your own source clips (the original videos are not distributed in this repository; requires `ffmpeg` with `libwebp_anim` and `webpmux`):
+
+```bash
+python3 scripts/build_video_wallpapers.py \
+  --day-night-video path/to/day-night.mp4 \
+  --overclock-video path/to/overclock.mp4 \
+  --out-dir assets
+```
+
+3. **Rebuild all SVGs, 3 static power-saving WebPs, and 8 theme JSONs** (requires `cwebp` and `webpmux`):
+
+```bash
+python3 scripts/build_theme.py
+```
+
+4. **Build the deterministic runtime-only release ZIP** (excludes source PNGs, `docs/`, and `scripts/`):
+
+```bash
+python3 scripts/build_release.py --write-sha-file
+```
+
+### Static power-saving presets for Animated WebP
+
+Because `@media (prefers-reduced-motion: reduce)` does not pause Animated WebP playback inside an `<img>` element, `scripts/build_theme.py` extracts frame 1 of each Animated WebP with `webpmux -get frame 1` into a lightweight still WebP (`13–20 KiB`) and registers a paired `-static` preset that reuses the same reduced-motion `chat` and `chatColumn` SVGs.
+
 ## How to validate and troubleshoot
 
 ### Run the local validator

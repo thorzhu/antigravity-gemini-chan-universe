@@ -1,8 +1,15 @@
 # Gemini娘 · 全套星穹宇宙 (Gemini-Chan Universe)
 
-Google Antigravity 的开源自定义动态主题插件：自带 **5 套可自由切换的配色与动态壁纸**（含 3 套会动的视频级首页壁纸 + 2 套星轨/剧场动画首页），聊天区护眼、高对比度、不挡代码。
+中文 | [English](README.en.md)
 
-*A 5-preset animated UI theme plugin for Google Antigravity with looping dynamic Home wallpapers and clean, high-contrast Chat overlays.*
+[![CI](https://github.com/thorzhu/antigravity-gemini-chan-universe/actions/workflows/ci.yml/badge.svg)](https://github.com/thorzhu/antigravity-gemini-chan-universe/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/thorzhu/antigravity-gemini-chan-universe)](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest)
+[![Code License: MIT](https://img.shields.io/badge/code-MIT-5561E0.svg)](LICENSE)
+[![Assets License: CC BY-NC 4.0](https://img.shields.io/badge/assets-CC%20BY--NC%204.0-FF66A8.svg)](ASSETS-LICENSE.md)
+
+Google Antigravity 的开源自定义动态主题插件：内置 **5 套动态预设 + 3 套静态省电预设（共 8 套）**，含 3 套会动的视频级首页壁纸与 2 套星轨/剧场动画首页，聊天区护眼、高对比度、不挡代码。
+
+> 已测试版本：Antigravity 桌面端 `2.42.0` / `agy` CLI `1.5.30`
 
 ## 效果预览
 
@@ -22,7 +29,7 @@ Google Antigravity 的开源自定义动态主题插件：自带 **5 套可自�
 
 ```text
 请帮我安装 Antigravity 主题插件 https://github.com/thorzhu/antigravity-gemini-chan-universe ：
-按仓库 README 的标准安装指令把插件装好（仅安装 plugin.json、themes/、assets/、README.md、LICENSE），
+按仓库 README 的标准安装指令把插件装好（仅安装 plugin.json、themes/、assets/、README.md、LICENSE、ASSETS-LICENSE.md），
 安装完成后检查文件完整，并告诉我怎么在插件页面点「应用」。
 ```
 
@@ -40,8 +47,8 @@ When installing `https://github.com/thorzhu/antigravity-gemini-chan-universe` fo
      ```powershell
      irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/main/install.ps1 | iex
      ```
-2. If you copy files manually instead of running the script, copy **only** `plugin.json`, `themes/`, `assets/`, `README.md`, and `LICENSE` into `~/.gemini/config/plugins/antigravity-gemini-chan-universe` (Windows: `%USERPROFILE%\.gemini\config\plugins\antigravity-gemini-chan-universe`). Do **not** copy `docs/`, `scripts/`, or `.git/` into the plugin directory.
-3. Verify `plugin.json`, `themes/` (5 `.json` files), and `assets/` exist in the target directory. If `agy` is available, `agy plugin list` should show `antigravity-gemini-chan-universe`.
+2. If copying files manually instead of running the script, copy **only** `plugin.json`, `themes/`, `assets/`, `README.md`, `LICENSE`, and `ASSETS-LICENSE.md` into `~/.gemini/config/plugins/antigravity-gemini-chan-universe` (Windows: `%USERPROFILE%\.gemini\config\plugins\antigravity-gemini-chan-universe`). Do **not** copy `docs/`, `scripts/`, `marketplace/`, or `.git/` into the plugin directory.
+3. Verify `plugin.json`, `themes/` (8 `.json` files), and `assets/` exist in the target directory. If `agy` is available, `agy plugin list` should show `antigravity-gemini-chan-universe`.
 4. Reply with the clickable plugin link `[Gemini娘 · 全套星穹宇宙 (Gemini-Chan Universe)](customization://antigravity-gemini-chan-universe)` and tell the user to open **Themes**, click **Apply** on any preset, and refresh or restart Antigravity if the plugin does not appear immediately.
 
 </details>
@@ -64,6 +71,8 @@ irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/m
 > - macOS / Linux：`curl -fsSL https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/main/install.sh | bash -s -- --uninstall`
 > - Windows PowerShell：`& ([scriptblock]::Create((irm 'https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/main/install.ps1'))) -Uninstall`
 
+> 如需锁定某个发布版本（如 `v0.1.0`），可加 `--ref v0.1.0` 或直接到 [Releases 页面](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest)下载纯净运行时 ZIP。
+
 ## 装完怎么切换主题（3 步）
 
 1. 打开 Antigravity 左侧 **Customizations / Plugins（插件）**，点进 **Gemini娘 · 全套星穹宇宙 (Gemini-Chan Universe)**。
@@ -72,17 +81,20 @@ irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/m
 
 > 如果刚装完插件列表里还没看到，刷新或重启一次 Antigravity 即可。
 
-## 5 套主题一览
+## 8 套主题一览（5 动态 + 3 静态省电）
 
-| 主题名称 | 深/浅色 | 首页动态效果 | 聊天区效果 |
+| 主题名称 | 深/浅色 | 首页效果 | 聊天区效果 |
 | --- | --- | --- | --- |
-| **全息星穹指挥舱** | 深色 | 星轨雷达环、水平扫描线与全息微闪烁 | 右下角半透明圆形通讯小窗 + 两侧星轨细线 |
-| **双子剧场微缩生态** | 深色 | Q 版 Gemini 娘抛星、打字、奔跑、欢呼循环剧场 | 右下角安静打字小人 + 电路微光边轨 |
-| **彩虹晴空露台** | 浅色 | 晴空露台眨眼饮茶动态壁纸 | 右下角低透明度立绘 + 棱镜细光边轨 |
-| **星穹观测站** | 深色 | 咖啡热气与夜空流星动态壁纸 | 右下角低透明度立绘 + 经纬星点边轨 |
-| **超频律动舱** | 深色 | 蓝紫旋涡、烟花与黑胶唱片动态壁纸 | 右下角迷你唱片与 Q 版欢呼 + 律动能量轨 |
+| **全息星穹指挥舱** | 深色 | 星轨雷达环、水平扫描线与全息微闪烁（SVG，跟随减少动画设置） | 右下角半透明圆形通讯小窗 + 两侧星轨细线 |
+| **双子剧场微缩生态** | 深色 | Q 版 Gemini 娘抛星、打字、奔跑、欢呼循环剧场（SVG，跟随减少动画设置） | 右下角安静打字小人 + 电路微光边轨 |
+| **彩虹晴空露台** | 浅色 | 晴空露台眨眼饮茶动态壁纸（Animated WebP） | 右下角低透明度立绘 + 棱镜细光边轨 |
+| **彩虹晴空露台 · 静态省电** | 浅色 | 晴空露台静态帧（`13 KiB`，省电/防晕动） | 同上（SVG 跟随减少动画设置） |
+| **星穹观测站** | 深色 | 咖啡热气与夜空流星动态壁纸（Animated WebP） | 右下角低透明度立绘 + 经纬星点边轨 |
+| **星穹观测站 · 静态省电** | 深色 | 星穹观测站静态帧（`20 KiB`，省电/防晕动） | 同上（SVG 跟随减少动画设置） |
+| **超频律动舱** | 深色 | 蓝紫旋涡、烟花与黑胶唱片动态壁纸（Animated WebP） | 右下角迷你唱片与 Q 版欢呼 + 律动能量轨 |
+| **超频律动舱 · 静态省电** | 深色 | 超频律动舱静态帧（`18 KiB`，省电/防晕动） | 同上（SVG 跟随减少动画设置） |
 
-5 套首页与聊天区总览：
+5 套主视觉首页与聊天区总览：
 
 ![5 套首页总览](docs/preview-home.png)
 
@@ -91,14 +103,32 @@ irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/m
 ## 常见问题
 
 - **为什么不用 `npx` 安装？** `npx` 需要先装 Node.js，很多非开发用户没有这个环境；发一句话给 Antigravity 自动安装或跑一行免依赖脚本，零前置门槛。
-- **怎么更新到最新版本？** 再执行一遍上面的安装命令，或再发一次方式一的提示词给 AI，会自动覆盖更新。
-- **怎么彻底卸载？** 执行上面的卸载命令（或手动删除 `~/.gemini/config/plugins/antigravity-gemini-chan-universe`），再在 **Settings → Appearance → Preset** 切回 `Default`。
-- **网络下载失败怎么办？** 点本页右上角绿色 **Code → Download ZIP** 下载并解压，只把里面的 `plugin.json`、`themes/`、`assets/`、`README.md`、`LICENSE` 五项放进 `~/.gemini/config/plugins/antigravity-gemini-chan-universe`（Windows 路径为 `%USERPROFILE%\.gemini\config\plugins\antigravity-gemini-chan-universe`），然后重启 Antigravity。
+- **一键脚本安全吗？** [install.sh](install.sh) 与 [install.ps1](install.ps1) 完全开源，**仅写入** `~/.gemini/config/plugins/antigravity-gemini-chan-universe`（Windows 为 `%USERPROFILE%\.gemini\config\plugins\antigravity-gemini-chan-universe`），不改系统配置、不收集或上报任何数据；覆盖前会先校验压缩包完整性。详见 [SECURITY.md](SECURITY.md)。
+- **我开启了系统「减少动画」或用笔记本电池模式怎么办？** `01`、`02` 和所有聊天区 SVG 都原生遵循 `prefers-reduced-motion: reduce`；三套动态 WebP 首页不受 CSS 媒体查询控制，因此单独提供了 **「静态省电」** 预设，在 **Themes** 里一键切换即可。
+- **怎么更新到最新版本？** 再执行一遍安装命令（会提示「已从 v旧版本 更新到 v新版本」），或再发一次方式一的提示词给 AI。
+- **怎么彻底卸载？** 执行上面的卸载命令（或手动删除插件目录），再在 **Settings → Appearance → Preset** 切回 `Default`。
+- **网络下载慢或打不开 `raw.githubusercontent.com` 怎么办？** 打开 [Releases 页面](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest)下载**纯净运行时 ZIP**（约 `5.2 MiB`，不含源图和文档），解压到 `~/.gemini/config/plugins/antigravity-gemini-chan-universe`（Windows 为 `%USERPROFILE%\.gemini\config\plugins\antigravity-gemini-chan-universe`），然后重启 Antigravity。
+
+## 版权与免责声明
+
+- **代码、脚本、主题 JSON 与 SVG 结构/动画代码**：使用 [MIT License](LICENSE)。
+- **角色立绘与动态视频素材**（`assets/*.png`、`assets/chibi-frames/*.png`、`assets/*.webp`、SVG 内嵌角色位图及预览图）：使用 [CC BY-NC 4.0](ASSETS-LICENSE.md)（非商业署名共享，署名 `Gemini-Chan Universe by thorzhu`）。
+- 角色立绘与动态视频素材由项目作者创作或使用 AI 工具生成。
+- 本项目为非官方社区/粉丝主题，与 Google 或 Antigravity 官方无关。“Gemini” 与 “Antigravity” 商标归其各自所有者所有。
+
+## 参与贡献
+
+欢迎提 Issue、PR 或点击本仓库的 **Use this template** 把它当作你自己的角色主题模板：
+
+- [参与贡献指南（CONTRIBUTING.md）](CONTRIBUTING.md)
+- [行为准则（CODE_OF_CONDUCT.md）](CODE_OF_CONDUCT.md)
+- [安全策略（SECURITY.md）](SECURITY.md)
+- [更新日志（CHANGELOG.md）](CHANGELOG.md)
 
 <details>
-<summary>🛠️ 开发者与进阶文档（本地安装、配色对比度、目录结构、制作指南）</summary>
+<summary>🛠️ 开发者与进阶文档（源码复现、本地校验、配色对比度、目录结构、制作指南）</summary>
 
-### 本地克隆与官方 CLI 校验
+### 本地克隆、官方 CLI 校验与打包
 
 ```bash
 git clone https://github.com/thorzhu/antigravity-gemini-chan-universe.git
@@ -106,13 +136,20 @@ cd antigravity-gemini-chan-universe
 bash install.sh                              # 或 pwsh -File install.ps1
 python3 scripts/validate_plugin.py           # 校验 schema、SVG、WebP、WCAG AA 对比度
 agy plugin validate --strict .               # Antigravity 官方插件严格校验
+python3 scripts/build_release.py             # 生成确定性纯净运行时 ZIP 并输出 SHA-256
 ```
 
-也可以直接用官方 CLI 安装本地目录：
+从源码重新生成产物：
 
 ```bash
-agy plugin install .
+python3 scripts/rebuild_chibi_sheet.py       # 无损重建 4 等分 Q 版 sprite sheet
+python3 scripts/build_theme.py               # 重新生成 SVG、3 张静态 WebP 与 8 套主题 JSON
+python3 scripts/build_video_wallpapers.py \
+  --day-night-video <day-night.mp4> \
+  --overclock-video <overclock.mp4>          # 原始视频未随仓库分发；可用自备视频复现
 ```
+
+> `marketplace/marketplace.json` 已按官方目录格式准备并用于后续 Marketplace 提交校验；当前 `agy` CLI 尚未提供添加自定义市场命令，请仍使用上方安装方式。
 
 ### 技术参数与预设 ID
 
@@ -121,8 +158,11 @@ agy plugin install .
 | `01-gemini-hologram-dark` | Dark | `assets/01-hologram-home.svg` (173.6 KiB) | 18% circular comms window | Flowing cyan and pink telemetry rail with SMIL bead |
 | `02-gemini-twin-theater-dark` | Dark | `assets/02-twin-theater-home.svg` (180.3 KiB) | 25% typing chibi | Pixel PCB trace with flowing packet pulses |
 | `03a-gemini-day-terrace-light` | Light | `assets/03a-day-terrace-home.webp` (1.22 MiB, 109 frames) | 16% right portrait | Soft prism hairline rail with rising diamond glints |
+| `03a-gemini-day-terrace-light-static` | Light | `assets/03a-day-terrace-home-static.webp` (13.0 KiB, static) | 16% right portrait | Soft prism hairline rail with rising diamond glints |
 | `03b-gemini-night-observatory-dark` | Dark | `assets/03b-night-observatory-home.webp` (0.98 MiB, 56 frames) | 15% right portrait | Astronomical meridian tick rail with twinkling stars |
+| `03b-gemini-night-observatory-dark-static` | Dark | `assets/03b-night-observatory-home-static.webp` (20.3 KiB, static) | 15% right portrait | Astronomical meridian tick rail with twinkling stars |
 | `04-gemini-overclock-dark` | Dark | `assets/04-overclock-home.webp` (2.28 MiB, 112 frames) | 18% mini vinyl plus chibi | Dual-color energy conduit with rhythm ticks |
+| `04-gemini-overclock-dark-static` | Dark | `assets/04-overclock-home-static.webp` (18.3 KiB, static) | 18% mini vinyl plus chibi | Dual-color energy conduit with rhythm ticks |
 
 All 3 Animated WebP wallpapers run at `1280x720`, `16 fps`, quality `76`, and `Loop Count: 0`. All 12 wallpaper SVGs include `@media (prefers-reduced-motion: reduce)` fallbacks and keep the central Chat code reading area unobstructed (`centerNonZeroOver10 = 0` and `midPx = 0`).
 
@@ -132,7 +172,7 @@ All 3 Animated WebP wallpapers run at `1280x720`, `16 fps`, quality `76`, and `L
 
 All listed ratios are computed against `seeds.background` unless noted.
 
-| Token | Dark presets (`01`, `02`, `03b`, `04`) | Light preset (`03a`) | Role |
+| Token | Dark presets (`01`, `02`, `03b*`, `04*`) | Light presets (`03a*`) | Role |
 | --- | --- | --- | --- |
 | `seeds.background` | `#0B0E1A` | `#F7F9FE` | Main pane background |
 | `seeds.sidebar` | `#121629` | `#EEF2FB` | Sidebar and code surface |
@@ -157,32 +197,51 @@ All listed ratios are computed against `seeds.background` unless noted.
 ```text
 antigravity-gemini-chan-universe/
   plugin.json                 # Antigravity plugin manifest (v0.1.0)
-  themes/                     # 5 theme preset JSON files
+  themes/                     # 8 theme preset JSON files (5 animated + 3 static)
   assets/
     logo.svg                  # Plugin icon
     *.svg                     # 12 animated Home, Chat, and chatColumn SVGs
-    *.webp                    # 3 looping 1280x720 Animated WebP Home wallpapers
-    *.png                     # Original transparent portrait and sprite sheet PNGs
+    *-home.webp               # 3 looping 1280x720 Animated WebP Home wallpapers
+    *-home-static.webp        # 3 frame-1 still WebPs for static power-saving presets
+    *.png                     # Source transparent portrait and sprite sheet PNGs
     chibi-frames/             # Individual 356x756 transparent action frames
   scripts/
+    build_theme.py            # Reproducible SVG, static WebP, and 8-theme generator
+    build_video_wallpapers.py # Reproducible 3-video Animated WebP pipeline
+    rebuild_chibi_sheet.py    # Lossless 4-equal-cell chibi sprite sheet builder
+    video_to_webp.py          # General MP4 -> looping <=4 MiB WebP converter
     validate_plugin.py        # Portable schema, SVG, WebP, and WCAG AA validator
-    video_to_webp.py          # CLI converter from MP4 clips to looping <=4 MiB WebP
+    build_release.py          # Deterministic runtime-only release ZIP packager
+  marketplace/
+    marketplace.json          # Catalog metadata prepared for Marketplace submission
   docs/
     GUIDE.md                  # Complete Antigravity theme authoring and video pipeline guide
     preview-home.png          # 5-preset Home preview sheet
     preview-chat.png          # 5-preset Chat plus chatColumn preview sheet
     preview-webp-frames.png   # Keyframe audit sheet for the 3 Animated WebP assets
-  install.sh                  # macOS / Linux local & remote one-line installer (--uninstall supported)
-  install.ps1                 # Windows PowerShell local & remote one-line installer (-Uninstall supported)
-  LICENSE                     # MIT License
+    social-preview.png        # 1280x640 GitHub Social Preview image
+  .github/
+    workflows/ci.yml          # Linux, macOS, and Windows (pwsh + 5.1) CI
+    workflows/release.yml     # Tag-driven GitHub Release publisher
+    ISSUE_TEMPLATE/           # Bug and theme request forms
+    PULL_REQUEST_TEMPLATE.md  # PR checklist
+  install.sh                  # macOS / Linux installer (--ref, --uninstall, version report)
+  install.ps1                 # Windows PowerShell pure-ASCII installer (-Ref, -Uninstall)
+  LICENSE                     # MIT License (code, scripts, theme JSON, SVG structure)
+  ASSETS-LICENSE.md           # CC BY-NC 4.0 (character art and video-derived assets)
+  CHANGELOG.md                # Release history
+  CONTRIBUTING.md             # Contributor guide and hard platform rules
+  SECURITY.md                 # Security policy and installer scope
+  CODE_OF_CONDUCT.md          # Contributor Covenant 2.1
+  README.md / README.en.md    # Chinese and English READMEs
 ```
 
 ### 完整制作指南
 
-查看 [docs/GUIDE.md](docs/GUIDE.md) 了解 Antigravity 主题限制、SVG 3D 与 SMIL 动画写法、`chatColumn` 不变形双轨布局，以及用 `scripts/video_to_webp.py` 把 MP4 转成 `<= 4 MiB` Animated WebP 动态壁纸的完整步骤。
+查看 [docs/GUIDE.md](docs/GUIDE.md) 了解 Antigravity 主题限制、SVG 3D 与 SMIL 动画写法、`chatColumn` 不变形双轨布局、静态省电预设做法，以及从源码重新生成全套产物的完整步骤。
 
 </details>
 
 ## License
 
-MIT License. See [LICENSE](LICENSE).
+Code: [MIT](LICENSE). Artwork & video-derived assets: [CC BY-NC 4.0](ASSETS-LICENSE.md).

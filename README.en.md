@@ -1,0 +1,150 @@
+# Gemini-Chan Universe (Gemini娘 · 全套星穹宇宙)
+
+[中文](README.md) | English
+
+[![CI](https://github.com/thorzhu/antigravity-gemini-chan-universe/actions/workflows/ci.yml/badge.svg)](https://github.com/thorzhu/antigravity-gemini-chan-universe/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/thorzhu/antigravity-gemini-chan-universe)](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest)
+[![Code License: MIT](https://img.shields.io/badge/code-MIT-5561E0.svg)](LICENSE)
+[![Assets License: CC BY-NC 4.0](https://img.shields.io/badge/assets-CC%20BY--NC%204.0-FF66A8.svg)](ASSETS-LICENSE.md)
+
+An open-source animated UI theme plugin for Google Antigravity with **5 animated presets plus 3 static power-saving variants (8 presets total)**, featuring 3 looping video-derived Home wallpapers, 2 full-effect SVG Home wallpapers, and unobstructed, WCAG AA high-contrast Chat views.
+
+> Tested with: Antigravity desktop app `2.42.0` / `agy` CLI `1.5.30`
+
+## Live previews
+
+The 3 Animated WebP wallpapers play directly on GitHub:
+
+| Overclock Rhythm Pod (Dark) | Day Terrace (Light) | Night Observatory (Dark) |
+| --- | --- | --- |
+| ![Overclock Animated WebP](assets/04-overclock-home.webp) | ![Day Terrace Animated WebP](assets/03a-day-terrace-home.webp) | ![Night Observatory Animated WebP](assets/03b-night-observatory-home.webp) |
+
+## Install
+
+**No Git and no Node.js / `npx` required.** Pick either option below.
+
+### Option 1 (Recommended): Ask Antigravity to install it
+
+Copy the prompt below and paste it directly into an Antigravity chat:
+
+```text
+Please install the Antigravity theme plugin from https://github.com/thorzhu/antigravity-gemini-chan-universe :
+follow the repository README's standard install instructions (install only plugin.json, themes/, assets/, README.md, LICENSE, and ASSETS-LICENSE.md),
+verify the installed files, and tell me how to apply a preset on the plugin page.
+```
+
+<details>
+<summary>Standard instructions for AI agents</summary>
+
+When installing `https://github.com/thorzhu/antigravity-gemini-chan-universe` for a user:
+
+1. Run the official one-line installer (no Git or Node.js required):
+   - **macOS / Linux:**
+     ```bash
+     curl -fsSL https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/main/install.sh | bash
+     ```
+   - **Windows (PowerShell):**
+     ```powershell
+     irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/main/install.ps1 | iex
+     ```
+2. If copying files manually, copy **only** `plugin.json`, `themes/`, `assets/`, `README.md`, `LICENSE`, and `ASSETS-LICENSE.md` into `~/.gemini/config/plugins/antigravity-gemini-chan-universe` (Windows: `%USERPROFILE%\.gemini\config\plugins\antigravity-gemini-chan-universe`). Do **not** copy `docs/`, `scripts/`, `marketplace/`, or `.git/`.
+3. Verify `plugin.json`, `themes/` (8 `.json` files), and `assets/` exist. If `agy` is available, `agy plugin list` should show `antigravity-gemini-chan-universe`.
+4. Reply with `[Gemini娘 · 全套星穹宇宙 (Gemini-Chan Universe)](customization://antigravity-gemini-chan-universe)` and tell the user to open **Themes**, click **Apply**, and refresh or restart Antigravity if needed.
+
+</details>
+
+### Option 2: One-line installer
+
+**macOS / Linux:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/main/install.sh | bash
+```
+
+**Windows (PowerShell):**
+
+```powershell
+irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/main/install.ps1 | iex
+```
+
+> Uninstall anytime:
+> - macOS / Linux: `curl -fsSL https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/main/install.sh | bash -s -- --uninstall`
+> - Windows PowerShell: `& ([scriptblock]::Create((irm 'https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/main/install.ps1'))) -Uninstall`
+
+> To pin a release tag (for example `v0.1.0`), pass `--ref v0.1.0` or download the runtime-only ZIP from [Releases](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest).
+
+## Activate a preset (3 steps)
+
+1. Open **Customizations / Plugins** in Antigravity and select **Gemini娘 · 全套星穹宇宙 (Gemini-Chan Universe)**.
+2. Open **Themes** and click **Apply** on any preset.
+3. Open **New chat** to preview the Home wallpaper. Switch presets or revert to `Default` anytime under **Settings → Appearance → Preset**.
+
+> Refresh or restart Antigravity if the plugin does not appear immediately.
+
+## Included presets (8 total: 5 animated + 3 static)
+
+| Preset ID | Mode | Home wallpaper | Reduced motion / battery |
+| --- | --- | --- | --- |
+| `01-gemini-hologram-dark` | Dark | Holographic radar rings & scanlines (SVG) | Native `prefers-reduced-motion` |
+| `02-gemini-twin-theater-dark` | Dark | 4-frame chibi sprite theater (SVG) | Native `prefers-reduced-motion` |
+| `03a-gemini-day-terrace-light` | Light | Daylight terrace Animated WebP | Use `-static` variant below |
+| `03a-gemini-day-terrace-light-static` | Light | Frame-1 still WebP (`13 KiB`) | Static Home + reduced-motion Chat |
+| `03b-gemini-night-observatory-dark` | Dark | Night observatory steam & stars Animated WebP | Use `-static` variant below |
+| `03b-gemini-night-observatory-dark-static` | Dark | Frame-1 still WebP (`20 KiB`) | Static Home + reduced-motion Chat |
+| `04-gemini-overclock-dark` | Dark | Plasma vortex, fireworks & vinyl Animated WebP | Use `-static` variant below |
+| `04-gemini-overclock-dark-static` | Dark | Frame-1 still WebP (`18 KiB`) | Static Home + reduced-motion Chat |
+
+![5-preset Home overview](docs/preview-home.png)
+
+![5-preset Chat plus chatColumn overview](docs/preview-chat.png)
+
+## FAQ
+
+- **Why no `npx` installer?** `npx` requires Node.js. A one-sentence Antigravity prompt or a zero-dependency script works out of the box for everyone.
+- **Are the scripts safe?** Both [install.sh](install.sh) and [install.ps1](install.ps1) are open source, write **only** to `~/.gemini/config/plugins/antigravity-gemini-chan-universe` (Windows: `%USERPROFILE%\.gemini\config\plugins\antigravity-gemini-chan-universe`), collect no telemetry, and verify archive contents before overwriting. See [SECURITY.md](SECURITY.md).
+- **How do I update or uninstall?** Re-run the installer to update (it prints old and new versions). Use `--uninstall` / `-Uninstall` or delete the plugin folder to uninstall, then switch back to `Default`.
+- **Download failed or slow?** Grab the runtime-only ZIP (~`5.2 MiB`, no source PNGs or docs) from [Releases](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest), extract it to the plugin folder above, and restart Antigravity.
+
+## License & Disclaimer
+
+- **Code, scripts, theme JSONs, and SVG structure/animation code:** [MIT License](LICENSE).
+- **Character artwork and video-derived visual assets** (`assets/*.png`, `assets/chibi-frames/*.png`, `assets/*.webp`, raster art embedded inside SVGs, and preview images): [CC BY-NC 4.0](ASSETS-LICENSE.md) (attribution: `Gemini-Chan Universe by thorzhu`, non-commercial use only).
+- Character illustrations and animated video assets were created by the project author or generated with AI tools.
+- Unofficial community/fan theme, not affiliated with or endorsed by Google. "Gemini" and "Antigravity" are trademarks of their respective owners.
+
+## Contributing
+
+Contributions are welcome, and you can click **Use this template** to build your own character theme:
+
+- [CONTRIBUTING.md](CONTRIBUTING.md)
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- [SECURITY.md](SECURITY.md)
+- [CHANGELOG.md](CHANGELOG.md)
+
+<details>
+<summary>Developer docs (local validation, reproducible builds, color table, layout)</summary>
+
+```bash
+git clone https://github.com/thorzhu/antigravity-gemini-chan-universe.git
+cd antigravity-gemini-chan-universe
+bash install.sh                              # or pwsh -File install.ps1
+python3 scripts/validate_plugin.py           # Schema, SVG, WebP, and WCAG AA validator
+agy plugin validate --strict .               # Official Antigravity strict validator
+python3 scripts/build_release.py             # Deterministic runtime-only ZIP + SHA-256
+```
+
+Regenerate artifacts from source:
+
+```bash
+python3 scripts/rebuild_chibi_sheet.py       # Lossless 4-equal-cell chibi sprite sheet
+python3 scripts/build_theme.py               # SVGs, 3 static WebPs, and 8 theme JSONs
+python3 scripts/build_video_wallpapers.py \
+  --day-night-video <day-night.mp4> \
+  --overclock-video <overclock.mp4>          # Source videos are not distributed in git
+```
+
+> `marketplace/marketplace.json` is prepared for future Marketplace submission validation. The `agy` CLI does not currently expose a command to add a custom marketplace directly, so use the install options above.
+
+Read [docs/GUIDE.md](docs/GUIDE.md) for platform boundaries, SVG 3D/SMIL recipes, undistorted `chatColumn` layout, static power-saving presets, and video conversion steps.
+
+</details>
