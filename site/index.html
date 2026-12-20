@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gemini娘 · 全套星穹宇宙 — Live Theme Playground</title>
+  <meta name="description" content="Interactive live preview for all 8 Gemini-Chan Universe themes for Google Antigravity." />
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #0B0E1A;
+      --sidebar: #121629;
+      --card: #1A203A;
+      --border: #252E4D;
+      --fg: #E8ECF8;
+      --muted: #A3B0CC;
+      --comment: #7B88A8;
+      --primary: #5561E0;
+      --primary-fg: #FFFFFF;
+      --link: #8294FF;
+      --code-fg: #7DD3FC;
+      --success: #5CE1B8;
+      --warning: #F2C96B;
+      --error: #FF6B8B;
+      --syn-kw: #FF66A8;
+      --syn-str: #F2C96B;
+      --syn-fn: #7CA2FF;
+      --syn-cls: #C49BFF;
+      --syn-var: #7DD3FC;
+      --syn-num: #FF9470;
+      --syn-re: #5CE1B8;
+      --syn-tag: #FF6B8B;
+      --syn-op: #A3B0CC;
+      --home-glow: #5561E033;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    .shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 18px 40px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .brand h1 {
+      font-size: 18px;
+      margin: 0;
+      line-height: 1.25;
+    }
+    .brand p {
+      font-size: 12px;
+      margin: 2px 0 0;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+    .btn:hover { border-color: var(--link); }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: transparent;
+    }
+
+    .controls-panel {
+      background: var(--sidebar);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 960px) {
+      .preset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .preset-grid { grid-template-columns: 1fr; }
+    }
+    .preset-btn {
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      border-radius: 10px;
+      padding: 9px 11px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .preset-btn:hover { border-color: var(--link); }
+    .preset-btn.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .preset-name {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .preset-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .pill {
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--sidebar);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .seg {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .badge {
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--fg);
+    }
+    .badge strong { color: var(--success); }
+
+    /* Simulated Antigravity window */
+    .preview-frame {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+      margin-bottom: 18px;
+    }
+    .window-chrome {
+      height: 36px;
+      background: var(--sidebar);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot.r { background: #FF5F57; }
+    .dot.y { background: #FEBC2E; }
+    .dot.g { background: #28C840; }
+    .win-title { margin-left: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .app-body {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: 540px;
+      position: relative;
+    }
+    .sim-sidebar {
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+      z-index: 2;
+    }
+    .sb-item {
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--muted);
+      border: 1px solid transparent;
+    }
+    .sb-item.active {
+      background: var(--card);
+      color: var(--fg);
+      border-color: var(--border);
+    }
+    .sb-label {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--comment);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0 6px;
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 4px;
+    }
+    .swatch {
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .sim-stage {
+      position: relative;
+      background: var(--bg);
+      overflow: hidden;
+      min-height: 540px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Home view */
+    .stage-home {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 36px 28px 34px;
+    }
+    .home-glow-layer {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 65% 25%, var(--home-glow), transparent 62%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .home-wp {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      z-index: 1;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 12%, rgba(0,0,0,0.6) 35%, rgba(0,0,0,0.25) 55%, rgba(0,0,0,0.07) 72%, transparent 85%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 12%, rgba(0,0,0,0.6) 35%, rgba(0,0,0,0.25) 55%, rgba(0,0,0,0.07) 72%, transparent 85%);
+    }
+    .home-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+    }
+    .home-greeting {
+      font-size: 26px;
+      font-weight: 700;
+      margin: 0 0 18px;
+      text-shadow: 0 2px 14px color-mix(in srgb, var(--bg) 85%, transparent);
+    }
+    .composer {
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: left;
+      backdrop-filter: blur(8px);
+    }
+    .composer-placeholder {
+      font-size: 14px;
+      color: var(--comment);
+      margin-bottom: 14px;
+    }
+    .composer-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .send-pill {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    /* Chat view */
+    .stage-chat {
+      position: relative;
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      padding: 24px 36px;
+      overflow: hidden;
+    }
+    .chat-wp {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .chat-column-wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 740px;
+      padding: 6px 46px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .chat-col-wp {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .msg {
+      position: relative;
+      z-index: 1;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 12px;
+      max-width: 82%;
+    }
+    .msg.ai p { margin: 0 0 10px; }
+    .inline-code {
+      color: var(--code-fg);
+      background: color-mix(in srgb, var(--sidebar) 90%, transparent);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 12.5px;
+    }
+    .code-card {
+      background: var(--sidebar);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+    .code-head {
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+    }
+    .code-card pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+    }
+    .t-c { color: var(--syn-c, var(--comment)); }
+    .t-kw { color: var(--syn-kw); font-weight: 600; }
+    .t-str { color: var(--syn-str); }
+    .t-fn { color: var(--syn-fn); }
+    .t-cls { color: var(--syn-cls); }
+    .t-var { color: var(--syn-var); }
+    .t-num { color: var(--syn-num); }
+    .t-re { color: var(--syn-re); }
+    .t-tag { color: var(--syn-tag); }
+    .t-op { color: var(--syn-op); }
+
+    .hidden { display: none !important; }
+
+    /* Install bar */
+    .install-panel {
+      background: var(--sidebar);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .install-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .install-top h2 { margin: 0; font-size: 15px; }
+    .snippet-box {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .snippet-box pre {
+      margin: 0;
+      flex: 1;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--code-fg);
+    }
+    .footer-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    .status-err {
+      padding: 18px;
+      text-align: center;
+      color: var(--error);
+    }
+
+    @media (max-width: 780px) {
+      .app-body { grid-template-columns: 1fr; }
+      .sim-sidebar { display: none; }
+      .stage-chat { padding: 14px 10px; }
+      .chat-column-wrap { padding: 6px 26px; }
+      .snippet-box { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./assets/logo.svg" alt="Gemini-Chan Universe logo" />
+        <div>
+          <h1 id="ui-title">Gemini娘 · 全套星穹宇宙</h1>
+          <p id="ui-subtitle">在线试穿全部 8 套 Antigravity 动态与静态省电主题</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn" id="lang-toggle" type="button">English</button>
+        <a class="btn" href="https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest" target="_blank" rel="noopener" id="ui-dl">下载纯净 ZIP</a>
+        <a class="btn primary" href="https://github.com/thorzhu/antigravity-gemini-chan-universe" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <section class="controls-panel">
+      <div class="preset-grid" id="preset-grid"></div>
+      <div class="toolbar">
+        <div class="seg" role="tablist" aria-label="View mode">
+          <button id="view-home" class="active" type="button">首页 Home</button>
+          <button id="view-chat" type="button">聊天区 Chat</button>
+        </div>
+        <div class="badges" id="contrast-badges"></div>
+      </div>
+    </section>
+
+    <section class="preview-frame" aria-live="polite">
+      <div class="window-chrome">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="win-title" id="win-title">Antigravity — loading...</span>
+      </div>
+      <div class="app-body" id="app-body">
+        <aside class="sim-sidebar">
+          <div class="sb-item active" id="sb-new">+ New chat</div>
+          <div class="sb-item" id="sb-plugins">Plugins</div>
+          <div class="sb-item" id="sb-settings">Appearance</div>
+          <div class="sb-label" id="sb-palette">Palette</div>
+          <div class="swatches" id="swatch-grid"></div>
+          <div class="sb-label" id="sb-mode-label">Surface</div>
+          <div class="sb-item" id="sb-surface-info">—</div>
+        </aside>
+        <main class="sim-stage">
+          <div class="stage-home" id="stage-home">
+            <div class="home-glow-layer"></div>
+            <img class="home-wp" id="home-wp" alt="Home wallpaper preview" />
+            <div class="home-content">
+              <h2 class="home-greeting" id="home-greeting">今天想构建什么？</h2>
+              <div class="composer">
+                <div class="composer-placeholder" id="composer-ph">输入任务或粘贴代码，Gemini 娘随时待命…</div>
+                <div class="composer-footer">
+                  <span id="composer-meta">Antigravity · v0.1.0</span>
+                  <span class="send-pill" id="composer-send">发送</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-chat hidden" id="stage-chat">
+            <img class="chat-wp" id="chat-wp" alt="Chat wallpaper preview" />
+            <div class="chat-column-wrap">
+              <img class="chat-col-wp" id="chat-col-wp" alt="Chat column rails preview" />
+              <div class="msg user" id="chat-user-msg">帮我检查主题配色和对比度是否护眼？</div>
+              <div class="msg ai">
+                <p id="chat-ai-intro">中央阅读区保持干净不遮挡，并可通过 <span class="inline-code">python3 scripts/validate_plugin.py</span> 校验全部 WCAG AA 对比度：</p>
+                <div class="code-card">
+                  <div class="code-head">
+                    <span>theme_preview.ts</span>
+                    <span id="code-badge">WCAG AA &gt;= 4.5:1</span>
+                  </div>
+                  <pre><code><span class="t-c">// Eye-friendly syntax tokens applied live from themes/*.json</span>
+<span class="t-kw">export interface</span> <span class="t-cls">ThemeToken</span> {
+  <span class="t-var">id</span><span class="t-op">:</span> <span class="t-cls">string</span>;
+  <span class="t-var">contrast</span><span class="t-op">:</span> <span class="t-cls">number</span>;
+}
+
+<span class="t-kw">export function</span> <span class="t-fn">verifyTheme</span>(<span class="t-var">token</span><span class="t-op">:</span> <span class="t-cls">ThemeToken</span>)<span class="t-op">:</span> <span class="t-cls">boolean</span> {
+  <span class="t-kw">const</span> <span class="t-var">minRatio</span> <span class="t-op">=</span> <span class="t-num">4.5</span>;
+  <span class="t-kw">const</span> <span class="t-var">tag</span> <span class="t-op">=</span> <span class="t-str">"antigravity-gemini-chan-universe"</span>;
+  <span class="t-kw">const</span> <span class="t-var">ok</span> <span class="t-op">=</span> <span class="t-re">/^[a-z0-9-]+$/</span>.<span class="t-fn">test</span>(<span class="t-var">tag</span>) <span class="t-op">&amp;&amp;</span> <span class="t-var">token</span>.<span class="t-var">contrast</span> <span class="t-op">&gt;=</span> <span class="t-var">minRatio</span>;
+  <span class="t-kw">if</span> (<span class="t-op">!</span><span class="t-var">ok</span>) <span class="t-kw">throw new</span> <span class="t-tag">Error</span>(<span class="t-str">`Contrast below ${minRatio}`</span>);
+  <span class="t-kw">return</span> <span class="t-var">ok</span>;
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+      <div class="status-err hidden" id="load-error"></div>
+    </section>
+
+    <section class="install-panel">
+      <div class="install-top">
+        <h2 id="ui-install-title">一键安装（免 Git / 免 Node.js）</h2>
+        <div class="seg" role="tablist" aria-label="Install method">
+          <button id="tab-ai" class="active" type="button">AI 一句话</button>
+          <button id="tab-sh" type="button">macOS / Linux</button>
+          <button id="tab-ps" type="button">Windows</button>
+        </div>
+      </div>
+      <div class="snippet-box">
+        <pre id="install-snippet"></pre>
+        <button class="btn primary" id="copy-btn" type="button">复制</button>
+      </div>
+      <div class="footer-note">
+        <span id="ui-note">提示：此页面直接读取仓库真实的 themes/*.json 与 SVG/WebP 壁纸文件。</span>
+        <span>
+          <a href="https://github.com/thorzhu/antigravity-gemini-chan-universe/blob/main/docs/GUIDE.zh-CN.md" target="_blank" rel="noopener">中文制作指南</a> ·
+          <a href="https://github.com/thorzhu/antigravity-gemini-chan-universe/blob/main/docs/GUIDE.md" target="_blank" rel="noopener">Guide (EN)</a> ·
+          <a href="https://github.com/thorzhu/antigravity-gemini-chan-universe/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> /
+          <a href="https://github.com/thorzhu/antigravity-gemini-chan-universe/blob/main/ASSETS-LICENSE.md" target="_blank" rel="noopener">CC BY-NC 4.0</a>
+        </span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const PRESET_IDS = [
+      { id: "01-gemini-hologram-dark", kind: "svg" },
+      { id: "02-gemini-twin-theater-dark", kind: "svg" },
+      { id: "03a-gemini-day-terrace-light", kind: "webp" },
+      { id: "03a-gemini-day-terrace-light-static", kind: "static" },
+      { id: "03b-gemini-night-observatory-dark", kind: "webp" },
+      { id: "03b-gemini-night-observatory-dark-static", kind: "static" },
+      { id: "04-gemini-overclock-dark", kind: "webp" },
+      { id: "04-gemini-overclock-dark-static", kind: "static" }
+    ];
+
+    const REPO_URL = "https://github.com/thorzhu/antigravity-gemini-chan-universe";
+    const RAW_BASE = "https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/main";
+
+    const I18N = {
+      zh: {
+        langBtn: "English",
+        title: "Gemini娘 · 全套星穹宇宙",
+        subtitle: "在线试穿全部 8 套 Antigravity 动态与静态省电主题",
+        dl: "下载纯净 ZIP",
+        viewHome: "首页 Home",
+        viewChat: "聊天区 Chat",
+        greeting: "今天想构建什么？",
+        ph: "输入任务或粘贴代码，Gemini 娘随时待命…",
+        send: "发送",
+        userMsg: "帮我检查主题配色和对比度是否护眼？",
+        aiIntro: '中央阅读区保持干净不遮挡，并可通过 <span class="inline-code">python3 scripts/validate_plugin.py</span> 校验全部 WCAG AA 对比度：',
+        installTitle: "一键安装（免 Git / 免 Node.js）",
+        tabAi: "AI 一句话",
+        copy: "复制",
+        copied: "已复制",
+        note: "提示：此页面直接读取仓库真实的 themes/*.json 与 SVG/WebP 壁纸文件。",
+        badgeText: "正文",
+        badgeBtn: "按钮",
+        badgeCmt: "注释",
+        kindLabel: { svg: "SVG 动态", webp: "WebP 动态", static: "静态省电" },
+        modeLabel: { dark: "深色", light: "浅色" },
+        aiPrompt: `请帮我安装 Antigravity 主题插件 ${REPO_URL} ：按仓库 README 的标准安装指令把插件装好（仅安装 plugin.json、themes/、assets/、README.md、LICENSE、ASSETS-LICENSE.md），安装完成后检查文件完整，并告诉我怎么在插件页面点「应用」。`
+      },
+      en: {
+        langBtn: "中文",
+        title: "Gemini-Chan Universe",
+        subtitle: "Interactive live preview for all 8 animated & static Antigravity themes",
+        dl: "Runtime ZIP",
+        viewHome: "Home",
+        viewChat: "Chat",
+        greeting: "What would you like to build today?",
+        ph: "Ask anything or paste code — Gemini-Chan is ready…",
+        send: "Send",
+        userMsg: "Can you check whether this theme's contrast is easy on the eyes?",
+        aiIntro: 'The central reading area stays clear, and <span class="inline-code">python3 scripts/validate_plugin.py</span> enforces WCAG AA contrast:',
+        installTitle: "One-step install (no Git or Node.js required)",
+        tabAi: "AI Prompt",
+        copy: "Copy",
+        copied: "Copied",
+        note: "Note: This page renders the repository's real themes/*.json, SVG, and WebP wallpaper assets.",
+        badgeText: "Text",
+        badgeBtn: "Button",
+        badgeCmt: "Comment",
+        kindLabel: { svg: "SVG Anim", webp: "WebP Anim", static: "Static" },
+        modeLabel: { dark: "Dark", light: "Light" },
+        aiPrompt: `Please install the Antigravity theme plugin from ${REPO_URL} : follow the repository README's standard install instructions (install only plugin.json, themes/, assets/, README.md, LICENSE, and ASSETS-LICENSE.md), verify the installed files, and tell me how to apply a preset on the plugin page.`
+      }
+    };
+
+    const state = {
+      lang: "zh",
+      view: "home",
+      installTab: "ai",
+      activeId: "04-gemini-overclock-dark",
+      themes: {}
+    };
+
+    function hexToLum(hex) {
+      const h = (hex || "#000000").replace("#", "").slice(0, 6);
+      const rgb = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+      const lin = rgb.map((c) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)));
+      return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+    }
+
+    function contrast(c1, c2) {
+      const l1 = hexToLum(c1);
+      const l2 = hexToLum(c2);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+
+    function applyTheme(id) {
+      const theme = state.themes[id];
+      if (!theme) return;
+      state.activeId = id;
+      const root = document.documentElement.style;
+      const s = theme.seeds;
+      const syn = theme.syntax;
+      root.setProperty("--bg", s.background);
+      root.setProperty("--sidebar", s.sidebar);
+      root.setProperty("--card", s.card);
+      root.setProperty("--border", s.border);
+      root.setProperty("--fg", s.foreground);
+      root.setProperty("--muted", syn.punctuation || s.foreground);
+      root.setProperty("--comment", syn.comment);
+      root.setProperty("--primary", s.primary);
+      root.setProperty("--primary-fg", s.primaryForeground);
+      root.setProperty("--link", s.link);
+      root.setProperty("--code-fg", s.codeForeground);
+      root.setProperty("--success", s.success);
+      root.setProperty("--warning", s.warning);
+      root.setProperty("--error", s.error);
+      root.setProperty("--home-glow", s.homeGlow || "transparent");
+      root.setProperty("--syn-c", syn.comment);
+      root.setProperty("--syn-kw", syn.keyword);
+      root.setProperty("--syn-str", syn.string);
+      root.setProperty("--syn-fn", syn.function);
+      root.setProperty("--syn-cls", syn.className);
+      root.setProperty("--syn-var", syn.variable);
+      root.setProperty("--syn-num", syn.number);
+      root.setProperty("--syn-re", syn.regex);
+      root.setProperty("--syn-tag", syn.tag);
+      root.setProperty("--syn-op", syn.operator);
+
+      document.getElementById("win-title").textContent = `Antigravity — ${theme.label}`;
+      document.getElementById("home-wp").src = `./${theme.wallpapers.home.src}`;
+      document.getElementById("chat-wp").src = `./${theme.wallpapers.chat.src}`;
+      document.getElementById("chat-col-wp").src = `./${theme.wallpapers.chatColumn.src}`;
+      document.getElementById("sb-surface-info").textContent =
+        state.view === "home" ? theme.wallpapers.home.src : theme.wallpapers.chat.src;
+
+      const swatchGrid = document.getElementById("swatch-grid");
+      swatchGrid.innerHTML = "";
+      [s.background, s.sidebar, s.primary, s.link, syn.keyword, syn.string, syn.function, syn.className].forEach((hex) => {
+        const el = document.createElement("div");
+        el.className = "swatch";
+        el.style.background = hex;
+        el.title = hex;
+        swatchGrid.appendChild(el);
+      });
+
+      const t = I18N[state.lang];
+      const cText = contrast(s.foreground, s.background).toFixed(2);
+      const cBtn = contrast(s.primaryForeground, s.primary).toFixed(2);
+      const cCmt = contrast(syn.comment, s.sidebar).toFixed(2);
+      document.getElementById("contrast-badges").innerHTML =
+        `<span class="badge">${t.badgeText}: <strong>${cText}:1</strong></span>` +
+        `<span class="badge">${t.badgeBtn}: <strong>${cBtn}:1</strong></span>` +
+        `<span class="badge">${t.badgeCmt}: <strong>${cCmt}:1</strong></span>`;
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.id === id);
+      });
+    }
+
+    function renderPresetGrid() {
+      const t = I18N[state.lang];
+      const grid = document.getElementById("preset-grid");
+      grid.innerHTML = "";
+      PRESET_IDS.forEach(({ id, kind }) => {
+        const theme = state.themes[id];
+        if (!theme) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "preset-btn" + (id === state.activeId ? " active" : "");
+        btn.dataset.id = id;
+        btn.innerHTML =
+          `<span class="preset-name">${theme.label}</span>` +
+          `<span class="preset-meta">` +
+          `<span class="pill">${t.modeLabel[theme.mode] || theme.mode}</span>` +
+          `<span class="pill">${t.kindLabel[kind]}</span>` +
+          `</span>`;
+        btn.addEventListener("click", () => applyTheme(id));
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderInstallSnippet() {
+      const t = I18N[state.lang];
+      const box = document.getElementById("install-snippet");
+      if (state.installTab === "ai") {
+        box.textContent = t.aiPrompt;
+      } else if (state.installTab === "sh") {
+        box.textContent = `curl -fsSL ${RAW_BASE}/install.sh | bash`;
+      } else {
+        box.textContent = `irm ${RAW_BASE}/install.ps1 | iex`;
+      }
+    }
+
+    function applyLang() {
+      const t = I18N[state.lang];
+      document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
+      document.getElementById("lang-toggle").textContent = t.langBtn;
+      document.getElementById("ui-title").textContent = t.title;
+      document.getElementById("ui-subtitle").textContent = t.subtitle;
+      document.getElementById("ui-dl").textContent = t.dl;
+      document.getElementById("view-home").textContent = t.viewHome;
+      document.getElementById("view-chat").textContent = t.viewChat;
+      document.getElementById("home-greeting").textContent = t.greeting;
+      document.getElementById("composer-ph").textContent = t.ph;
+      document.getElementById("composer-send").textContent = t.send;
+      document.getElementById("chat-user-msg").textContent = t.userMsg;
+      document.getElementById("chat-ai-intro").innerHTML = t.aiIntro;
+      document.getElementById("ui-install-title").textContent = t.installTitle;
+      document.getElementById("tab-ai").textContent = t.tabAi;
+      document.getElementById("copy-btn").textContent = t.copy;
+      document.getElementById("ui-note").textContent = t.note;
+      renderPresetGrid();
+      renderInstallSnippet();
+      applyTheme(state.activeId);
+    }
+
+    function setView(view) {
+      state.view = view;
+      document.getElementById("stage-home").classList.toggle("hidden", view !== "home");
+      document.getElementById("stage-chat").classList.toggle("hidden", view !== "chat");
+      document.getElementById("view-home").classList.toggle("active", view === "home");
+      document.getElementById("view-chat").classList.toggle("active", view === "chat");
+      const theme = state.themes[state.activeId];
+      if (theme) {
+        document.getElementById("sb-surface-info").textContent =
+          view === "home" ? theme.wallpapers.home.src : theme.wallpapers.chat.src;
+      }
+    }
+
+    document.getElementById("lang-toggle").addEventListener("click", () => {
+      state.lang = state.lang === "zh" ? "en" : "zh";
+      applyLang();
+    });
+    document.getElementById("view-home").addEventListener("click", () => setView("home"));
+    document.getElementById("view-chat").addEventListener("click", () => setView("chat"));
+
+    ["ai", "sh", "ps"].forEach((tab) => {
+      document.getElementById(`tab-${tab}`).addEventListener("click", () => {
+        state.installTab = tab;
+        ["ai", "sh", "ps"].forEach((k) => {
+          document.getElementById(`tab-${k}`).classList.toggle("active", k === tab);
+        });
+        renderInstallSnippet();
+      });
+    });
+
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+      const text = document.getElementById("install-snippet").textContent;
+      const btn = document.getElementById("copy-btn");
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = I18N[state.lang].copied;
+        setTimeout(() => { btn.textContent = I18N[state.lang].copy; }, 1400);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(document.getElementById("install-snippet"));
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+    });
+
+    async function boot() {
+      try {
+        const entries = await Promise.all(
+          PRESET_IDS.map(async ({ id }) => {
+            const res = await fetch(`./themes/${id}.json`);
+            if (!res.ok) throw new Error(`HTTP ${res.status} for themes/${id}.json`);
+            return [id, await res.json()];
+          })
+        );
+        state.themes = Object.fromEntries(entries);
+        applyLang();
+      } catch (err) {
+        const errBox = document.getElementById("load-error");
+        errBox.classList.remove("hidden");
+        errBox.textContent = `Failed to load theme presets: ${err.message}`;
+      }
+    }
+
+    boot();
+  </script>
+</body>
+</html>
