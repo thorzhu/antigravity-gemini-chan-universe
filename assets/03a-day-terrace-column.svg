@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <style>
+      @keyframes prism-col { from { stroke-dashoffset: 320; } to { stroke-dashoffset: 0; } }
+      @keyframes glint-y { 0%, 100% { transform: translateY(0px); opacity: 0.45; } 50% { transform: translateY(-18px); opacity: 0.95; } }
+      .prism-rail { stroke-dasharray: 85 235; animation: prism-col 7s linear infinite; }
+      .sky-glint { animation: glint-y 5.5s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .prism-rail, .sky-glint { animation: none !important; }
+      }
+    </style>
+    <linearGradient id="prism-v" gradientUnits="userSpaceOnUse" x1="0" y1="45" x2="0" y2="955">
+      <stop offset="0%" stop-color="#4353D6"/>
+      <stop offset="35%" stop-color="#7338C2"/>
+      <stop offset="70%" stop-color="#C2186A"/>
+      <stop offset="100%" stop-color="#B84414"/>
+    </linearGradient>
+  </defs>
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 48 1000" preserveAspectRatio="xMinYMid meet">
+    <g opacity="0.46">
+      <line x1="16" y1="45" x2="16" y2="955" stroke="url(#prism-v)" stroke-opacity="0.35" stroke-width="1.5"/>
+      <line class="prism-rail" x1="16" y1="45" x2="16" y2="955" stroke="url(#prism-v)" stroke-width="2.4" stroke-linecap="round"/>
+      <path class="sky-glint" d="M 16 240 Q 16 248 24 248 Q 16 248 16 256 Q 16 248 8 248 Q 16 248 16 240 Z" fill="#2855C7"/>
+      <path class="sky-glint" d="M 16 740 Q 16 748 24 748 Q 16 748 16 756 Q 16 748 8 748 Q 16 748 16 740 Z" fill="#C2186A"/>
+    </g>
+  </svg>
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 48 1000" preserveAspectRatio="xMaxYMid meet">
+    <g opacity="0.46">
+      <line x1="32" y1="45" x2="32" y2="955" stroke="url(#prism-v)" stroke-opacity="0.35" stroke-width="1.5"/>
+      <line class="prism-rail" x1="32" y1="45" x2="32" y2="955" stroke="url(#prism-v)" stroke-width="2.4" stroke-linecap="round"/>
+      <path class="sky-glint" d="M 32 320 Q 32 328 40 328 Q 32 328 32 336 Q 32 328 24 328 Q 32 328 32 320 Z" fill="#7338C2"/>
+      <path class="sky-glint" d="M 32 660 Q 32 668 40 668 Q 32 668 32 676 Q 32 668 24 668 Q 32 668 32 660 Z" fill="#006B8F"/>
+    </g>
+  </svg>
+</svg>

@@ -1,0 +1,62 @@
+{
+  "id": "02-gemini-twin-theater-dark",
+  "label": "Gemini娘 · 双子剧场微缩生态 (Dark)",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0B0E1A",
+    "foreground": "#E8ECF8",
+    "primary": "#5561E0",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#7DD3FC",
+    "sidebar": "#121629",
+    "card": "#1A203A",
+    "border": "#252E4D",
+    "cardBorder": "#252E4D",
+    "link": "#8294FF",
+    "success": "#5CE1B8",
+    "warning": "#F2C96B",
+    "error": "#FF6B8B",
+    "sidebarStrong": "#0F1324",
+    "cardStrong": "#161C33",
+    "borderStrong": "#3A4878",
+    "cardBorderStrong": "#3A4878",
+    "homeGlow": "#8294FF2E"
+  },
+  "syntax": {
+    "comment": "#7B88A8",
+    "punctuation": "#A3B0CC",
+    "operator": "#A3B0CC",
+    "keyword": "#FF66A8",
+    "string": "#F2C96B",
+    "attrValue": "#F2C96B",
+    "function": "#7CA2FF",
+    "builtin": "#7CA2FF",
+    "className": "#C49BFF",
+    "variable": "#7DD3FC",
+    "property": "#7DD3FC",
+    "attrName": "#7DD3FC",
+    "number": "#FF9470",
+    "constant": "#FF9470",
+    "regex": "#5CE1B8",
+    "inserted": "#5CE1B8",
+    "tag": "#FF6B8B",
+    "deleted": "#FF6B8B"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/02-twin-theater-home.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/02-twin-theater-chat.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chatColumn": {
+      "src": "assets/02-twin-theater-column.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

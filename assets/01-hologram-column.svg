@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <style>
+      @keyframes col-flow { from { stroke-dashoffset: 280; } to { stroke-dashoffset: 0; } }
+      @keyframes col-pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.95; } }
+      .holo-stream { stroke-dasharray: 44 236; animation: col-flow 4.2s linear infinite; }
+      .holo-stream-rev { stroke-dasharray: 36 244; animation: col-flow 5.6s linear infinite reverse; }
+      .holo-node { animation: col-pulse 3.2s ease-in-out infinite; }
+      .smil-static { opacity: 0; }
+      @media (prefers-reduced-motion: reduce) {
+        .holo-stream, .holo-stream-rev, .holo-node { animation: none !important; }
+        .smil-live { display: none; }
+        .smil-static { opacity: 0.85; }
+      }
+    </style>
+    <path id="scan-rail-l" d="M 14 70 L 14 930" fill="none"/>
+    <path id="scan-rail-r" d="M 34 930 L 34 70" fill="none"/>
+  </defs>
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 48 1000" preserveAspectRatio="xMinYMid meet">
+    <g opacity="0.38">
+      <path d="M 14 40 L 14 960" fill="none" stroke="#252E4D" stroke-width="1.5"/>
+      <path d="M 38 36 L 14 36 L 14 96" fill="none" stroke="#7DD3FC" stroke-width="2"/>
+      <path d="M 38 964 L 14 964 L 14 904" fill="none" stroke="#8294FF" stroke-width="2"/>
+      <path class="holo-stream" d="M 14 60 L 14 940" fill="none" stroke="#7DD3FC" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="8" y1="260" x2="20" y2="260" stroke="#8294FF" stroke-width="1.2"/>
+      <line x1="8" y1="500" x2="22" y2="500" stroke="#7DD3FC" stroke-width="1.4"/>
+      <line x1="8" y1="740" x2="20" y2="740" stroke="#8294FF" stroke-width="1.2"/>
+      <circle class="holo-node" cx="14" cy="500" r="3.5" fill="#7DD3FC"/>
+      <g class="smil-live">
+        <circle r="3.2" fill="#5CE1B8"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#scan-rail-l"/></animateMotion></circle>
+      </g>
+      <circle class="smil-static" cx="14" cy="300" r="3" fill="#5CE1B8"/>
+    </g>
+  </svg>
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 48 1000" preserveAspectRatio="xMaxYMid meet">
+    <g opacity="0.38">
+      <path d="M 34 40 L 34 960" fill="none" stroke="#252E4D" stroke-width="1.5"/>
+      <path d="M 10 36 L 34 36 L 34 96" fill="none" stroke="#FF66A8" stroke-width="2"/>
+      <path d="M 10 964 L 34 964 L 34 904" fill="none" stroke="#8294FF" stroke-width="2"/>
+      <path class="holo-stream-rev" d="M 34 60 L 34 940" fill="none" stroke="#FF66A8" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="28" y1="260" x2="40" y2="260" stroke="#8294FF" stroke-width="1.2"/>
+      <line x1="26" y1="500" x2="40" y2="500" stroke="#FF66A8" stroke-width="1.4"/>
+      <line x1="28" y1="740" x2="40" y2="740" stroke="#8294FF" stroke-width="1.2"/>
+      <circle class="holo-node" cx="34" cy="500" r="3.5" fill="#FF66A8"/>
+      <g class="smil-live">
+        <circle r="3.2" fill="#7DD3FC"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#scan-rail-r"/></animateMotion></circle>
+      </g>
+      <circle class="smil-static" cx="34" cy="700" r="3" fill="#7DD3FC"/>
+    </g>
+  </svg>
+</svg>

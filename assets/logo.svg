@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A203A"/>
+      <stop offset="100%" stop-color="#0B0E1A"/>
+    </linearGradient>
+    <linearGradient id="ring-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="50%" stop-color="#8294FF"/>
+      <stop offset="100%" stop-color="#FF66A8"/>
+    </linearGradient>
+    <linearGradient id="star-pink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF88BE"/>
+      <stop offset="100%" stop-color="#FF66A8"/>
+    </linearGradient>
+    <linearGradient id="star-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE18D"/>
+      <stop offset="100%" stop-color="#F2C96B"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="50" fill="url(#bg-g)" stroke="url(#ring-g)" stroke-width="3.2"/>
+  <ellipse cx="64" cy="64" rx="44" ry="20" transform="rotate(-24 64 64)" fill="none" stroke="#8294FF" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <ellipse cx="64" cy="64" rx="44" ry="20" transform="rotate(24 64 64)" fill="none" stroke="#7DD3FC" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="3 5"/>
+  <path d="M51 32 Q51 54 73 54 Q51 54 51 76 Q51 54 29 54 Q51 54 51 32 Z" fill="url(#star-pink)"/>
+  <path d="M80 54 Q80 71 97 71 Q80 71 80 88 Q80 71 63 71 Q80 71 80 54 Z" fill="url(#star-gold)"/>
+  <path d="M40 78 Q40 84 46 84 Q40 84 40 90 Q40 84 34 84 Q40 84 40 78 Z" fill="#7DD3FC"/>
+  <path d="M84 34 Q84 39 89 39 Q84 39 84 44 Q84 39 79 39 Q84 39 84 34 Z" fill="#E8ECF8"/>
+</svg>

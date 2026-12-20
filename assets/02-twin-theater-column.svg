@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <style>
+      @keyframes pkt-flow { from { stroke-dashoffset: 300; } to { stroke-dashoffset: 0; } }
+      @keyframes px-blink { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+      .pcb-l { stroke-dasharray: 28 272; animation: pkt-flow 3.5s linear infinite; }
+      .pcb-r { stroke-dasharray: 28 272; animation: pkt-flow 3.5s linear infinite 1.7s; }
+      .px-n { animation: px-blink 2.8s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .pcb-l, .pcb-r, .px-n { animation: none !important; }
+      }
+    </style>
+  </defs>
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 48 1000" preserveAspectRatio="xMinYMid meet">
+    <g opacity="0.38">
+      <path d="M 30 34 L 12 34 L 12 220 L 20 232 L 20 760 L 12 772 L 12 966 L 30 966" fill="none" stroke="#8294FF" stroke-opacity="0.45" stroke-width="1.5"/>
+      <path class="pcb-l" d="M 30 34 L 12 34 L 12 220 L 20 232 L 20 760 L 12 772 L 12 966 L 30 966" fill="none" stroke="#FF66A8" stroke-width="2.4" stroke-linecap="square"/>
+      <rect class="px-n" x="9" y="180" width="6" height="6" fill="#7DD3FC"/>
+      <rect class="px-n" x="17" y="497" width="6" height="6" fill="#F2C96B"/>
+      <rect class="px-n" x="9" y="820" width="6" height="6" fill="#5CE1B8"/>
+    </g>
+  </svg>
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 48 1000" preserveAspectRatio="xMaxYMid meet">
+    <g opacity="0.38">
+      <path d="M 18 34 L 36 34 L 36 220 L 28 232 L 28 760 L 36 772 L 36 966 L 18 966" fill="none" stroke="#8294FF" stroke-opacity="0.45" stroke-width="1.5"/>
+      <path class="pcb-r" d="M 18 34 L 36 34 L 36 220 L 28 232 L 28 760 L 36 772 L 36 966 L 18 966" fill="none" stroke="#7DD3FC" stroke-width="2.4" stroke-linecap="square"/>
+      <rect class="px-n" x="33" y="180" width="6" height="6" fill="#FF66A8"/>
+      <rect class="px-n" x="25" y="497" width="6" height="6" fill="#C49BFF"/>
+      <rect class="px-n" x="33" y="820" width="6" height="6" fill="#F2C96B"/>
+    </g>
+  </svg>
+</svg>

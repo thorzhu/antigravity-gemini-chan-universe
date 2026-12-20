@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <style>
+      @keyframes star-stream { from { stroke-dashoffset: 320; } to { stroke-dashoffset: 0; } }
+      @keyframes col-tw { 0%, 100% { opacity: 0.35; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } }
+      .meridian-pulse { stroke-dasharray: 48 272; animation: star-stream 6s linear infinite; }
+      .col-st1 { animation: col-tw 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .col-st2 { animation: col-tw 6.8s ease-in-out infinite 2s; transform-box: fill-box; transform-origin: center; }
+      @media (prefers-reduced-motion: reduce) {
+        .meridian-pulse, .col-st1, .col-st2 { animation: none !important; }
+      }
+    </style>
+  </defs>
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 48 1000" preserveAspectRatio="xMinYMid meet">
+    <g opacity="0.38">
+      <line x1="16" y1="50" x2="16" y2="950" stroke="#8294FF" stroke-opacity="0.3" stroke-width="1.2" stroke-dasharray="4 8"/>
+      <line class="meridian-pulse" x1="16" y1="50" x2="16" y2="950" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round"/>
+      <line x1="10" y1="300" x2="22" y2="300" stroke="#8294FF" stroke-width="1"/>
+      <line x1="10" y1="700" x2="22" y2="700" stroke="#8294FF" stroke-width="1"/>
+      <path class="col-st1" d="M 16 140 Q 16 148 24 148 Q 16 148 16 156 Q 16 148 8 148 Q 16 148 16 140 Z" fill="#7DD3FC"/>
+      <path class="col-st2" d="M 16 492 Q 16 500 24 500 Q 16 500 16 508 Q 16 500 8 500 Q 16 500 16 492 Z" fill="#FF66A8"/>
+      <path class="col-st1" d="M 16 840 Q 16 848 24 848 Q 16 848 16 856 Q 16 848 8 848 Q 16 848 16 840 Z" fill="#F2C96B"/>
+    </g>
+  </svg>
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 48 1000" preserveAspectRatio="xMaxYMid meet">
+    <g opacity="0.38">
+      <line x1="32" y1="50" x2="32" y2="950" stroke="#C49BFF" stroke-opacity="0.3" stroke-width="1.2" stroke-dasharray="4 8"/>
+      <line class="meridian-pulse" x1="32" y1="950" x2="32" y2="50" stroke="#F2C96B" stroke-width="2" stroke-linecap="round"/>
+      <line x1="26" y1="300" x2="38" y2="300" stroke="#C49BFF" stroke-width="1"/>
+      <line x1="26" y1="700" x2="38" y2="700" stroke="#C49BFF" stroke-width="1"/>
+      <path class="col-st2" d="M 32 140 Q 32 148 40 148 Q 32 148 32 156 Q 32 148 24 148 Q 32 148 32 140 Z" fill="#F2C96B"/>
+      <path class="col-st1" d="M 32 492 Q 32 500 40 500 Q 32 500 32 508 Q 32 500 24 500 Q 32 500 32 492 Z" fill="#7DD3FC"/>
+      <path class="col-st2" d="M 32 840 Q 32 848 40 848 Q 32 848 32 856 Q 32 848 24 848 Q 32 848 32 840 Z" fill="#FF66A8"/>
+    </g>
+  </svg>
+</svg>

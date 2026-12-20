@@ -1,0 +1,21 @@
+{
+  "name": "antigravity-gemini-chan-universe",
+  "displayName": "Gemini娘 · 全套星穹宇宙 (Gemini-Chan Universe)",
+  "description": "Gemini娘全套星穹宇宙电影级动态主题插件：内置 3 套视频级 Animated WebP 实景动态壁纸（眨眼饮茶、咖啡热气流星、超频等离子旋涡烟花唱片）与 2 套纯 SVG 动态壁纸，全套配备 chatColumn 阅读列双轨。",
+  "version": "0.1.0",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "thorzhu",
+    "url": "https://github.com/thorzhu"
+  },
+  "homepage": "https://github.com/thorzhu/antigravity-gemini-chan-universe",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thorzhu/antigravity-gemini-chan-universe.git"
+  },
+  "suggestedPrompts": [
+    "预览或微调「全息星穹指挥舱」或「超频律动舱」主题配色",
+    "调整双子剧场桌宠动画的节奏或透明小窗不透明度",
+    "查看当前插件提供的 5 套 Gemini 娘动态主题预设"
+  ]
+}
