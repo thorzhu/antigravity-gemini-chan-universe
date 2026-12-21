@@ -85,14 +85,14 @@ irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/m
 
 | 主题名称 | 深/浅色 | 首页效果 | 聊天区效果 |
 | --- | --- | --- | --- |
-| **全息星穹指挥舱** | 深色 | 星轨雷达环、水平扫描线与全息微闪烁（SVG，跟随减少动画设置） | 右下角半透明圆形通讯小窗 + 两侧星轨细线 |
-| **双子剧场微缩生态** | 深色 | Q 版 Gemini 娘抛星、打字、奔跑、欢呼循环剧场（SVG，跟随减少动画设置） | 右下角安静打字小人 + 电路微光边轨 |
-| **彩虹晴空露台** | 浅色 | 晴空露台眨眼饮茶动态壁纸（Animated WebP） | 右下角低透明度立绘 + 棱镜细光边轨 |
-| **彩虹晴空露台 · 静态省电** | 浅色 | 晴空露台静态帧（`13 KiB`，省电/防晕动） | 同上（SVG 跟随减少动画设置） |
-| **星穹观测站** | 深色 | 咖啡热气与夜空流星动态壁纸（Animated WebP） | 右下角低透明度立绘 + 经纬星点边轨 |
-| **星穹观测站 · 静态省电** | 深色 | 星穹观测站静态帧（`20 KiB`，省电/防晕动） | 同上（SVG 跟随减少动画设置） |
-| **超频律动舱** | 深色 | 蓝紫旋涡、烟花与黑胶唱片动态壁纸（Animated WebP） | 右下角迷你唱片与 Q 版欢呼 + 律动能量轨 |
-| **超频律动舱 · 静态省电** | 深色 | 超频律动舱静态帧（`18 KiB`，省电/防晕动） | 同上（SVG 跟随减少动画设置） |
+| **全息星穹指挥舱** | 深色 | 星轨雷达环、水平扫描线与全息微闪烁（SVG，跟随减少动画设置） | 右下角动态全息通讯小窗（`1024×960` 透明 Animated WebP）+ 两侧星轨细线 |
+| **双子剧场微缩生态** | 深色 | Q 版 Gemini 娘抛星、打字、奔跑、欢呼循环剧场（SVG，跟随减少动画设置） | 右下角 4 动作 Q 版桌宠小剧场（`1024×960` 透明 Animated WebP）+ 电路微光边轨 |
+| **彩虹晴空露台** | 浅色 | 晴空露台完整坐姿眨眼饮茶动态壁纸（`1280×800` 16:10 满屏 Animated WebP） | 右下角眨眼饮茶圆窗 + Q 版跳动伴侣（`1024×960` Animated WebP）+ 棱镜边轨 |
+| **彩虹晴空露台 · 静态省电** | 浅色 | 晴空露台完整坐姿静态帧（`53 KiB`，省电/防晕动） | 低透明度立绘 + 棱镜细光边轨（SVG 跟随减少动画设置） |
+| **星穹观测站** | 深色 | 星穹观测站完整坐姿热气流星动态壁纸（`1280×800` 16:10 满屏 Animated WebP） | 右下角星空圆窗 + 流星 + Q 版伴侣（`1024×960` Animated WebP）+ 星点边轨 |
+| **星穹观测站 · 静态省电** | 深色 | 星穹观测站完整坐姿静态帧（`44 KiB`，省电/防晕动） | 低透明度立绘 + 经纬星点边轨（SVG 跟随减少动画设置） |
+| **超频律动舱** | 深色 | 蓝紫星云网格、烟花与黑胶唱片动态壁纸（`1280×720` 满屏 Animated WebP） | 右下角动态 Q 版 + 旋转唱片与频谱（`1024×960` Animated WebP）+ 律动能量轨 |
+| **超频律动舱 · 静态省电** | 深色 | 超频律动舱静态帧（`35 KiB`，省电/防晕动） | 迷你唱片与 Q 版欢呼 + 律动能量轨（SVG 跟随减少动画设置） |
 
 5 套主视觉首页与聊天区总览：
 
@@ -155,16 +155,16 @@ python3 scripts/build_video_wallpapers.py \
 
 | Theme ID | Mode | Home wallpaper | Chat corner opacity | `chatColumn` rail motif |
 | --- | --- | --- | --- | --- |
-| `01-gemini-hologram-dark` | Dark | `assets/01-hologram-home.svg` (173.6 KiB) | 18% circular comms window | Flowing cyan and pink telemetry rail with SMIL bead |
-| `02-gemini-twin-theater-dark` | Dark | `assets/02-twin-theater-home.svg` (180.3 KiB) | 25% typing chibi | Pixel PCB trace with flowing packet pulses |
-| `03a-gemini-day-terrace-light` | Light | `assets/03a-day-terrace-home.webp` (1.22 MiB, 109 frames) | 16% right portrait | Soft prism hairline rail with rising diamond glints |
-| `03a-gemini-day-terrace-light-static` | Light | `assets/03a-day-terrace-home-static.webp` (13.0 KiB, static) | 16% right portrait | Soft prism hairline rail with rising diamond glints |
-| `03b-gemini-night-observatory-dark` | Dark | `assets/03b-night-observatory-home.webp` (0.98 MiB, 56 frames) | 15% right portrait | Astronomical meridian tick rail with twinkling stars |
-| `03b-gemini-night-observatory-dark-static` | Dark | `assets/03b-night-observatory-home-static.webp` (20.3 KiB, static) | 15% right portrait | Astronomical meridian tick rail with twinkling stars |
-| `04-gemini-overclock-dark` | Dark | `assets/04-overclock-home.webp` (2.28 MiB, 112 frames) | 18% mini vinyl plus chibi | Dual-color energy conduit with rhythm ticks |
-| `04-gemini-overclock-dark-static` | Dark | `assets/04-overclock-home-static.webp` (18.3 KiB, static) | 18% mini vinyl plus chibi | Dual-color energy conduit with rhythm ticks |
+| `01-gemini-hologram-dark` | Dark | `assets/01-hologram-home.svg` (173.6 KiB) | `assets/01-hologram-chat.webp` (771.4 KiB, 48 frames, 1024x960) | Telemetry rail + holo snow + 11-frame Q-chibi runner (`01-hologram-column-pet.svg`, 134.3 KiB) |
+| `02-gemini-twin-theater-dark` | Dark | `assets/02-twin-theater-home.svg` (180.3 KiB) | `assets/02-twin-theater-chat.webp` (423.1 KiB, 72 frames, Holo Prism `</>` + pixel EQ) | Pixel PCB trace + pixel snow + 11-frame Q-chibi runner (`02-twin-theater-column-pet.svg`, 133.5 KiB) |
+| `03a-gemini-day-terrace-light` | Light | `assets/03a-day-terrace-home.webp` (1.55 MiB, 108 frames, 1280x800) | `assets/03a-day-terrace-chat.webp` (675.2 KiB, 66 frames, cameo) | Prism rail + sakura petals + 11-frame Q-chibi runner (`03a-day-terrace-column-pet.svg`, 133.8 KiB) |
+| `03a-gemini-day-terrace-light-static` | Light | `assets/03a-day-terrace-home-static.webp` (52.8 KiB, static) | 16% right portrait (SVG) | Soft prism hairline rail with rising diamond glints (`03a-day-terrace-column.svg`) |
+| `03b-gemini-night-observatory-dark` | Dark | `assets/03b-night-observatory-home.webp` (1.19 MiB, 56 frames, 1280x800) | `assets/03b-night-observatory-chat.webp` (441.0 KiB, 43 frames, cameo + shooting star) | Meridian rail + winter snow + 11-frame Q-chibi runner (`03b-night-observatory-column-pet.svg`, 134.4 KiB) |
+| `03b-gemini-night-observatory-dark-static` | Dark | `assets/03b-night-observatory-home-static.webp` (44.0 KiB, static) | 15% right portrait (SVG) | Astronomical meridian tick rail with twinkling stars (`03b-night-observatory-column.svg`) |
+| `04-gemini-overclock-dark` | Dark | `assets/04-overclock-home.webp` (3.09 MiB, 112 frames, 1280x720) | `assets/04-overclock-chat.webp` (783.4 KiB, 56 frames, spinning vinyl + EQ) | Energy conduit + starlight snow + 11-frame Q-chibi runner (`04-overclock-column-pet.svg`, 133.2 KiB) |
+| `04-gemini-overclock-dark-static` | Dark | `assets/04-overclock-home-static.webp` (34.6 KiB, static) | 18% mini vinyl plus chibi (SVG) | Dual-color energy conduit with rhythm ticks (`04-overclock-column.svg`) |
 
-All 3 Animated WebP wallpapers run at `1280x720`, `16 fps`, quality `76`, and `Loop Count: 0`. All 12 wallpaper SVGs include `@media (prefers-reduced-motion: reduce)` fallbacks and keep the central Chat code reading area unobstructed (`centerNonZeroOver10 = 0` and `midPx = 0`).
+Home Animated WebPs (`03a`/`03b` at `1280x800` 16:10 @ `16 fps`, q=`76`; `04` at `1280x720` @ `16 fps`, q=`82`) and Chat Animated WebPs (`1024x960` viewport-safe transparent @ `10–12 fps`, q=`84`, free of duplicate Q-chibis) all run with `Loop Count: 0`. Dynamic `chatColumn` pet SVGs (`*-column-pet.svg`) embed an 11-frame Q-chibi sprite strip (4-frame alternating run stride, blink idle, crouch anticipation, cheer jump, 2-frame typing, star toss) + pure-CSS falling snow/petals anchored above the default single-line composer border, while `-static` themes remain on minimal `*-column.svg` rails. All wallpaper SVGs include `@media (prefers-reduced-motion: reduce)` fallbacks and keep the central Chat code reading area unobstructed (`centerNonZeroOver10 = 0` and `midPx = 0`).
 
 ![Animated WebP 关键帧抽查](docs/preview-webp-frames.png)
 
@@ -200,13 +200,17 @@ antigravity-gemini-chan-universe/
   themes/                     # 8 theme preset JSON files (5 animated + 3 static)
   assets/
     logo.svg                  # Plugin icon
-    *.svg                     # 12 animated Home, Chat, and chatColumn SVGs
-    *-home.webp               # 3 looping 1280x720 Animated WebP Home wallpapers
+    *.svg                     # 17 animated Home, Chat, and chatColumn SVGs (incl. 5 composer-top pet SVGs)
+    *-home.webp               # 3 looping Animated WebP Home wallpapers
+    *-chat.webp               # 5 looping 1024x960 viewport-safe transparent Chat Animated WebPs
     *-home-static.webp        # 3 frame-1 still WebPs for static power-saving presets
     *.png                     # Source transparent portrait and sprite sheet PNGs
-    chibi-frames/             # Individual 356x756 transparent action frames
+    chibi-frames/             # Individual transparent Q-chibi action & run-stride PNG frames
   scripts/
     build_theme.py            # Reproducible SVG, static WebP, and 8-theme generator
+    build_column_pets.py      # 5 composer-top 11-frame Q-chibi + ambient snow/petal chatColumn SVGs
+    extract_chibi_frames.py   # Clean chroma-key extractor for 2x2 chibi sprite sheets
+    build_chat_webps.py       # 5 viewport-safe transparent Chat Animated WebPs
     build_video_wallpapers.py # Reproducible 3-video Animated WebP pipeline
     rebuild_chibi_sheet.py    # Lossless 4-equal-cell chibi sprite sheet builder
     video_to_webp.py          # General MP4 -> looping <=4 MiB WebP converter

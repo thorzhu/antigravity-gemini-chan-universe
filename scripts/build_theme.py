@@ -1947,8 +1947,8 @@ def main() -> None:
             "syntax": DARK_SYNTAX,
             "wallpapers": {
                 "home": {"src": "assets/01-hologram-home.svg", "rendering": "auto", "opacity": 1},
-                "chat": {"src": "assets/01-hologram-chat.svg", "rendering": "auto", "opacity": 1},
-                "chatColumn": {"src": "assets/01-hologram-column.svg", "rendering": "auto", "opacity": 1},
+                "chat": {"src": "assets/01-hologram-chat.webp", "rendering": "auto", "opacity": 1},
+                "chatColumn": {"src": "assets/01-hologram-column-pet.svg", "rendering": "auto", "opacity": 1},
             },
         },
         {
@@ -1959,8 +1959,8 @@ def main() -> None:
             "syntax": DARK_SYNTAX,
             "wallpapers": {
                 "home": {"src": "assets/02-twin-theater-home.svg", "rendering": "auto", "opacity": 1},
-                "chat": {"src": "assets/02-twin-theater-chat.svg", "rendering": "auto", "opacity": 1},
-                "chatColumn": {"src": "assets/02-twin-theater-column.svg", "rendering": "auto", "opacity": 1},
+                "chat": {"src": "assets/02-twin-theater-chat.webp", "rendering": "auto", "opacity": 1},
+                "chatColumn": {"src": "assets/02-twin-theater-column-pet.svg", "rendering": "auto", "opacity": 1},
             },
         },
         {
@@ -1971,8 +1971,8 @@ def main() -> None:
             "syntax": LIGHT_SYNTAX,
             "wallpapers": {
                 "home": {"src": "assets/03a-day-terrace-home.webp", "rendering": "auto", "opacity": 1},
-                "chat": {"src": "assets/03a-day-terrace-chat.svg", "rendering": "auto", "opacity": 1},
-                "chatColumn": {"src": "assets/03a-day-terrace-column.svg", "rendering": "auto", "opacity": 1},
+                "chat": {"src": "assets/03a-day-terrace-chat.webp", "rendering": "auto", "opacity": 1},
+                "chatColumn": {"src": "assets/03a-day-terrace-column-pet.svg", "rendering": "auto", "opacity": 1},
             },
         },
         {
@@ -1983,8 +1983,8 @@ def main() -> None:
             "syntax": DARK_SYNTAX,
             "wallpapers": {
                 "home": {"src": "assets/03b-night-observatory-home.webp", "rendering": "auto", "opacity": 1},
-                "chat": {"src": "assets/03b-night-observatory-chat.svg", "rendering": "auto", "opacity": 1},
-                "chatColumn": {"src": "assets/03b-night-observatory-column.svg", "rendering": "auto", "opacity": 1},
+                "chat": {"src": "assets/03b-night-observatory-chat.webp", "rendering": "auto", "opacity": 1},
+                "chatColumn": {"src": "assets/03b-night-observatory-column-pet.svg", "rendering": "auto", "opacity": 1},
             },
         },
         {
@@ -1995,8 +1995,8 @@ def main() -> None:
             "syntax": DARK_SYNTAX,
             "wallpapers": {
                 "home": {"src": "assets/04-overclock-home.webp", "rendering": "auto", "opacity": 1},
-                "chat": {"src": "assets/04-overclock-chat.svg", "rendering": "auto", "opacity": 1},
-                "chatColumn": {"src": "assets/04-overclock-column.svg", "rendering": "auto", "opacity": 1},
+                "chat": {"src": "assets/04-overclock-chat.webp", "rendering": "auto", "opacity": 1},
+                "chatColumn": {"src": "assets/04-overclock-column-pet.svg", "rendering": "auto", "opacity": 1},
             },
         },
         {

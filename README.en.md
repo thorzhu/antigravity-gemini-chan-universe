@@ -83,16 +83,16 @@ irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/m
 
 ## Included presets (8 total: 5 animated + 3 static)
 
-| Preset ID | Mode | Home wallpaper | Reduced motion / battery |
-| --- | --- | --- | --- |
-| `01-gemini-hologram-dark` | Dark | Holographic radar rings & scanlines (SVG) | Native `prefers-reduced-motion` |
-| `02-gemini-twin-theater-dark` | Dark | 4-frame chibi sprite theater (SVG) | Native `prefers-reduced-motion` |
-| `03a-gemini-day-terrace-light` | Light | Daylight terrace Animated WebP | Use `-static` variant below |
-| `03a-gemini-day-terrace-light-static` | Light | Frame-1 still WebP (`13 KiB`) | Static Home + reduced-motion Chat |
-| `03b-gemini-night-observatory-dark` | Dark | Night observatory steam & stars Animated WebP | Use `-static` variant below |
-| `03b-gemini-night-observatory-dark-static` | Dark | Frame-1 still WebP (`20 KiB`) | Static Home + reduced-motion Chat |
-| `04-gemini-overclock-dark` | Dark | Plasma vortex, fireworks & vinyl Animated WebP | Use `-static` variant below |
-| `04-gemini-overclock-dark-static` | Dark | Frame-1 still WebP (`18 KiB`) | Static Home + reduced-motion Chat |
+| Preset ID | Mode | Home wallpaper | Chat & composer-top companion | Reduced motion / battery |
+| --- | --- | --- | --- | --- |
+| `01-gemini-hologram-dark` | Dark | Holographic radar rings & scanlines (SVG) | Animated WebP corner cameo + 11-frame composer-top Q-chibi runner & holo snow | Native `prefers-reduced-motion` |
+| `02-gemini-twin-theater-dark` | Dark | 4-frame chibi sprite theater (SVG) | Holo Prism `</>` & pixel EQ + 11-frame composer-top Q-chibi runner & pixel snow | Native `prefers-reduced-motion` |
+| `03a-gemini-day-terrace-light` | Light | Daylight terrace Animated WebP | Animated WebP terrace cameo + 11-frame composer-top Q-chibi runner & sakura petals | Use `-static` variant below |
+| `03a-gemini-day-terrace-light-static` | Light | Frame-1 still WebP (`53 KiB`) | Static corner SVG (no composer pet) | Static Home + reduced-motion Chat |
+| `03b-gemini-night-observatory-dark` | Dark | Night observatory steam & stars Animated WebP | Animated WebP starry cameo + 11-frame composer-top Q-chibi runner & winter snow | Use `-static` variant below |
+| `03b-gemini-night-observatory-dark-static` | Dark | Frame-1 still WebP (`44 KiB`) | Static corner SVG (no composer pet) | Static Home + reduced-motion Chat |
+| `04-gemini-overclock-dark` | Dark | Plasma vortex, fireworks & vinyl Animated WebP | Spinning neon vinyl & spectrum EQ + 11-frame composer-top Q-chibi runner & starlight snow | Use `-static` variant below |
+| `04-gemini-overclock-dark-static` | Dark | Frame-1 still WebP (`35 KiB`) | Static corner SVG (no composer pet) | Static Home + reduced-motion Chat |
 
 ![5-preset Home overview](docs/preview-home.png)
 

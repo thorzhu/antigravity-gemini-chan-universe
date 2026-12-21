@@ -49,12 +49,12 @@
       "opacity": 1
     },
     "chat": {
-      "src": "assets/04-overclock-chat.svg",
+      "src": "assets/04-overclock-chat.webp",
       "rendering": "auto",
       "opacity": 1
     },
     "chatColumn": {
-      "src": "assets/04-overclock-column.svg",
+      "src": "assets/04-overclock-column-pet.svg",
       "rendering": "auto",
       "opacity": 1
     }

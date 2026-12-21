@@ -49,12 +49,12 @@
       "opacity": 1
     },
     "chat": {
-      "src": "assets/02-twin-theater-chat.svg",
+      "src": "assets/02-twin-theater-chat.webp",
       "rendering": "auto",
       "opacity": 1
     },
     "chatColumn": {
-      "src": "assets/02-twin-theater-column.svg",
+      "src": "assets/02-twin-theater-column-pet.svg",
       "rendering": "auto",
       "opacity": 1
     }

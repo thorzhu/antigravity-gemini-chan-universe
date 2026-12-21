@@ -15,8 +15,13 @@ import tempfile
 import zlib
 from pathlib import Path
 
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUT_DIR = ROOT / "assets"
+DEFAULT_DAY_BASE = DEFAULT_OUT_DIR / "03a-day-terrace-base.jpg"
+DEFAULT_NIGHT_BASE = DEFAULT_OUT_DIR / "03b-night-observatory-base.jpg"
 
 MAX_WEBP_BYTES = 4 * 1024 * 1024
 TARGET_WEBP_BYTES = int(3.85 * 1024 * 1024)
@@ -36,6 +41,14 @@ LADDER = [
     (1024, 576, 14, 70),
     (960, 540, 12, 64),
     (960, 540, 10, 56),
+]
+
+LADDER_16X10 = [
+    (1280, 800, 16, 76),
+    (1280, 800, 14, 70),
+    (1024, 640, 16, 74),
+    (1024, 640, 14, 70),
+    (960, 600, 12, 64),
 ]
 
 
@@ -115,8 +128,6 @@ def build_masks(tmp: Path) -> dict[str, Path]:
         "v1_center": (720, 426, make_rect_mask(720, 426, left=72, right=72, top=36, bottom=68, notch_tl=(68, 32, 24))),
         "v1_vinyl": (290, 310, make_ellipse_mask(290, 310, inner_frac=0.66)),
         "v1_eq": (230, 110, make_rect_mask(230, 110, left=18, right=18, top=18, bottom=18)),
-        "v2_day": (765, 459, make_rect_mask(765, 459, left=165, right=0, top=36, bottom=120)),
-        "v2_night": (1015, 459, make_rect_mask(1015, 459, left=155, right=0, top=36, bottom=120)),
     }
     paths = {}
     for key, (w, h, buf) in specs.items():
@@ -175,75 +186,166 @@ def encode_overclock_webp(overclock_video: Path, masks: dict[str, Path], tmp: Pa
     raise RuntimeError("04-overclock-home.webp exceeded size budget at all ladder rungs")
 
 
-def encode_day_webp(day_night_video: Path, masks: dict[str, Path], tmp: Path, out_path: Path) -> tuple[int, int, int, int, list[Path]]:
-    """Video 2 Day (0.20..3.60s) -> 03a-day-terrace-home.webp (seamless 6.8s ping-pong loop)."""
-    for w, h, fps, q in LADDER:
-        cand = tmp / f"03a_{w}x{h}_{fps}_{q}.webp"
-        snaps = [tmp / f"03a_snap_{i}.png" for i in range(3)]
-        n_total = int(6.8 * fps)
-        s0, s1, s2 = 4, n_total // 2, int(n_total * 0.85)
-        fc = (
-            f"color=c=0xF7F9FE:s=1280x720:r={fps}[bg];"
-            f"[0:v]trim=start=0.20:end=3.60,setpts=PTS-STARTPTS,fps={fps},"
-            f"format=rgba,crop=765:459:515:76[fg];"
-            f"[1:v]format=gray[al];"
-            f"[fg][al]alphamerge[fg_a];"
-            f"[bg][fg_a]overlay=515:0:shortest=1,scale={w}:{h}:flags=lanczos,split=2[fwd][rev_in];"
-            f"[rev_in]reverse,setpts=PTS-STARTPTS[rev];"
-            f"[fwd][rev]concat=n=2:v=1:a=0,format=yuv420p,split=4[out][p0][p1][p2];"
-            f"[p0]select=eq(n\\,{s0})[f0];"
-            f"[p1]select=eq(n\\,{s1})[f1];"
-            f"[p2]select=eq(n\\,{s2})[f2]"
-        )
-        run_ffmpeg([
-            "-i", str(day_night_video),
-            "-i", str(masks["v2_day"]),
-            "-filter_complex", fc,
-            "-map", "[out]", "-c:v", "libwebp_anim", "-loop", "0", "-q:v", str(q), "-compression_level", "4", str(cand),
-            "-map", "[f0]", "-frames:v", "1", "-update", "1", str(snaps[0]),
-            "-map", "[f1]", "-frames:v", "1", "-update", "1", str(snaps[1]),
-            "-map", "[f2]", "-frames:v", "1", "-update", "1", str(snaps[2]),
-        ])
+def decode_video_rgb(video: Path, start: float, end: float, fps: int) -> np.ndarray:
+    """Decode video segment at 1280x720 RGB24 via ffmpeg pipe."""
+    raw = subprocess.check_output([
+        require_bin("ffmpeg"), "-v", "error",
+        "-ss", str(start), "-to", str(end),
+        "-i", str(video),
+        "-vf", f"fps={fps},scale=1280:720:flags=lanczos,format=rgb24",
+        "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
+    ])
+    return np.frombuffer(raw, dtype=np.uint8).reshape(-1, 720, 1280, 3).astype(np.float32)
+
+
+def transform_16x10_subregion(img_720: Image.Image) -> Image.Image:
+    """Map a 1280x720 video/mask frame onto the (240, 0)-(1280, 540) subregion of 1280x800 outpaint bases."""
+    return img_720.crop((0, 56, 1280, 720)).resize((1040, 540), Image.Resampling.LANCZOS)
+
+
+def encode_frames_webp(frames: list[np.ndarray], fps: int, w: int, h: int, q: int, tmp: Path, prefix: str) -> tuple[Path, list[Path]]:
+    """Encode RGB uint8 frames to looping Animated WebP and save 3 sample PNG snapshots."""
+    fdir = tmp / f"{prefix}_{w}x{h}_{fps}_{q}"
+    fdir.mkdir(parents=True, exist_ok=True)
+    n_total = len(frames)
+    snap_idxs = [min(3, n_total - 1), n_total // 2, min(int(n_total * 0.85), n_total - 1)]
+    snaps = [tmp / f"{prefix}_snap_{k}.png" for k in range(3)]
+    for i, arr in enumerate(frames):
+        im = Image.fromarray(arr, mode="RGB")
+        if (w, h) != (arr.shape[1], arr.shape[0]):
+            im = im.resize((w, h), Image.Resampling.LANCZOS)
+        p = fdir / f"f_{i:03d}.png"
+        im.save(p)
+        for k, sidx in enumerate(snap_idxs):
+            if i == sidx:
+                shutil.copy2(p, snaps[k])
+    cand = tmp / f"{prefix}_{w}x{h}_{fps}_{q}.webp"
+    run_ffmpeg([
+        "-framerate", str(fps),
+        "-i", str(fdir / "f_%03d.png"),
+        "-c:v", "libwebp_anim",
+        "-loop", "0",
+        "-pix_fmt", "yuv420p",
+        "-q:v", str(q),
+        "-compression_level", "4",
+        str(cand),
+    ])
+    return cand, snaps
+
+
+def build_bottom_ramp_16x10() -> np.ndarray:
+    ramp = np.ones((540, 1, 1), dtype=np.float32)
+    for r in range(24):
+        ramp[540 - 24 + r, 0, 0] = cos_ramp((23 - r) / 23.0)
+    return ramp
+
+
+def encode_day_webp(day_night_video: Path, day_base_path: Path, tmp: Path, out_path: Path) -> tuple[int, int, int, int, list[Path]]:
+    """Video 2 Day (0.20..3.60s) -> 16:10 full-body 03a-day-terrace-home.webp (seamless ping-pong loop)."""
+    day_base = np.array(
+        Image.open(day_base_path).convert("RGB").resize((1280, 800), Image.Resampling.LANCZOS),
+        dtype=np.float32,
+    )
+    # Surgical L-shaped live-video mask in 1280x720 source space, mapped cleanly to (240,0)-(1280,540)
+    m_img = Image.new("L", (1280, 720), 0)
+    md = ImageDraw.Draw(m_img)
+    md.rectangle([560, 94, 1280, 526], fill=255)
+    md.rectangle([902, 518, 1280, 720], fill=255)
+    m_img = m_img.filter(ImageFilter.GaussianBlur(radius=14))
+    m_sub = transform_16x10_subregion(m_img)
+    mask_s = (np.array(m_sub, dtype=np.float32) / 255.0)[..., None] * build_bottom_ramp_16x10()
+
+    for w, h, fps, q in LADDER_16X10:
+        vid_frames = decode_video_rgb(day_night_video, 0.20, 3.60, fps)
+        fwd = []
+        for f in vid_frames:
+            vf_s = np.array(transform_16x10_subregion(Image.fromarray(f.astype(np.uint8), mode="RGB")), dtype=np.float32)
+            out = day_base.copy()
+            out[0:540, 240:1280] = vf_s * mask_s + out[0:540, 240:1280] * (1.0 - mask_s)
+            fwd.append(np.clip(out, 0, 255).astype(np.uint8))
+        seq = fwd + fwd[-2:0:-1]
+        cand, snaps = encode_frames_webp(seq, fps, w, h, q, tmp, "03a")
         sz = cand.stat().st_size
-        print(f"  03a-day candidate {w}x{h}@{fps}fps q={q}: {sz / 1024 / 1024:.2f} MiB")
+        print(f"  03a-day candidate {w}x{h}@{fps}fps q={q} ({len(seq)}f): {sz / 1024 / 1024:.2f} MiB")
         if sz <= TARGET_WEBP_BYTES:
             shutil.copy2(cand, out_path)
             return w, h, fps, q, snaps
     raise RuntimeError("03a-day-terrace-home.webp exceeded size budget at all ladder rungs")
 
 
-def encode_night_webp(day_night_video: Path, masks: dict[str, Path], tmp: Path, out_path: Path) -> tuple[int, int, int, int, list[Path]]:
-    """Video 2 Night (5.50..9.85s) -> 03b-night-observatory-home.webp (seamless 3.5s forward loop)."""
-    for w, h, fps, q in LADDER:
-        cand = tmp / f"03b_{w}x{h}_{fps}_{q}.webp"
-        snaps = [tmp / f"03b_snap_{i}.png" for i in range(3)]
-        n_total = int(3.5 * fps)
-        s0, s1, s2 = 3, n_total // 2, int(n_total * 0.85)
-        fc = (
-            f"color=c=0x0B0E1A:s=1280x720:r={fps}[bg];"
-            f"[0:v]trim=start=5.50:end=9.85,setpts=PTS-STARTPTS,fps={fps},"
-            f"format=rgba,crop=1015:459:265:76[fg];"
-            f"[1:v]format=gray[al];"
-            f"[fg][al]alphamerge[fg_a];"
-            f"[bg][fg_a]overlay=265:0:shortest=1,scale={w}:{h}:flags=lanczos,split=2[full1][full2];"
-            f"[full1]trim=start=0.85:end=4.35,setpts=PTS-STARTPTS,fps={fps}[body];"
-            f"[full2]trim=start=0.0:end=0.85,setpts=PTS-STARTPTS,fps={fps}[tail];"
-            f"[body][tail]xfade=transition=fade:duration=0.85:offset=2.65,format=yuv420p,split=4[out][p0][p1][p2];"
-            f"[p0]select=eq(n\\,{s0})[f0];"
-            f"[p1]select=eq(n\\,{s1})[f1];"
-            f"[p2]select=eq(n\\,{s2})[f2]"
-        )
-        run_ffmpeg([
-            "-i", str(day_night_video),
-            "-i", str(masks["v2_night"]),
-            "-filter_complex", fc,
-            "-map", "[out]", "-c:v", "libwebp_anim", "-loop", "0", "-q:v", str(q), "-compression_level", "4", str(cand),
-            "-map", "[f0]", "-frames:v", "1", "-update", "1", str(snaps[0]),
-            "-map", "[f1]", "-frames:v", "1", "-update", "1", str(snaps[1]),
-            "-map", "[f2]", "-frames:v", "1", "-update", "1", str(snaps[2]),
-        ])
+def encode_night_webp(day_night_video: Path, night_base_path: Path, tmp: Path, out_path: Path) -> tuple[int, int, int, int, list[Path]]:
+    """Video 2 Night (5.50..9.85s) -> 16:10 full-body 03b-night-observatory-home.webp (seamless forward xfade loop)."""
+    night_base = np.array(
+        Image.open(night_base_path).convert("RGB").resize((1280, 800), Image.Resampling.LANCZOS),
+        dtype=np.float32,
+    )
+    m_img = Image.new("L", (1280, 720), 0)
+    mn = ImageDraw.Draw(m_img)
+    mn.rectangle([400, 78, 1075, 418], fill=255)
+    mn.rectangle([282, 96, 1280, 418], fill=255)
+    mn.rectangle([832, 410, 1280, 526], fill=255)
+    mn.rectangle([908, 518, 1280, 720], fill=255)
+    mn.ellipse([682, 338, 822, 456], fill=0)
+    m_img = m_img.filter(ImageFilter.GaussianBlur(radius=14))
+    m_sub = transform_16x10_subregion(m_img)
+    mask_s = (np.array(m_sub, dtype=np.float32) / 255.0)[..., None] * build_bottom_ramp_16x10()
+
+    ref_zone = np.zeros((540, 1040), dtype=bool)
+    ref_zone[40:300, 260:920] = True
+    base_sub = night_base[0:540, 240:1280]
+
+    sy, sx = np.mgrid[0:89, 0:89].astype(np.float32)
+    steam_feath = np.exp(-(((sx - 44.0) / 32.0) ** 2 + ((sy - 44.0) / 35.0) ** 2) * 1.4)[..., None]
+
+    for w, h, fps, q in LADDER_16X10:
+        vid_frames = decode_video_rgb(day_night_video, 5.50, 9.85, fps)
+        vid_s = [
+            np.array(transform_16x10_subregion(Image.fromarray(f.astype(np.uint8), mode="RGB")), dtype=np.float32)
+            for f in vid_frames
+        ]
+        # Match live video exposure/color to night_base so feathered transitions vanish seamlessly
+        v0 = vid_s[0]
+        gain = np.zeros(3, dtype=np.float32)
+        bias = np.zeros(3, dtype=np.float32)
+        for ch in range(3):
+            vx = v0[ref_zone, ch]
+            bx = base_sub[ref_zone, ch]
+            gain[ch] = np.std(bx) / max(1e-3, np.std(vx))
+            bias[ch] = np.mean(bx) - gain[ch] * np.mean(vx)
+
+        # Extract moving coffee steam delta from 1280x720 source (620..730, 405..515) and map onto mug rim (794..883, 225..314)
+        steam_clip = vid_frames[:, 405:515, 620:730, :]
+        steam_floor = np.percentile(steam_clip, 10, axis=0)
+
+        comp_raw = []
+        for idx, vf_s in enumerate(vid_s):
+            adj = np.clip(vf_s * gain[None, None, :] + bias[None, None, :], 0, 255)
+            out = night_base.copy()
+            out[0:540, 240:1280] = adj * mask_s + out[0:540, 240:1280] * (1.0 - mask_s)
+            raw_delta = np.clip(steam_clip[idx] - steam_floor, 0, 255).astype(np.uint8)
+            s_delta_r = np.array(Image.fromarray(raw_delta, mode="RGB").resize((89, 89), Image.Resampling.LANCZOS), dtype=np.float32)
+            s_delta = s_delta_r * steam_feath * 0.85
+            patch = out[225:314, 794:883]
+            out[225:314, 794:883] = 255.0 - (255.0 - patch) * (255.0 - s_delta) / 255.0
+            comp_raw.append(np.clip(out, 0, 255))
+
+        # Seamless 0.85s forward crossfade loop (shooting star & steam always move forward!)
+        xf = max(4, int(round(0.85 * fps)))
+        body = comp_raw[xf:]
+        head = comp_raw[:xf]
+        seq = []
+        for i in range(len(body)):
+            if i >= len(body) - xf:
+                k = i - (len(body) - xf)
+                a = (k + 1) / (xf + 1)
+                blended = body[i] * (1.0 - a) + head[k] * a
+                seq.append(np.clip(blended, 0, 255).astype(np.uint8))
+            else:
+                seq.append(body[i].astype(np.uint8))
+
+        cand, snaps = encode_frames_webp(seq, fps, w, h, q, tmp, "03b")
         sz = cand.stat().st_size
-        print(f"  03b-night candidate {w}x{h}@{fps}fps q={q}: {sz / 1024 / 1024:.2f} MiB")
+        print(f"  03b-night candidate {w}x{h}@{fps}fps q={q} ({len(seq)}f): {sz / 1024 / 1024:.2f} MiB")
         if sz <= TARGET_WEBP_BYTES:
             shutil.copy2(cand, out_path)
             return w, h, fps, q, snaps
@@ -281,59 +383,70 @@ def validate_and_tile(
 
     if preview_out is not None:
         preview_out.parent.mkdir(parents=True, exist_ok=True)
+        n_rows = len(outputs)
         inputs_args = []
         for p in tile_inputs:
             inputs_args.extend(["-i", str(p)])
-        filter_parts = [f"[{i}:v]scale=560:-1[v{i}]" for i in range(9)]
-        row0 = "[v0][v1][v2]hstack=inputs=3[r0]"
-        row1 = "[v3][v4][v5]hstack=inputs=3[r1]"
-        row2 = "[v6][v7][v8]hstack=inputs=3[r2]"
-        fc = ";".join(filter_parts + [row0, row1, row2, "[r0][r1][r2]vstack=inputs=3[out]"])
-        run_ffmpeg([*inputs_args, "-filter_complex", fc, "-map", "[out]", str(preview_out)])
+        filter_parts = [f"[{i}:v]scale=560:-1[v{i}]" for i in range(n_rows * 3)]
+        row_labels = []
+        for r in range(n_rows):
+            row_labels.append(f"[r{r}]")
+            filter_parts.append(f"[v{r*3}][v{r*3+1}][v{r*3+2}]hstack=inputs=3[r{r}]")
+        if n_rows == 1:
+            fc = ";".join(filter_parts)
+            out_map = "[r0]"
+        else:
+            fc = ";".join(filter_parts + [f"{''.join(row_labels)}vstack=inputs={n_rows}[out]"])
+            out_map = "[out]"
+        run_ffmpeg([*inputs_args, "-filter_complex", fc, "-map", out_map, str(preview_out)])
         print(f"Contact sheet saved: {preview_out} ({preview_out.stat().st_size} B)")
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Rebuild the 3 Animated WebP Home wallpapers from source videos.")
-    parser.add_argument("--day-night-video", required=True, type=Path, help="Source MP4 used for 03a (day) and 03b (night).")
-    parser.add_argument("--overclock-video", required=True, type=Path, help="Source MP4 used for 04 (overclock).")
+    parser = argparse.ArgumentParser(description="Rebuild Animated WebP Home wallpapers from source videos.")
+    parser.add_argument("--day-night-video", default=None, type=Path, help="Source MP4 used for 03a (day) and 03b (night).")
+    parser.add_argument("--day-base", default=DEFAULT_DAY_BASE, type=Path, help="Clean UI-free 16:9 Day base plate.")
+    parser.add_argument("--night-base", default=DEFAULT_NIGHT_BASE, type=Path, help="Clean UI-free 16:9 Night base plate.")
+    parser.add_argument("--overclock-video", default=None, type=Path, help="Source MP4 used for 04 (overclock).")
     parser.add_argument("--out-dir", default=DEFAULT_OUT_DIR, type=Path, help="Output directory for generated .webp files (default: assets/).")
-    parser.add_argument("--preview-out", default=None, type=Path, help="Optional path to write the 3x3 keyframe contact sheet PNG.")
+    parser.add_argument("--preview-out", default=None, type=Path, help="Optional path to write the keyframe contact sheet PNG.")
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
-    day_night_video = args.day_night_video.expanduser().resolve()
-    overclock_video = args.overclock_video.expanduser().resolve()
+    if not args.day_night_video and not args.overclock_video:
+        raise SystemExit("Provide at least one of --day-night-video or --overclock-video.")
+    day_night_video = args.day_night_video.expanduser().resolve() if args.day_night_video else None
+    overclock_video = args.overclock_video.expanduser().resolve() if args.overclock_video else None
+    day_base = args.day_base.expanduser().resolve()
+    night_base = args.night_base.expanduser().resolve()
     out_dir = args.out_dir.expanduser().resolve()
     preview_out = args.preview_out.expanduser().resolve() if args.preview_out else None
 
-    assert overclock_video.is_file(), f"Missing --overclock-video: {overclock_video}"
-    assert day_night_video.is_file(), f"Missing --day-night-video: {day_night_video}"
+    if overclock_video is not None:
+        assert overclock_video.is_file(), f"Missing --overclock-video: {overclock_video}"
+    if day_night_video is not None:
+        assert day_night_video.is_file(), f"Missing --day-night-video: {day_night_video}"
+        assert day_base.is_file(), f"Missing --day-base: {day_base}"
+        assert night_base.is_file(), f"Missing --night-base: {night_base}"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
-        masks = build_masks(tmp)
-        p_04 = out_dir / "04-overclock-home.webp"
-        p_03a = out_dir / "03a-day-terrace-home.webp"
-        p_03b = out_dir / "03b-night-observatory-home.webp"
-
+        outputs = {}
         print("Encoding Animated WebP Home wallpapers...")
-        meta_04 = encode_overclock_webp(overclock_video, masks, tmp, p_04)
-        meta_03a = encode_day_webp(day_night_video, masks, tmp, p_03a)
-        meta_03b = encode_night_webp(day_night_video, masks, tmp, p_03b)
+        if overclock_video is not None:
+            masks = build_masks(tmp)
+            p_04 = out_dir / "04-overclock-home.webp"
+            outputs["04_overclock"] = (p_04, encode_overclock_webp(overclock_video, masks, tmp, p_04))
+        if day_night_video is not None:
+            p_03a = out_dir / "03a-day-terrace-home.webp"
+            p_03b = out_dir / "03b-night-observatory-home.webp"
+            outputs["03a_day"] = (p_03a, encode_day_webp(day_night_video, day_base, tmp, p_03a))
+            outputs["03b_night"] = (p_03b, encode_night_webp(day_night_video, night_base, tmp, p_03b))
 
-        validate_and_tile(
-            {
-                "04_overclock": (p_04, meta_04),
-                "03a_day": (p_03a, meta_03a),
-                "03b_night": (p_03b, meta_03b),
-            },
-            tmp,
-            preview_out,
-        )
+        validate_and_tile(outputs, tmp, preview_out)
 
 
 if __name__ == "__main__":
