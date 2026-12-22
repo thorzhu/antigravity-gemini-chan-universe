@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- `assets/night-keyframes/` (6 aligned `540×536` pose keyframes + closed-eye blink patch) and `scripts/build_night_observatory_live.py` for the 10.0s 7-pose Night Observatory animated pipeline.
+- `--video <mp4>` seamless ECC+DIS loop-bridging mode in `scripts/upgrade_overclock_home.py`.
+
+### Changed
+- Upgraded `assets/03b-night-observatory-home.webp` to a `10.0s` (`120f @ 12fps`, `3.04 MiB`, `Loop Count: 0`) ghost-free 7-pose multi-action animation (head turn toward stars + Meteor #1 + cat-ear twitch, smooth turn back forward, lifting & sipping warm coffee with gentle nod, serene closed/half-open eye continuity, cozy `^_^` lap hug with cushioned bounce & left-shoe double toe-tap + Meteor #2, live mug-tracking volumetric steam with static old steam removed from `turn_stars`, hair/plant/curtain breeze); static fallback refreshed to `54.0 KiB`.
+- Fixed `assets/04-overclock-home.webp` loop-seam double-head ghosting & EQ/vinyl jump using ECC face-translation alignment plus an 8-frame bidirectional DIS optical-flow bridge (`f142 -> f45`, `105f @ 16fps`, `2.97 MiB`, `Loop Count: 0`); static fallback refreshed to `36.7 KiB`.
+- Refreshed `docs/preview-home.png`, `docs/preview-chat.png`, `docs/preview-webp-frames.png`, `plugin.json`, `README.md`, `README.en.md`, `docs/GUIDE.zh-CN.md`, and `docs/GUIDE.md` to match the latest 8-preset architecture, full-bleed WebPs, and composer-top Q-chibi pets.
+
 ## [0.2.0] - 2026-12-22
 
 ### Added

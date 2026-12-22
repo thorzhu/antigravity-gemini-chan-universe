@@ -7,13 +7,13 @@
 [![Code License: MIT](https://img.shields.io/badge/code-MIT-5561E0.svg)](LICENSE)
 [![Assets License: CC BY-NC 4.0](https://img.shields.io/badge/assets-CC%20BY--NC%204.0-FF66A8.svg)](ASSETS-LICENSE.md)
 
-An open-source animated UI theme plugin for Google Antigravity with **5 animated presets plus 3 static power-saving variants (8 presets total)**, featuring 3 looping video-derived Home wallpapers, 2 full-effect SVG Home wallpapers, and unobstructed, WCAG AA high-contrast Chat views.
+An open-source animated UI theme plugin for Google Antigravity with **5 animated presets plus 3 static power-saving variants (8 presets total)**, featuring 3 full-bleed ghost-free looping Animated WebP Home wallpapers (including a **10.0s 7-pose Night Observatory story loop**), 2 full-effect SVG Home wallpapers, **11-frame composer-top Q-chibi pets** in Chat, and unobstructed, WCAG AA high-contrast code views.
 
 > Tested with: Antigravity desktop app `2.42.0` / `agy` CLI `1.5.30` · 🌐 [Try all 8 presets live](https://thorzhu.github.io/antigravity-gemini-chan-universe/) · 📖 [Authoring Guide (EN)](docs/GUIDE.md) / [中文](docs/GUIDE.zh-CN.md)
 
 ## Live previews
 
-The 3 Animated WebP wallpapers play directly on GitHub:
+The 3 ghost-free looping Animated WebP wallpapers play directly on GitHub:
 
 | Overclock Rhythm Pod (Dark) | Day Terrace (Light) | Night Observatory (Dark) |
 | --- | --- | --- |
@@ -87,12 +87,12 @@ irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/m
 | --- | --- | --- | --- | --- |
 | `01-gemini-hologram-dark` | Dark | Holographic radar rings & scanlines (SVG) | Clean corner + 11-frame composer-top Q-chibi runner & holo snow | Native `prefers-reduced-motion` |
 | `02-gemini-twin-theater-dark` | Dark | 4-frame chibi sprite theater (SVG) | Clean corner + 11-frame composer-top Q-chibi runner & pixel snow | Native `prefers-reduced-motion` |
-| `03a-gemini-day-terrace-light` | Light | Daylight terrace Animated WebP | Full-bleed WebP (`opacity: 0.3`) + 11-frame composer-top Q-chibi runner & sakura petals | Use `-static` variant below |
-| `03a-gemini-day-terrace-light-static` | Light | Frame-1 still WebP (`53 KiB`) | Static corner SVG (no composer pet) | Static Home + reduced-motion Chat |
-| `03b-gemini-night-observatory-dark` | Dark | Night observatory steam & stars Animated WebP | Full-bleed WebP (`opacity: 0.3`) + 11-frame composer-top Q-chibi runner & winter snow | Use `-static` variant below |
-| `03b-gemini-night-observatory-dark-static` | Dark | Frame-1 still WebP (`44 KiB`) | Static corner SVG (no composer pet) | Static Home + reduced-motion Chat |
-| `04-gemini-overclock-dark` | Dark | Plasma vortex, fireworks & vinyl Animated WebP | Full-bleed WebP (`opacity: 0.22`) + 11-frame composer-top Q-chibi runner & starlight snow | Use `-static` variant below |
-| `04-gemini-overclock-dark-static` | Dark | Frame-1 still WebP (`35 KiB`) | Static corner SVG (no composer pet) | Static Home + reduced-motion Chat |
+| `03a-gemini-day-terrace-light` | Light | `1280×800` 16:10 daylight terrace Animated WebP (`1.55 MiB`, 108f @ 16 fps, ping-pong) | Full-bleed WebP (`opacity: 0.3`) + 11-frame composer-top Q-chibi runner & sakura petals | Use `-static` variant below |
+| `03a-gemini-day-terrace-light-static` | Light | Frame-1 still WebP (`52.8 KiB`) | Static corner SVG (`16%`) + prism rail (no composer pet) | Static Home + reduced-motion Chat |
+| `03b-gemini-night-observatory-dark` | Dark | **`1280×800` 16:10 10.0s 7-pose Animated WebP** (`3.04 MiB`, 120f @ 12 fps): stargazing + Meteor #1 + ear twitch, turn forward, lift & sip warm coffee with nod, cozy `^_^` lap hug & toe-tap + Meteor #2, live mug-tracking steam | Full-bleed WebP (`opacity: 0.3`) + 11-frame composer-top Q-chibi runner & winter snow | Use `-static` variant below |
+| `03b-gemini-night-observatory-dark-static` | Dark | Frame-1 still WebP (`54.0 KiB`) | Static corner SVG (`15%`) + meridian rail (no composer pet) | Static Home + reduced-motion Chat |
+| `04-gemini-overclock-dark` | Dark | `1280×720` cosmic stage Animated WebP (`2.97 MiB`, 105f @ 16 fps): nebula, vortex, fireworks, vinyl, ECC+DIS ghost-free loop bridge | Full-bleed WebP (`opacity: 0.22`) + 11-frame composer-top Q-chibi runner & starlight snow | Use `-static` variant below |
+| `04-gemini-overclock-dark-static` | Dark | Frame-1 still WebP (`36.7 KiB`) | Static corner SVG (`18%`) + energy conduit rail (no composer pet) | Static Home + reduced-motion Chat |
 
 ![5-preset Home overview](docs/preview-home.png)
 
@@ -103,7 +103,7 @@ irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/m
 - **Why no `npx` installer?** `npx` requires Node.js. A one-sentence Antigravity prompt or a zero-dependency script works out of the box for everyone.
 - **Are the scripts safe?** Both [install.sh](install.sh) and [install.ps1](install.ps1) are open source, write **only** to `~/.gemini/config/plugins/antigravity-gemini-chan-universe` (Windows: `%USERPROFILE%\.gemini\config\plugins\antigravity-gemini-chan-universe`), collect no telemetry, and verify archive contents before overwriting. See [SECURITY.md](SECURITY.md).
 - **How do I update or uninstall?** Re-run the installer to update (it prints old and new versions). Use `--uninstall` / `-Uninstall` or delete the plugin folder to uninstall, then switch back to `Default`.
-- **Download failed or slow?** Grab the runtime-only ZIP (~`5.2 MiB`, no source PNGs or docs) from [Releases](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest), extract it to the plugin folder above, and restart Antigravity.
+- **Download failed or slow?** Grab the runtime-only ZIP (~`8.89 MiB`, 32 files, no source PNGs or docs) from [Releases](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest), extract it to the plugin folder above, and restart Antigravity.
 
 ## License & Disclaimer
 
@@ -136,11 +136,19 @@ python3 scripts/build_release.py             # Deterministic runtime-only ZIP + 
 Regenerate artifacts from source:
 
 ```bash
+python3 scripts/extract_chibi_frames.py      # Clean chroma-key extractor for 2x2 chibi sheets
 python3 scripts/rebuild_chibi_sheet.py       # Lossless 4-equal-cell chibi sprite sheet
 python3 scripts/build_theme.py               # SVGs, 3 static WebPs, and 8 theme JSONs
+python3 scripts/build_column_pets.py         # 5 composer-top 11-frame Q-chibi + snow/petal SVGs
 python3 scripts/build_video_wallpapers.py \
   --day-night-video <day-night.mp4> \
   --overclock-video <overclock.mp4>          # Source videos are not distributed in git
+uv run --with pillow --with numpy --with opencv-python-headless \
+  python3 scripts/upgrade_overclock_home.py --video <overclock.mp4>
+                                             # Cosmic stage + ECC/DIS ghost-free loop bridge for 04
+uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
+  python3 scripts/build_night_observatory_live.py
+                                             # 10.0s 7-pose Night Observatory compositor from night-keyframes/
 ```
 
 > `marketplace/marketplace.json` is prepared for future Marketplace submission validation. The `agy` CLI does not currently expose a command to add a custom marketplace directly, so use the install options above.

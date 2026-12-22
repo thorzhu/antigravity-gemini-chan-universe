@@ -221,9 +221,88 @@ def composite_patch(
     return result
 
 
+def build_video_patches(video_path: Path) -> tuple[list[np.ndarray], list[np.ndarray], list[np.ndarray]]:
+    """Decode clean source MP4 at 16fps and build a 105-frame seamless loop (body f45..f141 + 8f aligned DIS bridge)."""
+    import cv2
+
+    raw = subprocess.check_output([
+        require_bin("ffmpeg"), "-v", "error",
+        "-i", str(video_path),
+        "-vf", "fps=16,scale=1280:720:flags=lanczos,format=rgb24",
+        "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
+    ])
+    vid = np.frombuffer(raw, dtype=np.uint8).reshape(-1, 720, 1280, 3)
+    if len(vid) <= 142:
+        raise RuntimeError(f"Expected >142 decoded frames at 16fps from {video_path}, got {len(vid)}")
+
+    # UI-free source crops matching build_video_wallpapers.py
+    c_all = vid[:, 42:468, 265:985, :].astype(np.float32)   # 720x426 center vortex + chibi + fireworks
+    v_all = vid[:, 225:535, 975:1265, :].astype(np.float32) # 290x310 vinyl
+    e_all = vid[:, 585:695, 12:242, :].astype(np.float32)   # 230x110 EQ
+
+    start_f, end_f, n_bridge = 45, 142, 8
+    f_start = c_all[start_f]
+    f_end = c_all[end_f]
+
+    # Align chibi face translation from f142 -> f45 so loop dissolve has zero double-head ghosting
+    g_end = cv2.cvtColor(np.clip(f_end[90:310, 220:500], 0, 255).astype(np.uint8), cv2.COLOR_RGB2GRAY)
+    g_sta = cv2.cvtColor(np.clip(f_start[90:310, 220:500], 0, 255).astype(np.uint8), cv2.COLOR_RGB2GRAY)
+    w_tr = np.eye(2, 3, dtype=np.float32)
+    criteria = (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 100, 1e-5)
+    cc, w_tr = cv2.findTransformECC(g_sta, g_end, w_tr, cv2.MOTION_TRANSLATION, criteria)
+    tx, ty = float(w_tr[0, 2]), float(w_tr[1, 2])
+    print(f"  04 face ECC alignment f{end_f}->f{start_f}: tx={tx:.2f}, ty={ty:.2f}, cc={cc:.4f}")
+
+    h0, w0 = f_start.shape[:2]
+    m_e2s = np.array([[1.0, 0.0, -tx], [0.0, 1.0, -ty]], dtype=np.float32)
+    f_end_aligned = cv2.warpAffine(f_end, m_e2s, (w0, h0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+    dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+    dis.setFinestScale(1)
+    dis.setGradientDescentIterations(28)
+    dis.setPatchSize(12)
+    dis.setPatchStride(4)
+    ge_a = cv2.cvtColor(np.clip(f_end_aligned, 0, 255).astype(np.uint8), cv2.COLOR_RGB2GRAY)
+    gs_a = cv2.cvtColor(np.clip(f_start, 0, 255).astype(np.uint8), cv2.COLOR_RGB2GRAY)
+    fl_es = dis.calc(ge_a, gs_a, None).astype(np.float32)
+    fl_se = dis.calc(gs_a, ge_a, None).astype(np.float32)
+    for ch in range(2):
+        fl_es[..., ch] = cv2.GaussianBlur(fl_es[..., ch], (0, 0), 2.4)
+        fl_se[..., ch] = cv2.GaussianBlur(fl_se[..., ch], (0, 0), 2.4)
+    gy0, gx0 = np.mgrid[0:h0, 0:w0].astype(np.float32)
+
+    c_seq = [c_all[i] for i in range(start_f, end_f)]
+    v_seq = [v_all[i] for i in range(start_f, end_f)]
+    e_seq = [e_all[i] for i in range(start_f, end_f)]
+
+    # Append 8 smooth bridge frames (f142 -> f45) so frame 104 flows directly into frame 0
+    for k in range(1, n_bridge + 1):
+        u = k / float(n_bridge + 1)
+        su = u * u * (3.0 - 2.0 * u)
+        wa = cv2.remap(f_end_aligned, gx0 + su * fl_se[..., 0], gy0 + su * fl_se[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        wb = cv2.remap(f_start, gx0 + (1.0 - su) * fl_es[..., 0], gy0 + (1.0 - su) * fl_es[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        blended = wa * (1.0 - su) + wb * su
+        m_pos = np.array([[1.0, 0.0, (1.0 - su) * tx], [0.0, 1.0, (1.0 - su) * ty]], dtype=np.float32)
+        c_seq.append(cv2.warpAffine(blended, m_pos, (w0, h0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE))
+        v_seq.append(v_all[end_f] * (1.0 - su) + v_all[start_f] * su)
+        e_seq.append(e_all[end_f] * (1.0 - su) + e_all[start_f] * su)
+
+    print(f"  Built {len(c_seq)} aligned seamless frames (body={end_f - start_f}, bridge={n_bridge})")
+    return c_seq, v_seq, e_seq
+
+
+def require_bin(name: str) -> str:
+    path = shutil.which(name)
+    if not path:
+        raise RuntimeError(f"Required binary '{name}' not found on PATH.")
+    return path
+
+
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Upgrade 04-overclock-home.webp to a full-bleed cosmic stage.")
-    p.add_argument("--input", required=True, type=Path, help="Original 04-overclock-home.webp")
+    src = p.add_mutually_exclusive_group(required=True)
+    src.add_argument("--input", type=Path, help="Original 04-overclock-home.webp")
+    src.add_argument("--video", type=Path, help="Clean source MP4 for ghost-free ECC+DIS loop bridging")
     p.add_argument("--output", default=ROOT / "assets" / "04-overclock-home.webp", type=Path)
     p.add_argument("--static-output", default=ROOT / "assets" / "04-overclock-home-static.webp", type=Path)
     return p.parse_args()
@@ -231,23 +310,13 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    src_im = Image.open(args.input.expanduser().resolve())
-    frames_orig = [f.convert("RGB") for f in ImageSequence.Iterator(src_im)]
-    print(f"Loaded {len(frames_orig)} frames from {args.input}")
-
     base, rays, stars = make_base_backdrop()
-
-    # Scale patches up slightly so hero, vinyl, and EQ fill the 1280x720 stage harmoniously
-    c_box = (275, 25, 965, 455)   # 690x430 center vortex + chibi + fireworks
-    v_box = (960, 145, 1265, 465) # 305x320 vinyl
-    e_box = (18, 338, 260, 458)   # 242x120 eq
 
     c_size = (812, 506)   # ~1.18x larger hero, placed x=234, y=0 (fills upper 70% right above fade!)
     v_size = (318, 334)   # slightly larger vinyl, placed x=952, y=132
     e_size = (270, 134)   # slightly larger EQ, placed x=20, y=312
 
     c_em = make_soft_ellipse_alpha(c_size[0], c_size[1], inner=0.58)
-    # Do NOT stamp a dark oval around chibi: luminance-key cleanly lets nebula shine right behind her!
     c_core_full = None
 
     v_em = make_soft_ellipse_alpha(v_size[0], v_size[1], inner=0.64)
@@ -259,6 +328,70 @@ def main() -> None:
 
     e_em = make_soft_rect_alpha(e_size[0], e_size[1], pad=22)
 
+    ffmpeg = require_bin("ffmpeg")
+    webpmux = require_bin("webpmux")
+
+    if args.video is not None:
+        vpath = args.video.expanduser().resolve()
+        print(f"Decoding & bridging seamless 105-frame loop from {vpath.name}...")
+        c_seq, v_seq, e_seq = build_video_patches(vpath)
+        n_base = len(c_seq)  # 105 frames @ 16fps (6.56s)
+        ladder = [
+            (16, 82),
+            (16, 78),
+            (14, 78),
+            (12, 76),
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            for fps, q in ladder:
+                n_out = n_base if fps == 16 else int(round(n_base * fps / 16.0))
+                fdir = tmp / f"vrun_{n_out}_{fps}_{q}"
+                fdir.mkdir(parents=True, exist_ok=True)
+                for i in range(n_out):
+                    phase = i / float(n_out)
+                    src_idx = int(round(phase * n_base)) % n_base
+                    stage = build_animated_stage(base, rays, stars, phase).convert("RGB")
+                    canvas = np.array(stage, dtype=np.float32)
+
+                    c_p = np.array(Image.fromarray(np.clip(c_seq[src_idx], 0, 255).astype(np.uint8)).resize(c_size, Image.Resampling.LANCZOS), dtype=np.float32)
+                    v_p = np.array(Image.fromarray(np.clip(v_seq[src_idx], 0, 255).astype(np.uint8)).resize(v_size, Image.Resampling.LANCZOS), dtype=np.float32)
+                    e_p = np.array(Image.fromarray(np.clip(e_seq[src_idx], 0, 255).astype(np.uint8)).resize(e_size, Image.Resampling.LANCZOS), dtype=np.float32)
+
+                    canvas = composite_patch(canvas, c_p, 234, 0, c_em, c_core_full)
+                    canvas = composite_patch(canvas, v_p, 952, 132, v_em, v_core_full)
+                    canvas = composite_patch(canvas, e_p, 20, 312, e_em, None)
+
+                    Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8), mode="RGB").save(fdir / f"f_{i:03d}.png")
+
+                cand = tmp / f"04_vid_{n_out}_{q}.webp"
+                subprocess.run([
+                    ffmpeg, "-y", "-v", "error",
+                    "-framerate", str(fps), "-i", str(fdir / "f_%03d.png"),
+                    "-c:v", "libwebp_anim", "-loop", "0", "-pix_fmt", "yuv420p",
+                    "-q:v", str(q), "-compression_level", "4", str(cand),
+                ], check=True)
+                sz = cand.stat().st_size
+                print(f"  04-fullbleed candidate {W}x{H} {n_out}f@{fps}fps q={q}: {sz / 1024 / 1024:.2f} MiB")
+                if sz <= TARGET_WEBP_BYTES and sz <= MAX_WEBP_BYTES:
+                    args.output.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(cand, args.output)
+                    subprocess.run([
+                        webpmux, "-get", "frame", "1", str(args.output), "-o", str(args.static_output)
+                    ], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                    print(f"WROTE {args.output} ({sz} B) and {args.static_output} ({args.static_output.stat().st_size} B)")
+                    return
+        raise RuntimeError("Could not fit full-bleed 04-overclock-home.webp under 3.85 MiB")
+
+    src_im = Image.open(args.input.expanduser().resolve())
+    frames_orig = [f.convert("RGB") for f in ImageSequence.Iterator(src_im)]
+    print(f"Loaded {len(frames_orig)} frames from {args.input}")
+
+    # Scale patches up slightly so hero, vinyl, and EQ fill the 1280x720 stage harmoniously
+    c_box = (275, 25, 965, 455)   # 690x430 center vortex + chibi + fireworks
+    v_box = (960, 145, 1265, 465) # 305x320 vinyl
+    e_box = (18, 338, 260, 458)   # 242x120 eq
+
     ladder = [
         (112, 16, 1280, 720, 82),
         (96, 14, 1280, 720, 80),
@@ -266,10 +399,6 @@ def main() -> None:
         (72, 11, 1280, 720, 74),
         (72, 11, 1024, 576, 76),
     ]
-
-    ffmpeg = shutil.which("ffmpeg")
-    if not ffmpeg:
-        raise RuntimeError("ffmpeg not found on PATH")
 
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)

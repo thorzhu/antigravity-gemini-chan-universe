@@ -35,7 +35,7 @@ Use SVG when you need razor-sharp geometry, small file sizes (`2 KiB` to `180 Ki
 | Crisp 3D vector lines and rails | Native | Rasterized |
 | `prefers-reduced-motion` control | Native CSS media query | Not controlled by CSS inside WebP |
 
-This repository combines both formats. Presets `03a`, `03b`, and `04` use `1280x720` Animated WebP on `home`, presets `01` and `02` use full-effect SVG on `home`, and all 5 presets use lightweight SVG for `chat` and `chatColumn`.
+This repository combines both formats. Presets `03a` and `03b` use full-bleed `1280×800` (16:10) Animated WebPs on `home`, preset `04` uses a `1280×720` cosmic-stage Animated WebP on `home`, and presets `01` and `02` use full-effect SVG on `home`. In Chat, dynamic `03a`/`03b`/`04` reuse those full-bleed WebPs at low opacity (`0.3`/`0.3`/`0.22`) while all 5 dynamic presets mount an 11-frame composer-top Q-chibi pet with seasonal snow/petals in `chatColumn` (`*-column-pet.svg`, no side rails). The 3 `-static` presets pair `36.7–54.0 KiB` still WebPs with reduced-motion corner SVGs and `*-column.svg` rails.
 
 ## How to build pure SVG effects safely
 
@@ -96,7 +96,10 @@ If your source video already contains mock UI chrome, record the pixel coordinat
 ### Pick the loop mode
 
 - Use `--loop-mode pingpong` for reversible cyclic motion such as eye blinking, gentle head sway, or drifting clouds (`03a-day-terrace-home.webp` uses ping-pong).
-- Use `--loop-mode xfade` for directional motion such as rising mug steam, falling petals, or expanding fireworks (`03b-night-observatory-home.webp` and `04-overclock-home.webp` use forward `xfade` so steam always rises upward).
+- Use `--loop-mode xfade` for directional motion such as rising mug steam, falling petals, or expanding fireworks (so steam never flows backward).
+- **Ghost-free advanced loops** (avoid raw `xfade` double-head / double-mug artifacts):
+  - For subtle character drift at the loop seam (`04-overclock-home.webp`), align the face with `cv2.findTransformECC` (`MOTION_TRANSLATION`) and blend across an 8-frame bidirectional DIS optical-flow bridge (`scripts/upgrade_overclock_home.py --video <mp4>`).
+  - For large arm/prop travel across multiple poses (`03b-night-observatory-home.webp`), reserve DIS optical flow for zero/tiny-jump head turns and short mug lifts, and use 100% opaque 2D anime breakdown cels with closed/half-open eye-continuity masks and directional micro-momentum easing elsewhere (`scripts/build_night_observatory_live.py`).
 
 ### Run `scripts/video_to_webp.py`
 
@@ -141,13 +144,23 @@ python3 scripts/build_video_wallpapers.py \
   --out-dir assets
 ```
 
-3. **Rebuild all SVGs, 3 static power-saving WebPs, and 8 theme JSONs** (requires `cwebp` and `webpmux`):
+3. **Rebuild all SVGs, 3 static power-saving WebPs, composer-top pets, and 8 theme JSONs** (requires `cwebp` and `webpmux`):
 
 ```bash
 python3 scripts/build_theme.py
+python3 scripts/build_column_pets.py
 ```
 
-4. **Build the deterministic runtime-only release ZIP** (excludes source PNGs, `docs/`, and `scripts/`):
+4. **Rebuild `03b` multi-pose WebP and `04` ghost-free cosmic-stage WebP** (via `uv` with `pillow`, `numpy`, `scipy`, `opencv-python-headless`):
+
+```bash
+uv run --with pillow --with numpy --with opencv-python-headless \
+  python3 scripts/upgrade_overclock_home.py --video path/to/overclock.mp4
+uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
+  python3 scripts/build_night_observatory_live.py
+```
+
+5. **Build the deterministic runtime-only release ZIP** (excludes source PNGs, `docs/`, and `scripts/`):
 
 ```bash
 python3 scripts/build_release.py --write-sha-file
@@ -155,7 +168,7 @@ python3 scripts/build_release.py --write-sha-file
 
 ### Static power-saving presets for Animated WebP
 
-Because `@media (prefers-reduced-motion: reduce)` does not pause Animated WebP playback inside an `<img>` element, `scripts/build_theme.py` extracts frame 1 of each Animated WebP with `webpmux -get frame 1` into a lightweight still WebP (`13–20 KiB`) and registers a paired `-static` preset that reuses the same reduced-motion `chat` and `chatColumn` SVGs.
+Because `@media (prefers-reduced-motion: reduce)` does not pause Animated WebP playback inside an `<img>` element, the build extracts frame 1 of each Animated WebP with `webpmux -get frame 1` into a lightweight still WebP (`36.7–54.0 KiB`) and registers a paired `-static` preset with reduced-motion `chat` and `chatColumn` SVGs.
 
 ## How to validate and troubleshoot
 

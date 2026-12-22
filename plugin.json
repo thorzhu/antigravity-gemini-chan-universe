@@ -1,7 +1,7 @@
 {
   "name": "antigravity-gemini-chan-universe",
   "displayName": "Gemini娘 · 全套星穹宇宙 (Gemini-Chan Universe)",
-  "description": "Gemini娘全套星穹宇宙电影级动态主题插件：内置 5 套动态主题预设（3 套视频级 Animated WebP 实景动态壁纸 + 2 套纯 SVG 动态壁纸）与 3 套静态省电变体（共 8 套预设），全套配备 chatColumn 阅读列双轨。",
+  "description": "Gemini娘全套星穹宇宙电影级动态主题插件：内置 5 套动态主题预设（3 套满屏无重影 Animated WebP 动态壁纸 + 2 套纯 SVG 动态壁纸，聊天区配备全屏低透明度背景与 11 帧输入框上方 Q 版桌宠伴侣）与 3 套静态省电变体（共 8 套预设）。",
   "version": "0.2.0",
   "logo": "assets/logo.svg",
   "author": {
@@ -14,8 +14,8 @@
     "url": "https://github.com/thorzhu/antigravity-gemini-chan-universe.git"
   },
   "suggestedPrompts": [
-    "预览或微调「全息星穹指挥舱」或「超频律动舱」主题配色",
-    "调整双子剧场桌宠动画的节奏或透明小窗不透明度",
+    "预览或微调「星穹观测站」或「超频律动舱」主题配色与不透明度",
+    "调整聊天区 11 帧 Q 版桌宠伴侣与飘落雪花/樱花效果",
     "查看当前插件提供的 8 套 Gemini 娘主题预设（含 3 套静态省电变体）"
   ]
 }
