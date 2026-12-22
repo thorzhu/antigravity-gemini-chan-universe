@@ -762,10 +762,22 @@
 
       document.getElementById("win-title").textContent = `Antigravity — ${theme.label}`;
       document.getElementById("home-wp").src = `./${theme.wallpapers.home.src}`;
-      document.getElementById("chat-wp").src = `./${theme.wallpapers.chat.src}`;
+      const chatWp = theme.wallpapers.chat;
+      const chatEl = document.getElementById("chat-wp");
+      if (chatWp && chatWp.src) {
+        chatEl.classList.remove("hidden");
+        chatEl.src = `./${chatWp.src}`;
+        chatEl.style.opacity = String(chatWp.opacity ?? 1);
+      } else {
+        chatEl.classList.add("hidden");
+        chatEl.removeAttribute("src");
+        chatEl.style.opacity = "";
+      }
       document.getElementById("chat-col-wp").src = `./${theme.wallpapers.chatColumn.src}`;
       document.getElementById("sb-surface-info").textContent =
-        state.view === "home" ? theme.wallpapers.home.src : theme.wallpapers.chat.src;
+        state.view === "home"
+          ? theme.wallpapers.home.src
+          : (chatWp ? chatWp.src : theme.wallpapers.chatColumn.src);
 
       const swatchGrid = document.getElementById("swatch-grid");
       swatchGrid.innerHTML = "";
@@ -856,8 +868,11 @@
       document.getElementById("view-chat").classList.toggle("active", view === "chat");
       const theme = state.themes[state.activeId];
       if (theme) {
+        const chatWp = theme.wallpapers.chat;
         document.getElementById("sb-surface-info").textContent =
-          view === "home" ? theme.wallpapers.home.src : theme.wallpapers.chat.src;
+          view === "home"
+            ? theme.wallpapers.home.src
+            : (chatWp ? chatWp.src : theme.wallpapers.chatColumn.src);
       }
     }
 
