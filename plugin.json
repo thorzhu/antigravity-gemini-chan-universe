@@ -2,7 +2,7 @@
   "name": "antigravity-gemini-chan-universe",
   "displayName": "Gemini娘 · 全套星穹宇宙 (Gemini-Chan Universe)",
   "description": "Gemini娘全套星穹宇宙电影级动态主题插件：内置 5 套动态主题预设（3 套视频级 Animated WebP 实景动态壁纸 + 2 套纯 SVG 动态壁纸）与 3 套静态省电变体（共 8 套预设），全套配备 chatColumn 阅读列双轨。",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "logo": "assets/logo.svg",
   "author": {
     "name": "thorzhu",

@@ -71,7 +71,7 @@ irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/m
 > - macOS / Linux：`curl -fsSL https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/main/install.sh | bash -s -- --uninstall`
 > - Windows PowerShell：`& ([scriptblock]::Create((irm 'https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/main/install.ps1'))) -Uninstall`
 
-> 如需锁定某个发布版本（如 `v0.1.0`），可加 `--ref v0.1.0` 或直接到 [Releases 页面](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest)下载纯净运行时 ZIP。
+> 如需锁定某个发布版本（如 `v0.2.0`），可加 `--ref v0.2.0` 或直接到 [Releases 页面](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest)下载纯净运行时 ZIP。
 
 ## 装完怎么切换主题（3 步）
 
@@ -196,7 +196,7 @@ All listed ratios are computed against `seeds.background` unless noted.
 
 ```text
 antigravity-gemini-chan-universe/
-  plugin.json                 # Antigravity plugin manifest (v0.1.0)
+  plugin.json                 # Antigravity plugin manifest (v0.2.0)
   themes/                     # 8 theme preset JSON files (5 animated + 3 static)
   assets/
     logo.svg                  # Plugin icon
