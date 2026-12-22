@@ -8,11 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- `assets/night-keyframes/` (6 aligned `540×536` pose keyframes + closed-eye blink patch) and `scripts/build_night_observatory_live.py` for the 10.0s 7-pose Night Observatory animated pipeline.
+- `assets/night-keyframes/` (5 ultra-tight aligned `540×536` pose WebPs, max inter-pose flow `<= 17.3 px`) and `scripts/build_night_observatory_live.py` for the slow, silky `11.0s` (`176f @ 16 fps`) Night Observatory continuous DIS optical-flow pipeline.
 - `--video <mp4>` seamless ECC+DIS loop-bridging mode in `scripts/upgrade_overclock_home.py`.
 
 ### Changed
-- Upgraded `assets/03b-night-observatory-home.webp` to a `10.0s` (`120f @ 12fps`, `3.04 MiB`, `Loop Count: 0`) ghost-free 7-pose multi-action animation (head turn toward stars + Meteor #1 + cat-ear twitch, smooth turn back forward, lifting & sipping warm coffee with gentle nod, serene closed/half-open eye continuity, cozy `^_^` lap hug with cushioned bounce & left-shoe double toe-tap + Meteor #2, live mug-tracking volumetric steam with static old steam removed from `turn_stars`, hair/plant/curtain breeze); static fallback refreshed to `54.0 KiB`.
+- Rebuilt `assets/03b-night-observatory-home.webp` into a silky `11.0s` (`176f @ 16 fps`, `q=78`, `3.40 MiB`, `Loop Count: 0`, `frame_MAE med=0.25 / p95=0.53 / max=1.04 / seam=0.96`) 100% continuous DIS optical-flow loop anchored on the cozy two-handed warm-mug silhouette — eliminating fast stepped cuts and slideshow snaps (soft blink, stargaze + Meteor #1 + ear twitch, warm coffee sip nod, blissful `^_^` blush + cozy sway + left-shoe double toe-tap + Meteor #2, live mug-tracking steam, hair/plant/curtain breeze); static fallback refreshed to `48.4 KiB`.
 - Fixed `assets/04-overclock-home.webp` loop-seam double-head ghosting & EQ/vinyl jump using ECC face-translation alignment plus an 8-frame bidirectional DIS optical-flow bridge (`f142 -> f45`, `105f @ 16fps`, `2.97 MiB`, `Loop Count: 0`); static fallback refreshed to `36.7 KiB`.
 - Refreshed `docs/preview-home.png`, `docs/preview-chat.png`, `docs/preview-webp-frames.png`, `plugin.json`, `README.md`, `README.en.md`, `docs/GUIDE.zh-CN.md`, and `docs/GUIDE.md` to match the latest 8-preset architecture, full-bleed WebPs, and composer-top Q-chibi pets.
 

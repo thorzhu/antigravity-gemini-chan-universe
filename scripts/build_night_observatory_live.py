@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Build a seamless 10.0s 7-pose ghost-free Anime Animated WebP (1280x800, Loop Count: 0, <=3.85 MiB)
-for the Night Observatory ('星穹观测站') theme using:
-  - Smooth bidirectional DIS optical flow ONLY for the 0-px-mug-jump head turn (base -> turn_stars)
-  - 100% opaque 2D-anime breakdown cels ("on twos" at 12fps) with directional micro-momentum
-    and cushioned anticipation/settle easing for all arm/mug actions (zero double-mug ghosting)
-  - Continuous 12fps secondary physics, meteors, twinkling stars, and mug-tracking volumetric steam
+"""Build a slow, silky 11.0s (176f @ 16fps, 1280x800, Loop Count: 0, <=3.85 MiB)
+continuous-flow Animated WebP for the Night Observatory ('星穹观测站') theme.
+
+All 5 active keyframes under assets/night-keyframes/ share the cozy two-handed
+warm-mug-near-chest silhouette (0-17.3 px max displacement between adjacent poses),
+so EVERY transition runs via slow, ghost-free bidirectional DIS optical flow at 16fps
+with zero stepped cuts or slideshow snaps.
 
 Run with:
-  uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
+  uv run --offline --with pillow --with numpy --with scipy --with opencv-python-headless \
     python3 scripts/build_night_observatory_live.py --preview-out /path/to/overview.png
 """
 
@@ -36,53 +37,45 @@ W, H = 1280, 800
 RX0, RX1, RY0, RY1 = 720, 1260, 24, 560
 RW, RH = RX1 - RX0, RY1 - RY0
 
-LOOP_SEC = 10.0
+LOOP_SEC = 11.0
 TARGET_BYTES = int(3.85 * 1024 * 1024)
 MAX_BYTES = 4 * 1024 * 1024
 
 LADDER = [
-    (12, 78),
+    (16, 78),
+    (16, 74),
+    (16, 70),
+    (14, 72),
     (12, 74),
-    (12, 70),
-    (10, 72),
-    (10, 66),
 ]
 
-# Verified (mug_cx, mug_rim_y, steam_strength) per pose in full 1280x800 coordinates
+# Verified (mug_cx, mug_rim_y, steam_strength) in full 1280x800 coordinates
 POSE_STEAM = {
-    "base": (832.0, 316.0, 1.00),
-    "turn_stars": (832.0, 316.0, 1.00),
-    "lift_1": (944.0, 286.0, 0.92),
-    "mug_mid": (956.0, 276.0, 0.85),
-    "mug_mid_closed": (956.0, 276.0, 0.85),
-    "mug_mid_half": (956.0, 276.0, 0.85),
+    "sip_open": (994.0, 242.0, 0.88),
+    "sip_open_closed": (994.0, 242.0, 0.88),
+    "sip_open_half": (994.0, 242.0, 0.88),
+    "sip_stargaze": (994.0, 242.0, 0.88),
+    "sip_happy": (994.0, 242.0, 0.95),
     "sip_approach": (1000.0, 230.0, 0.55),
     "sip_approach_closed": (1000.0, 230.0, 0.50),
-    "sip_drink": (986.0, 224.0, 0.30),  # gentle during active sip so face stays crisp
-    "hug_mug": (924.0, 422.0, 1.05),
+    "sip_drink": (986.0, 224.0, 0.28),
 }
 
-# Exact 120-frame (10.00s @ 12fps) intuitive multi-action storyboard:
-#   (t_start, t_end, kind, pose_a, pose_b, dir_xy)
-#   kind in {"hold", "morph" (tiny/zero-jump DIS flow only), "step" (100% opaque breakdown cel)}
+# Exact 176-frame (11.00s @ 16fps) 100% continuous storyboard (zero stepped cuts):
+#   (t_start, t_end, kind, pose_a, pose_b)
 TIMELINE = [
-    (0 / 12.0, 11 / 12.0, "hold", "base", "base", (0.0, 0.0)),
-    (11 / 12.0, 17 / 12.0, "morph", "base", "turn_stars", (0.0, 0.0)),
-    (17 / 12.0, 34 / 12.0, "hold", "turn_stars", "turn_stars", (0.0, 0.0)),
-    (34 / 12.0, 39 / 12.0, "morph", "turn_stars", "base", (0.0, 0.0)),
-    (39 / 12.0, 42 / 12.0, "hold", "base", "base", (0.0, 0.0)),
-    (42 / 12.0, 44 / 12.0, "step", "lift_1", "lift_1", (1.0, -0.35)),
-    (44 / 12.0, 46 / 12.0, "step", "mug_mid", "mug_mid", (0.7, -0.60)),
-    (46 / 12.0, 48 / 12.0, "step", "sip_approach", "sip_approach", (0.4, -0.90)),
-    (48 / 12.0, 50 / 12.0, "morph", "sip_approach", "sip_drink", (0.0, 0.0)),
-    (50 / 12.0, 67 / 12.0, "hold", "sip_drink", "sip_drink", (0.0, 0.0)),
-    (67 / 12.0, 69 / 12.0, "morph", "sip_drink", "sip_approach_closed", (0.0, 0.0)),
-    (69 / 12.0, 71 / 12.0, "step", "sip_approach_closed", "sip_approach_closed", (-0.4, 0.90)),
-    (71 / 12.0, 74 / 12.0, "step", "mug_mid_closed", "mug_mid_closed", (-0.2, 1.00)),
-    (74 / 12.0, 98 / 12.0, "hold", "hug_mug", "hug_mug", (0.0, 0.0)),
-    (98 / 12.0, 100 / 12.0, "step", "mug_mid_half", "mug_mid_half", (-0.5, -0.70)),
-    (100 / 12.0, 102 / 12.0, "step", "lift_1", "lift_1", (-1.0, 0.35)),
-    (102 / 12.0, 120 / 12.0, "hold", "base", "base", (0.0, 0.0)),
+    (0 / 16.0, 16 / 16.0, "hold", "sip_open", "sip_open"),
+    (16 / 16.0, 36 / 16.0, "morph", "sip_open", "sip_stargaze"),
+    (36 / 16.0, 64 / 16.0, "hold", "sip_stargaze", "sip_stargaze"),
+    (64 / 16.0, 80 / 16.0, "morph", "sip_stargaze", "sip_open"),
+    (80 / 16.0, 94 / 16.0, "morph", "sip_open", "sip_approach"),
+    (94 / 16.0, 106 / 16.0, "morph", "sip_approach", "sip_drink"),
+    (106 / 16.0, 128 / 16.0, "hold", "sip_drink", "sip_drink"),
+    (128 / 16.0, 138 / 16.0, "morph", "sip_drink", "sip_approach_closed"),
+    (138 / 16.0, 150 / 16.0, "morph", "sip_approach_closed", "sip_happy"),
+    (150 / 16.0, 166 / 16.0, "hold", "sip_happy", "sip_happy"),
+    (166 / 16.0, 171 / 16.0, "morph", "sip_happy", "sip_open_half"),
+    (171 / 16.0, 176 / 16.0, "morph", "sip_open_half", "sip_open"),
 ]
 
 
@@ -109,24 +102,19 @@ def window_env(t: float, t0: float, t1: float, ramp_in: float, ramp_out: float) 
 
 
 def build_steam_knots() -> list[tuple[float, float, float, float]]:
-    """Build sorted periodic knots so volumetric steam glides smoothly across every pose & step."""
     knots: list[tuple[float, float, float, float]] = []
-    for t0, t1, kind, pa, pb, _ in TIMELINE:
+    for t0, t1, kind, pa, pb in TIMELINE:
         if kind == "hold":
             cx, ry, st = POSE_STEAM[pa]
             knots.append((t0, cx, ry, st))
             if t1 - t0 > 0.25:
                 knots.append((t1 - 0.02, cx, ry, st))
-        elif kind == "step":
-            cx, ry, st = POSE_STEAM[pa]
-            knots.append((0.5 * (t0 + t1), cx, ry, st))
-        elif kind == "morph":
+        else:
             cx_a, ry_a, st_a = POSE_STEAM[pa]
             cx_b, ry_b, st_b = POSE_STEAM[pb]
             knots.append((t0, cx_a, ry_a, st_a))
-            knots.append((t1, cx_b, ry_b, st_b))
+            knots.append((t1 - 0.01, cx_b, ry_b, st_b))
     knots.sort(key=lambda item: item[0])
-    # Deduplicate knots that are practically identical in time
     dedup: list[tuple[float, float, float, float]] = []
     for k in knots:
         if not dedup or k[0] - dedup[-1][0] > 1e-3:
@@ -146,16 +134,12 @@ def sample_steam(t: float, knots: list[tuple[float, float, float, float]]) -> tu
         dt = (t - t0) % LOOP_SEC
         if dt <= span:
             u = 0.5 - 0.5 * math.cos(math.pi * (dt / span))
-            return (
-                x0 + (x1 - x0) * u,
-                y0 + (y1 - y0) * u,
-                s0 + (s1 - s0) * u,
-            )
+            return x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, s0 + (s1 - s0) * u
     return knots[0][1], knots[0][2], knots[0][3]
 
 
 def clean_static_steam(base: np.ndarray) -> np.ndarray:
-    """Attenuate the baked-in static coffee steam plume over sky while protecting bright blue hair."""
+    """Attenuate the baked-in static coffee steam plume over left sky while protecting bright blue hair."""
     clean = base.copy()
     sm = Image.new("L", (W, H), 0)
     sd = ImageDraw.Draw(sm)
@@ -183,21 +167,6 @@ def clean_static_steam(base: np.ndarray) -> np.ndarray:
     fill = ndimage.gaussian_filter(fill, sigma=(7.0, 4.0, 0.0))
 
     clean[y0:y1, x0:x1] = base[y0:y1, x0:x1] * (1.0 - mask[y0:y1, x0:x1]) + fill * mask[y0:y1, x0:x1]
-
-    rng = np.random.default_rng(3031)
-    overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    od = ImageDraw.Draw(overlay)
-    for _ in range(18):
-        sx = float(rng.uniform(798, 888))
-        sy = float(rng.uniform(204, 304))
-        if sx > 876 and sy > 246:
-            continue
-        r = float(rng.uniform(0.7, 1.4))
-        a = int(rng.uniform(95, 195))
-        od.ellipse([sx - r, sy - r, sx + r, sy + r], fill=(224, 236, 255, a))
-    ov = np.array(overlay.filter(ImageFilter.GaussianBlur(radius=0.35)), dtype=np.float32)
-    oa = (ov[..., 3] / 255.0)[..., None] * mask
-    clean = clean * (1.0 - oa) + ov[..., :3] * oa
     return np.clip(clean, 0.0, 255.0)
 
 
@@ -207,12 +176,11 @@ def build_sky_mask(base: np.ndarray) -> np.ndarray:
     md.rectangle([0, 0, 84, 460], fill=255)
     md.rectangle([362, 0, 474, 412], fill=255)
     md.rectangle([500, 0, 1020, 412], fill=255)
-    # Keep character, arms, and mug (including lift_1 / mug_mid / sip positions) strictly foreground
+    # Keep character, hands, and mug strictly foreground (cleanly reveals sky where base mug used to be)
     md.polygon(
         [
             (945, 58), (1055, 42), (1120, 88), (1185, 160), (1280, 320),
-            (1280, 440), (885, 440), (866, 392), (802, 392), (802, 312),
-            (866, 312), (870, 260), (924, 170),
+            (1280, 440), (890, 440), (890, 270), (924, 170),
         ],
         fill=0,
     )
@@ -236,54 +204,46 @@ def build_region_masks() -> dict[str, np.ndarray]:
 
     yy, _ = np.mgrid[0:H, 0:W].astype(np.float32)
 
-    # Tight character action ROI feather (inside RX0..RX1, RY0..RY1) so static room walls/sill never show seams
+    # Full left coverage (x_roi=46 -> x_full=766) guarantees base's old outstretched mug (x=802..866)
+    # is 100% replaced by sip_open's clean dark starry sky with zero leftover silhouette!
     roi_m = Image.new("L", (RW, RH), 0)
     rd = ImageDraw.Draw(roi_m)
     rd.polygon(
         [
-            (72, 16), (480, 16), (528, 380), (508, 520), (140, 518),
-            (68, 430), (68, 220),
+            (46, 16), (480, 16), (528, 380), (508, 520), (110, 518),
+            (46, 430), (46, 220),
         ],
         fill=255,
     )
     roi_m_arr = np.array(roi_m.filter(ImageFilter.GaussianBlur(radius=14.0)), dtype=np.float32) / 255.0
 
-    # Eye closed patch mask for quick blink on resting base
-    closed_eye = blur_mask(lambda d: (d.ellipse([983, 176, 1020, 204], fill=255), d.ellipse([1039, 171, 1084, 201], fill=255)), 3.0)
-
-    # Breathing & subtle upper-body momentum/tilt/sway (strictly 0 on chair & legs)
+    # Upper body breathing / subtle sip nod / cozy sway (strictly 0 on chair & legs)
     breath = blur_mask(
-        lambda d: d.polygon([(788, 280), (890, 220), (925, 42), (1185, 42), (1240, 390), (1180, 480), (900, 480), (788, 405)], fill=255),
+        lambda d: d.polygon([(875, 250), (925, 42), (1185, 42), (1240, 390), (1180, 480), (900, 480), (875, 400)], fill=255),
         22.0,
     )
     breath *= np.clip((490.0 - yy) / 56.0, 0.0, 1.0)
 
-    # Ahoge curl
     ahoge = blur_mask(lambda d: d.ellipse([1006, 36, 1058, 92], fill=255), 6.0)
 
-    # Independent cat ears
     ear_l = blur_mask(lambda d: d.polygon([(958, 60), (1006, 62), (1002, 118), (962, 116)], fill=255), 5.0)
     ear_l *= np.clip((118.0 - yy) / 24.0, 0.0, 1.0)
     ear_r = blur_mask(lambda d: d.polygon([(1052, 54), (1104, 58), (1096, 118), (1056, 114)], fill=255), 5.0)
     ear_r *= np.clip((118.0 - yy) / 24.0, 0.0, 1.0)
 
-    # Flowing hair locks
     hair_l = blur_mask(lambda d: d.polygon([(856, 200), (966, 155), (976, 395), (866, 405)], fill=255), 14.0)
     hair_r = blur_mask(lambda d: d.polygon([(1092, 150), (1200, 150), (1256, 510), (1112, 520)], fill=255), 16.0)
 
-    # Potted plant crown anchored at pot rim y=374
     plant = blur_mask(lambda d: d.ellipse([362, 208, 546, 376], fill=255), 10.0)
     plant *= np.clip((374.0 - yy) / 36.0, 0.0, 1.0)
 
-    # Sheer right curtain breeze
     curtain = blur_mask(lambda d: d.rectangle([1182, 0, 1280, 470], fill=255), 16.0)
 
-    # Cozy front left shoe toe-tap mask (heel anchored near (670, 744), toe around (582, 754))
+    # Front left shoe toe-tap anchored at heel (670, 744)
     shoe_l = blur_mask(lambda d: d.polygon([(574, 718), (642, 696), (674, 714), (664, 766), (574, 774)], fill=255), 4.5)
 
     return {
         "roi": roi_m_arr[..., None],
-        "closed_eye": closed_eye[..., None],
         "breath": breath,
         "ahoge": ahoge,
         "ear_l": ear_l,
@@ -297,18 +257,16 @@ def build_region_masks() -> dict[str, np.ndarray]:
 
 
 def compute_dis_flow(img_a: np.ndarray, img_b: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Compute smooth bidirectional DIS optical flow fields (A->B and B->A) for small head turns."""
     dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
     dis.setFinestScale(1)
-    dis.setGradientDescentIterations(28)
-    dis.setPatchSize(12)
+    dis.setGradientDescentIterations(32)
+    dis.setPatchSize(16)
     dis.setPatchStride(4)
 
     ga = cv2.cvtColor(np.clip(img_a, 0, 255).astype(np.uint8), cv2.COLOR_RGB2GRAY)
     gb = cv2.cvtColor(np.clip(img_b, 0, 255).astype(np.uint8), cv2.COLOR_RGB2GRAY)
     f_ab = dis.calc(ga, gb, None).astype(np.float32)
     f_ba = dis.calc(gb, ga, None).astype(np.float32)
-
     for ch in range(2):
         f_ab[..., ch] = cv2.GaussianBlur(f_ab[..., ch], (0, 0), 2.4)
         f_ba[..., ch] = cv2.GaussianBlur(f_ba[..., ch], (0, 0), 2.4)
@@ -319,17 +277,12 @@ def morph_roi(
     a: np.ndarray, b: np.ndarray, f_ab: np.ndarray, f_ba: np.ndarray,
     gx: np.ndarray, gy: np.ndarray, u: float,
 ) -> np.ndarray:
-    """Bidirectional DIS optical-flow morph strictly for the 0-px-mug-jump head turn."""
     if u <= 0.002:
         return a
     if u >= 0.998:
         return b
-    map_ax = gx + u * f_ba[..., 0]
-    map_ay = gy + u * f_ba[..., 1]
-    map_bx = gx + (1.0 - u) * f_ab[..., 0]
-    map_by = gy + (1.0 - u) * f_ab[..., 1]
-    wa = cv2.remap(a, map_ax, map_ay, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-    wb = cv2.remap(b, map_bx, map_by, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    wa = cv2.remap(a, gx + u * f_ba[..., 0], gy + u * f_ba[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    wb = cv2.remap(b, gx + (1.0 - u) * f_ab[..., 0], gy + (1.0 - u) * f_ab[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     blend = smoothstep(u)
     return wa * (1.0 - blend) + wb * blend
 
@@ -419,29 +372,27 @@ def draw_steam_plume(phase: float, mug_cx: float, mug_rim_y: float, strength: fl
             fade = smoothstep(life / 0.14) * (1.0 - smoothstep((life - 0.56) / 0.44))
             if fade <= 0.02:
                 continue
-            rise = life * (155.0 * (0.65 + 0.35 * strength))
+            rise = life * (150.0 * (0.65 + 0.35 * strength))
             sway = (
-                math.sin(life * 5.0 + wi * 1.4 + phase * 2.0 * math.pi * 2.0) * (5.0 + 16.0 * life)
-                + math.cos(life * 2.6 + wi * 2.1) * 4.5 * life
+                math.sin(life * 5.0 + wi * 1.4 + phase * 2.0 * math.pi * 2.0) * (5.0 + 15.0 * life)
+                + math.cos(life * 2.6 + wi * 2.1) * 4.2 * life
             )
-            px = mug_cx + (wi - 2.0) * 5.0 + sway + life * 9.0
+            px = mug_cx + (wi - 2.0) * 4.8 + sway - life * 12.0  # drifts gently left into open starry sky
             py = mug_rim_y - 6.0 - rise
-            rad = 6.0 + 20.0 * (life ** 0.85)
+            rad = 6.0 + 19.0 * (life ** 0.85)
             alpha = int(38 * strength * fade * (1.0 - 0.25 * (wi % 2)))
             d.ellipse([px - rad, py - rad * 0.88, px + rad, py + rad * 0.88], fill=(228, 236, 250, alpha))
     return np.array(ov.filter(ImageFilter.GaussianBlur(radius=9.0)), dtype=np.float32)
 
 
-def sample_timeline(t: float) -> tuple[str, str, str, float, float, float, float]:
-    """Return (kind, pose_a, pose_b, u, seg_t0, seg_t1, dir_x_y...) -> (kind, pa, pb, u, s, dir_x, dir_y)."""
-    for t0, t1, kind, pa, pb, (dir_x, dir_y) in TIMELINE:
+def sample_timeline(t: float) -> tuple[str, str, str, float]:
+    for t0, t1, kind, pa, pb in TIMELINE:
         if t0 <= t < t1:
-            span = max(1e-4, t1 - t0)
-            s = (t - t0) / span
             if kind == "morph":
-                return kind, pa, pb, smoothstep(s), s, dir_x, dir_y
-            return kind, pa, pb, 0.0, s, dir_x, dir_y
-    return "hold", "base", "base", 0.0, 0.0, 0.0, 0.0
+                u = smoothstep((t - t0) / max(1e-4, t1 - t0))
+                return kind, pa, pb, u
+            return kind, pa, pb, 0.0
+    return "hold", "sip_open", "sip_open", 0.0
 
 
 def render_frame(
@@ -449,7 +400,6 @@ def render_frame(
     pose_rois: dict[str, np.ndarray],
     flows: dict[tuple[str, str], tuple[np.ndarray, np.ndarray]],
     steam_knots: list[tuple[float, float, float, float]],
-    closed_eye_full: np.ndarray,
     masks: dict[str, np.ndarray],
     sky_mask: np.ndarray,
     star_nodes: list[tuple[float, float, float, float]],
@@ -464,109 +414,79 @@ def render_frame(
     phase = t / LOOP_SEC
     omega = 2.0 * math.pi * phase
 
-    kind, pa, pb, u, seg_s, dir_x, dir_y = sample_timeline(t)
-    # 1. Pose selection: smooth DIS optical flow ONLY for base -> turn_stars; 100% opaque solid cels otherwise
+    kind, pa, pb, u = sample_timeline(t)
+    # 1. 100% continuous slow DIS optical flow across all ultra-tight poses
     if kind == "morph" and 0.002 < u < 0.998:
         f_ab, f_ba = flows[(pa, pb)]
         roi_rgb = morph_roi(pose_rois[pa], pose_rois[pb], f_ab, f_ba, gx, gy, u)
     else:
         roi_rgb = pose_rois[pa].copy()
 
+    # Soft natural blink on resting sip_open hold (t=0.25..0.65s) using sip_open_closed eye bridge
+    if kind == "hold" and pa == "sip_open":
+        blink_w = window_env(t, 0.25, 0.65, 0.14, 0.14)
+        if blink_w > 0.01:
+            roi_rgb = roi_rgb * (1.0 - blink_w) + pose_rois["sip_open_closed"] * blink_w
+
     src = clean_base.copy()
     rm = masks["roi"]
     src[RY0:RY1, RX0:RX1] = src[RY0:RY1, RX0:RX1] * (1.0 - rm) + roi_rgb * rm
 
-    # Quick natural blinks during resting base holds (t=0.28..0.65s and t=9.15..9.52s)
-    blink_w = max(
-        window_env(t, 0.28, 0.65, 0.10, 0.11),
-        window_env(t, 9.15, 9.52, 0.10, 0.11),
-    )
-    if blink_w > 0.01:
-        mc = masks["closed_eye"] * blink_w
-        src = src * (1.0 - mc) + closed_eye_full * mc
-
-    # 2. Subpixel secondary physics + directional breakdown micro-momentum + cushioned settles
+    # 2. Continuous subpixel secondary physics (breathing, nod, sway, ears, hair, plant, curtain, toe-tap)
     dx = np.zeros((H, W), dtype=np.float32)
     dy = np.zeros((H, W), dtype=np.float32)
 
-    breath_dy = -2.6 * math.sin(omega * 2.0)
+    breath_dy = -2.4 * math.sin(omega * 2.0)
     dy += masks["breath"] * breath_dy
 
-    # Subtle inward anticipation before lifting the mug (t=3.33..3.50s)
-    if 3.33 <= t <= 3.50:
-        dx += masks["breath"] * (3.5 * smoothstep((t - 3.33) / 0.17))
-
-    # Directional micro-momentum on 100% opaque anime "step" breakdown cels (zero alpha ghosting)
-    if kind == "step":
-        mom = (seg_s - 0.5) * 3.4
-        dx += masks["breath"] * (dir_x * mom)
-        dy += masks["breath"] * (dir_y * mom)
-
-    # Live gentle sip micro-tilt during hold sip_drink (t=4.35..5.35s): rotate breath mask +1.4 deg around (1025, 295)
-    if 4.35 <= t <= 5.35:
-        su = (t - 4.35) / 1.00
+    # Slow gentle +1.2 deg warm sip nod during hold sip_drink (t=6.75..7.85s)
+    if 6.75 <= t <= 7.85:
+        su = (t - 6.75) / 1.10
         tilt = math.sin(su * math.pi) ** 1.4
-        rad = math.radians(1.4 * tilt)
+        rad = math.radians(1.2 * tilt)
         ca, sa = math.cos(rad), math.sin(rad)
         px = xx - 1025.0
         py = yy - 295.0
         dx += masks["breath"] * ((ca * px - sa * py) - px)
         dy += masks["breath"] * ((sa * px + ca * py) - py)
 
-    # Cushioned lap-drop settle bounce on hug_mug entry (t=6.167..6.42s)
-    if 6.167 <= t <= 6.42:
-        bu = (t - 6.167) / (6.42 - 6.167)
-        dy += masks["breath"] * (3.8 * ((1.0 - bu) ** 1.7))
+    # Gentle cozy horizontal sway during blissful ^_^ sip_happy hold (t=9.10..10.40s)
+    if 9.10 <= t <= 10.40:
+        sw_u = (t - 9.10) / 1.30
+        sw_env = window_env(t, 9.10, 10.40, 0.24, 0.24)
+        dx += masks["breath"] * (1.5 * math.sin(sw_u * math.pi * 2.0) * sw_env)
 
-    # Gentle cozy horizontal sway during hug_mug (synced with double toe-tap, t=6.45..7.90s)
-    if 6.45 <= t <= 7.90:
-        sw_u = (t - 6.45) / 1.45
-        sw_env = window_env(t, 6.45, 7.90, 0.20, 0.20)
-        dx += masks["breath"] * (1.8 * math.sin(sw_u * math.pi * 2.0) * sw_env)
+    dx += masks["ahoge"] * (2.2 * math.sin(omega * 2.0 - 0.6))
+    dy += masks["ahoge"] * (-1.4 * math.cos(omega * 2.0 - 0.5))
 
-    # Soft upward anticipation lift on hug_mug exit (t=7.92..8.17s)
-    if 7.92 <= t <= 8.17:
-        au = (t - 7.92) / 0.25
-        dy += masks["breath"] * (-2.4 * smoothstep(au))
-
-    # Gentle settle ease on return to resting base (t=8.50..8.72s)
-    if 8.50 <= t <= 8.72:
-        ru = (t - 8.50) / (8.72 - 8.50)
-        dy += masks["breath"] * (1.8 * ((1.0 - ru) ** 1.8))
-
-    dx += masks["ahoge"] * (2.4 * math.sin(omega * 2.0 - 0.6))
-    dy += masks["ahoge"] * (-1.6 * math.cos(omega * 2.0 - 0.5))
-
-    # Cute right cat-ear double-twitch while watching Meteor #1 (t=1.75..2.35s)
-    if 1.75 <= t <= 2.35:
-        eu = (t - 1.75) / 0.60
+    # Playful right cat-ear double-twitch while watching Meteor #1 (t=2.60..3.25s)
+    if 2.60 <= t <= 3.25:
+        eu = (t - 2.60) / 0.65
         flick = math.sin(eu * math.pi * 3.0) * (1.0 - eu)
-        dx += masks["ear_r"] * (4.4 * flick)
-        dy += masks["ear_r"] * (-2.6 * abs(flick))
-    # Cute left cat-ear perk during cozy post-sip mug hug (t=6.75..7.35s)
-    if 6.75 <= t <= 7.35:
-        eu = (t - 6.75) / 0.60
+        dx += masks["ear_r"] * (4.0 * flick)
+        dy += masks["ear_r"] * (-2.4 * abs(flick))
+    # Cute left cat-ear perk during blissful sip_happy smile (t=9.45..10.05s)
+    if 9.45 <= t <= 10.05:
+        eu = (t - 9.45) / 0.60
         perk = math.sin(eu * math.pi) ** 1.6
-        dx += masks["ear_l"] * (-3.6 * perk)
-        dy += masks["ear_l"] * (-3.2 * perk)
+        dx += masks["ear_l"] * (-3.4 * perk)
+        dy += masks["ear_l"] * (-3.0 * perk)
 
     hl_p = np.clip((yy - 165.0) / 225.0, 0.0, 1.0)
-    dx += masks["hair_l"] * (np.sin(omega * 2.0 - hl_p * 3.8) * 3.2 * (hl_p ** 1.15))
+    dx += masks["hair_l"] * (np.sin(omega * 2.0 - hl_p * 3.8) * 3.0 * (hl_p ** 1.15))
     hr_p = np.clip((yy - 155.0) / 340.0, 0.0, 1.0)
-    dx += masks["hair_r"] * (np.sin(omega * 2.0 - hr_p * 4.2 + 0.8) * 4.4 * (hr_p ** 1.15))
+    dx += masks["hair_r"] * (np.sin(omega * 2.0 - hr_p * 4.2 + 0.8) * 4.0 * (hr_p ** 1.15))
 
-    # Potted plant gentle breeze sway (anchored strictly at pot rim y=374)
     pp = np.clip((374.0 - yy) / 156.0, 0.0, 1.0)
-    dx += masks["plant"] * (np.sin(omega * 1.0 - pp * 1.5) * 4.8 * (pp ** 1.25))
+    dx += masks["plant"] * (np.sin(omega * 1.0 - pp * 1.5) * 4.6 * (pp ** 1.25))
 
-    # Sheer right curtain breeze
     cp = np.clip(yy / 460.0, 0.0, 1.0)
-    dx += masks["curtain"] * ((np.sin(omega * 2.0 - cp * 3.6 + 0.4) * 5.2 + np.sin(omega * 1.0 + 0.2) * 2.2) * (0.35 + 0.65 * cp))
+    dx += masks["curtain"] * ((np.sin(omega * 2.0 - cp * 3.6 + 0.4) * 5.0 + np.sin(omega * 1.0 + 0.2) * 2.2) * (0.35 + 0.65 * cp))
 
-    # Cozy happy left-foot double toe-tap anchored at heel (670, 744) during post-sip mug hug (t=6.45..7.90s)
-    if 6.45 <= t <= 7.90:
-        fu = (t - 6.45) / 1.45
-        tap = max(0.0, math.sin(fu * math.pi * 2.0)) * window_env(t, 6.45, 7.90, 0.16, 0.16)
+    # Cozy happy left-foot double toe-tap anchored at heel (670, 744) during sip_happy (t=9.10..10.40s)
+    if 9.10 <= t <= 10.40:
+        fu = (t - 9.10) / 1.30
+        tap = max(0.0, math.sin(fu * math.pi * 2.0)) * window_env(t, 9.10, 10.40, 0.18, 0.18)
         rad = math.radians(3.4 * tap)
         ca, sa = math.cos(rad), math.sin(rad)
         fx = xx - 670.0
@@ -578,7 +498,7 @@ def render_frame(
     sx = np.clip(xx - dx, 0.0, W - 1.001)
     frame = cv2.remap(src, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
-    # 3. Starry sky VFX across BOTH windows (strictly behind mullions, plant & girl!)
+    # 3. Twinkling stars + 2 shooting stars strictly behind mullions, plant & girl
     sky_ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     sd = ImageDraw.Draw(sky_ov)
     for nx, ny, nr, nphase in star_nodes:
@@ -591,22 +511,22 @@ def render_frame(
             continue
         draw_star4(sd, x, y, r * (0.45 + 0.72 * tw), (*col, int(235 * tw)))
 
-    # Meteor #1 (t=1.55..2.65s): bright cyan-white right as she watches the starry window
-    draw_shooting_star(sd, t, 1.55, 2.65, (920.0, 26.0), (495.0, 238.0), (145, 225, 255), length=160.0)
-    # Meteor #2 (t=6.55..7.65s): warm gold-pink during happy post-sip mug hug
-    draw_shooting_star(sd, t, 6.55, 7.65, (785.0, 20.0), (415.0, 188.0), (248, 208, 165), length=120.0)
+    # Meteor #1 cyan (t=2.35..3.55s) while she gazes fondly at the stars
+    draw_shooting_star(sd, t, 2.35, 3.55, (920.0, 26.0), (495.0, 238.0), (145, 225, 255), length=160.0)
+    # Meteor #2 warm gold (t=9.05..10.25s) during blissful ^_^ smile
+    draw_shooting_star(sd, t, 9.05, 10.25, (785.0, 20.0), (415.0, 188.0), (248, 208, 165), length=120.0)
 
     sky_arr = np.array(sky_ov.filter(ImageFilter.GaussianBlur(radius=0.75)), dtype=np.float32)
     sa = (sky_arr[..., 3] / 255.0 * sky_mask)[..., None]
     frame = 255.0 - (255.0 - frame) * (255.0 - sky_arr[..., :3] * sa) / 255.0
 
-    # 4. Dynamic volumetric coffee steam smoothly tracking the mug rim trajectory
+    # 4. Smoothly tracking volumetric mug steam
     mug_cx, mug_rim_y, st_strength = sample_steam(t, steam_knots)
     steam_arr = draw_steam_plume(phase, mug_cx, mug_rim_y + breath_dy * 0.75, st_strength)
     sta = (steam_arr[..., 3] / 255.0)[..., None]
     frame = 255.0 - (255.0 - frame) * (255.0 - steam_arr[..., :3] * sta) / 255.0
 
-    # 5. Subtle interior drifting dust motes + gentle moonlight breath
+    # 5. Subtle drifting interior dust motes + gentle moonlight breath
     mote_ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     md = ImageDraw.Draw(mote_ov)
     for x0, y0, r, mp, amp, col in motes:
@@ -617,14 +537,14 @@ def render_frame(
     m_arr = np.array(mote_ov.filter(ImageFilter.GaussianBlur(radius=0.8)), dtype=np.float32)
     ma = (m_arr[..., 3] / 255.0)[..., None]
     frame = frame * (1.0 - ma) + m_arr[..., :3] * ma
-    frame *= 1.0 + 0.022 * math.sin(omega)
+    frame *= 1.0 + 0.020 * math.sin(omega)
 
     return np.clip(frame, 0.0, 255.0).astype(np.uint8)
 
 
 def save_audit_sheets(frames: list[np.ndarray], fps: int, out_path: Path) -> None:
-    # 12-panel (4x3) full-frame storyboard covering every beat & eye-continuity pose
-    times = [0.46, 1.17, 2.10, 3.00, 3.58, 3.75, 4.08, 4.85, 5.67, 6.00, 7.00, 8.25]
+    # 12-panel (4x3) full-frame storyboard across the 11.0s loop
+    times = [0.45, 1.60, 3.00, 4.50, 5.45, 6.25, 7.30, 8.30, 9.00, 9.75, 10.53, 10.84]
     cw, ch = 400, 250
     sheet = Image.new("RGB", (cw * 4, ch * 3), (11, 14, 26))
     sd = ImageDraw.Draw(sheet)
@@ -638,16 +558,16 @@ def save_audit_sheets(frames: list[np.ndarray], fps: int, out_path: Path) -> Non
     out_path.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(out_path)
 
-    # 8-panel (4x2) tight zoom crop [95:510, 775:1190] verifying zero ghosting & serene eye continuity
+    # 8-panel (4x2) tight zoom crop [95:510, 775:1190] verifying every DIS transition midpoint
     trans_times = [
-        (1.17, "base->turn"),
-        (3.00, "turn->base"),
-        (3.58, "lift_1"),
-        (4.08, "sip->sip_d"),
-        (4.85, "sip_drink"),
-        (6.00, "mid_closed"),
-        (7.00, "hug_mug"),
-        (8.25, "mid_half"),
+        (1.62, "open->stargaze"),
+        (3.00, "stargaze+meteor"),
+        (5.44, "open->approach"),
+        (6.25, "approach->drink"),
+        (7.30, "sip_drink"),
+        (8.31, "drink->app_cl"),
+        (9.00, "app_cl->happy"),
+        (9.75, "sip_happy"),
     ]
     zw, zh = 320, 320
     zsheet = Image.new("RGB", (zw * 4, zh * 2), (11, 14, 26))
@@ -657,14 +577,14 @@ def save_audit_sheets(frames: list[np.ndarray], fps: int, out_path: Path) -> Non
         crop = Image.fromarray(frames[idx][95:510, 775:1190]).resize((zw, zh), Image.Resampling.LANCZOS)
         gx, gy = (pos % 4) * zw, (pos // 4) * zh
         zsheet.paste(crop, (gx, gy))
-        zd.rectangle([gx + 4, gy + 4, gx + 170, gy + 26], fill=(11, 14, 26))
+        zd.rectangle([gx + 4, gy + 4, gx + 195, gy + 26], fill=(11, 14, 26))
         zd.text((gx + 10, gy + 9), f"{lbl} ({ts:.2f}s)", fill=(242, 201, 107))
     zpath = out_path.with_name(out_path.stem + "_transitions.png")
     zsheet.save(zpath)
 
-    # Shoe toe-tap check (rest t=0.20s vs peak tap t=6.81s vs abs diff x4)
+    # Shoe toe-tap check (rest t=0.20s vs peak tap t=9.42s vs abs diff x4)
     i0 = min(len(frames) - 1, int(round(0.20 * fps)))
-    i1 = min(len(frames) - 1, int(round(6.81 * fps)))
+    i1 = min(len(frames) - 1, int(round(9.42 * fps)))
     c0 = frames[i0][680:785, 560:700]
     c1 = frames[i1][680:785, 560:700]
     cd = np.clip(np.abs(c1.astype(np.float32) - c0.astype(np.float32)) * 4.0, 0, 255).astype(np.uint8)
@@ -677,7 +597,7 @@ def save_audit_sheets(frames: list[np.ndarray], fps: int, out_path: Path) -> Non
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build 10.0s 7-pose ghost-free animated WebP for Night Observatory.")
+    parser = argparse.ArgumentParser(description="Build slow, silky 11.0s 16fps animated WebP for Night Observatory.")
     parser.add_argument("--out-anim", type=Path, default=OUT_ANIM)
     parser.add_argument("--out-static", type=Path, default=OUT_STATIC)
     parser.add_argument("--preview-out", type=Path, default=None)
@@ -689,43 +609,36 @@ def main() -> None:
     base = np.array(Image.open(BASE_PATH).convert("RGB").resize((W, H), Image.Resampling.LANCZOS), dtype=np.float32)
     clean_base = clean_static_steam(base)
 
-    pose_rois = {"base": clean_base[RY0:RY1, RX0:RX1].copy()}
-    for name in ["turn_stars", "lift_1", "mug_mid", "sip_approach", "sip_drink", "hug_mug"]:
+    pose_rois: dict[str, np.ndarray] = {}
+    for name in ["sip_open", "sip_stargaze", "sip_approach", "sip_drink", "sip_happy"]:
         p = KF_DIR / f"pose_{name}.webp"
         assert p.is_file(), f"Missing pose keyframe patch: {p}"
-        roi = np.array(Image.open(p).convert("RGB"), dtype=np.float32)
-        if name == "turn_stars":
-            # Also remove baked-in static steam plume from turn_stars for a completely clean live plume
-            tmp_full = base.copy()
-            tmp_full[RY0:RY1, RX0:RX1] = roi
-            roi = clean_static_steam(tmp_full)[RY0:RY1, RX0:RX1].copy()
-        pose_rois[name] = roi
+        pose_rois[name] = np.array(Image.open(p).convert("RGB"), dtype=np.float32)
 
-    # Synthesize 3 serene eye-continuity variants in memory (no extra files needed)
+    # Synthesize 3 eye-bridge variants in memory using 3px-feathered eye ovals
     em = Image.new("L", (RW, RH), 0)
     ed = ImageDraw.Draw(em)
     ed.ellipse([980 - RX0, 173 - RY0, 1022 - RX0, 206 - RY0], fill=255)
     ed.ellipse([1037 - RX0, 168 - RY0, 1086 - RX0, 203 - RY0], fill=255)
     eye_m = (np.array(em.filter(ImageFilter.GaussianBlur(radius=3.0)), dtype=np.float32) / 255.0)[..., None]
+
     pose_rois["sip_approach_closed"] = pose_rois["sip_approach"] * (1.0 - eye_m) + pose_rois["sip_drink"] * eye_m
-    pose_rois["mug_mid_closed"] = pose_rois["mug_mid"] * (1.0 - eye_m) + pose_rois["sip_drink"] * eye_m
-    pose_rois["mug_mid_half"] = pose_rois["mug_mid"] * (1.0 - eye_m) + pose_rois["sip_approach"] * eye_m
+    pose_rois["sip_open_half"] = pose_rois["sip_open"] * (1.0 - eye_m) + pose_rois["sip_approach"] * eye_m
+    pose_rois["sip_open_closed"] = pose_rois["sip_open"] * (1.0 - eye_m) + pose_rois["sip_drink"] * eye_m
 
-    closed_patch_p = KF_DIR / "closed_patch.png"
-    assert closed_patch_p.is_file(), f"Missing {closed_patch_p}"
-    closed_eye_full = clean_base.copy()
-    closed_eye_full[155:225, 960:1110] = np.array(Image.open(closed_patch_p).convert("RGB"), dtype=np.float32)
-
-    # Precompute DIS optical flow ONLY for verified tiny/zero-jump pose pairs
-    print("Computing DIS optical flow for tiny/zero-jump pairs...")
-    f_bt_ab, f_bt_ba = compute_dis_flow(pose_rois["base"], pose_rois["turn_stars"])
+    print("Computing bidirectional DIS optical flows (6 tight pairs)...")
+    f_os_ab, f_os_ba = compute_dis_flow(pose_rois["sip_open"], pose_rois["sip_stargaze"])
     flows = {
-        ("base", "turn_stars"): (f_bt_ab, f_bt_ba),
-        ("turn_stars", "base"): (f_bt_ba, f_bt_ab),
+        ("sip_open", "sip_stargaze"): (f_os_ab, f_os_ba),
+        ("sip_stargaze", "sip_open"): (f_os_ba, f_os_ab),
+        ("sip_open", "sip_approach"): compute_dis_flow(pose_rois["sip_open"], pose_rois["sip_approach"]),
         ("sip_approach", "sip_drink"): compute_dis_flow(pose_rois["sip_approach"], pose_rois["sip_drink"]),
         ("sip_drink", "sip_approach_closed"): compute_dis_flow(pose_rois["sip_drink"], pose_rois["sip_approach_closed"]),
+        ("sip_approach_closed", "sip_happy"): compute_dis_flow(pose_rois["sip_approach_closed"], pose_rois["sip_happy"]),
+        ("sip_happy", "sip_open_half"): compute_dis_flow(pose_rois["sip_happy"], pose_rois["sip_open_half"]),
+        ("sip_open_half", "sip_open"): compute_dis_flow(pose_rois["sip_open_half"], pose_rois["sip_open"]),
     }
-    print("  flows ready (4 pairs)")
+    print("  all DIS flows ready")
 
     steam_knots = build_steam_knots()
     sky_mask = build_sky_mask(base)
@@ -748,13 +661,13 @@ def main() -> None:
             for i in range(n_frames):
                 t = (i / n_frames) * LOOP_SEC
                 arr = render_frame(
-                    clean_base, pose_rois, flows, steam_knots, closed_eye_full, masks, sky_mask,
+                    clean_base, pose_rois, flows, steam_knots, masks, sky_mask,
                     star_nodes, sparkles, motes, gx, gy, yy, xx, t,
                 )
                 frames.append(arr)
                 Image.fromarray(arr, mode="RGB").save(fdir / f"f_{i:03d}.png")
 
-            cand = tmp / f"03b_7pose_{fps}_{q}.webp"
+            cand = tmp / f"03b_silky_{fps}_{q}.webp"
             subprocess.run(
                 [
                     ffmpeg, "-y", "-v", "error",
@@ -786,6 +699,12 @@ def main() -> None:
         m_l = re.search(r"Loop Count\s*:\s*(\d+)", info, re.IGNORECASE)
         assert m_f and int(m_f.group(1)) == n_frames
         assert m_l and int(m_l.group(1)) == 0
+
+        diffs = [float(np.abs(frames[(i + 1) % n_frames].astype(np.float32) - frames[i].astype(np.float32)).mean()) for i in range(n_frames)]
+        print(
+            f"SMOOTHNESS: med={np.median(diffs):.2f}, p95={np.percentile(diffs, 95):.2f}, "
+            f"max={max(diffs):.2f}, loop_seam={diffs[-1]:.2f}"
+        )
         print(
             f"VERIFIED {args.out_anim.name}: {sz} B ({sz/1024/1024:.2f} MiB), {W}x{H}@{fps}fps q={q}, "
             f"frames={n_frames}, loop=0; static={args.out_static.stat().st_size} B"

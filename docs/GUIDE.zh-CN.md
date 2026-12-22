@@ -35,7 +35,7 @@ Antigravity 将壁纸渲染在被动的 `<img>` 元素中，设计效果前请�
 | 锐利 3D 矢量线与边轨 | 原生矢量 | 光栅化 |
 | `prefers-reduced-motion` 控制 | 原生 CSS 媒体查询 | 不受 WebP 内 CSS 控制 |
 
-本仓库混合使用两种格式：`03a`、`03b` 首页使用 `1280×800`（16:10）满屏 Animated WebP，`04` 首页使用 `1280×720` 全幅宇宙舞台 Animated WebP，同时各配了单帧 `-static` 静态省电预设（`36.7–54.0 KiB`）；`01`、`02` 首页用纯 SVG 动画；动态预设的 `chat` 在 `03a`/`03b`/`04` 复用满屏低透明度 WebP（`0.3`/`0.3`/`0.22`），`chatColumn` 挂载 11 帧输入框上方 Q 版桌宠与飘雪/樱花 SVG（`*-column-pet.svg`），`-static` 预设使用轻量角落 SVG 与不变形双轨边轨（`*-column.svg`）。
+本仓库混合使用两种格式：`03a`、`03b` 首页使用 `1280×800`（16:10）满屏 Animated WebP，`04` 首页使用 `1280×720` 全幅宇宙舞台 Animated WebP，同时各配了单帧 `-static` 静态省电预设（`36.7–52.8 KiB`）；`01`、`02` 首页用纯 SVG 动画；动态预设的 `chat` 在 `03a`/`03b`/`04` 复用满屏低透明度 WebP（`0.3`/`0.3`/`0.22`），`chatColumn` 挂载 11 帧输入框上方 Q 版桌宠与飘雪/樱花 SVG（`*-column-pet.svg`），`-static` 预设使用轻量角落 SVG 与不变形双轨边轨（`*-column.svg`）。
 
 ## 纯 SVG 特效的安全写法
 
@@ -97,7 +97,7 @@ Antigravity 将 `wallpapers.chatColumn` 贴合阅读列两侧（比正文左右�
 - `--loop-mode xfade`：适合热气上升、花瓣飘落、烟花扩散等单向动作（避免热气倒流）。
 - **无重影进阶闭环**（避免直接 `xfade` 产生双头/双杯重影）：
   - 位移极小的视频首尾桥接（如 `04-overclock-home.webp`）：先用 `cv2.findTransformECC`（`MOTION_TRANSLATION`）对齐角色头部偏移，再通过双向 DIS 光流过渡 `f142 -> f45`（见 `scripts/upgrade_overclock_home.py --video <mp4>`）。
-  - 含大位移多动作关键帧的动画（如 `03b-night-observatory-home.webp`）：仅对零/极小位移的转头和凑杯过渡用 DIS 光流，其余手臂/杯子大位移切换使用 100% 不透明 2D 原画过渡帧 + 闭眼/半睁眼一致性遮罩与方向微动量缓冲（见 `scripts/build_night_observatory_live.py`）。
+  - 含多表情/微动作的关键帧动画（如 `03b-night-observatory-home.webp`）：把相邻关键帧最大光流位移控制在 `<= 20 px` 内（如统一双手捧杯微距构图），再以 `16 fps` 慢速双向 DIS 光流全程连续插帧，彻底避免大位移切帧的「鬼畜」跳跃感与重影（见 `scripts/build_night_observatory_live.py`）。
 
 ### 运行 `scripts/video_to_webp.py`
 
@@ -164,7 +164,7 @@ python3 scripts/build_release.py --write-sha-file
 
 ### 为 Animated WebP 提供静态省电预设
 
-因为 `@media (prefers-reduced-motion: reduce)` 无法暂停 `<img>` 里的 Animated WebP 播放，脚本通过 `webpmux -get frame 1` 提取每张动态壁纸的第 1 帧作为轻量静态 WebP（`36.7–54.0 KiB`），并注册成对的 `-static` 预设，同时搭配遵循 `prefers-reduced-motion` 的角落 SVG 与边轨。
+因为 `@media (prefers-reduced-motion: reduce)` 无法暂停 `<img>` 里的 Animated WebP 播放，脚本通过 `webpmux -get frame 1` 提取每张动态壁纸的第 1 帧作为轻量静态 WebP（`36.7–52.8 KiB`），并注册成对的 `-static` 预设，同时搭配遵循 `prefers-reduced-motion` 的角落 SVG 与边轨。
 
 ## 校验与排错
 
