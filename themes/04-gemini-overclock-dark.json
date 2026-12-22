@@ -49,9 +49,9 @@
       "opacity": 1
     },
     "chat": {
-      "src": "assets/04-overclock-chat.webp",
+      "src": "assets/04-overclock-home.webp",
       "rendering": "auto",
-      "opacity": 1
+      "opacity": 0.22
     },
     "chatColumn": {
       "src": "assets/04-overclock-column-pet.svg",

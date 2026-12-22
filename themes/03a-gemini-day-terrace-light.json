@@ -49,9 +49,9 @@
       "opacity": 1
     },
     "chat": {
-      "src": "assets/03a-day-terrace-chat.webp",
+      "src": "assets/03a-day-terrace-home.webp",
       "rendering": "auto",
-      "opacity": 1
+      "opacity": 0.3
     },
     "chatColumn": {
       "src": "assets/03a-day-terrace-column-pet.svg",

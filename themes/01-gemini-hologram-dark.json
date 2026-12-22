@@ -48,11 +48,6 @@
       "rendering": "auto",
       "opacity": 1
     },
-    "chat": {
-      "src": "assets/01-hologram-chat.webp",
-      "rendering": "auto",
-      "opacity": 1
-    },
     "chatColumn": {
       "src": "assets/01-hologram-column-pet.svg",
       "rendering": "auto",

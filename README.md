@@ -155,16 +155,16 @@ python3 scripts/build_video_wallpapers.py \
 
 | Theme ID | Mode | Home wallpaper | Chat corner opacity | `chatColumn` rail motif |
 | --- | --- | --- | --- | --- |
-| `01-gemini-hologram-dark` | Dark | `assets/01-hologram-home.svg` (173.6 KiB) | `assets/01-hologram-chat.webp` (771.4 KiB, 48 frames, 1024x960) | Telemetry rail + holo snow + 11-frame Q-chibi runner (`01-hologram-column-pet.svg`, 134.3 KiB) |
-| `02-gemini-twin-theater-dark` | Dark | `assets/02-twin-theater-home.svg` (180.3 KiB) | `assets/02-twin-theater-chat.webp` (423.1 KiB, 72 frames, Holo Prism `</>` + pixel EQ) | Pixel PCB trace + pixel snow + 11-frame Q-chibi runner (`02-twin-theater-column-pet.svg`, 133.5 KiB) |
-| `03a-gemini-day-terrace-light` | Light | `assets/03a-day-terrace-home.webp` (1.55 MiB, 108 frames, 1280x800) | `assets/03a-day-terrace-chat.webp` (675.2 KiB, 66 frames, cameo) | Prism rail + sakura petals + 11-frame Q-chibi runner (`03a-day-terrace-column-pet.svg`, 133.8 KiB) |
+| `01-gemini-hologram-dark` | Dark | `assets/01-hologram-home.svg` (173.6 KiB) | None (clean corner) | Holo snow + 11-frame Q-chibi runner (`01-hologram-column-pet.svg`, 131.3 KiB, no side rails) |
+| `02-gemini-twin-theater-dark` | Dark | `assets/02-twin-theater-home.svg` (180.3 KiB) | None (clean corner) | Pixel snow + 11-frame Q-chibi runner (`02-twin-theater-column-pet.svg`, 131.5 KiB, no side rails) |
+| `03a-gemini-day-terrace-light` | Light | `assets/03a-day-terrace-home.webp` (1.55 MiB, 108 frames, 1280x800) | Full-bleed `03a-day-terrace-home.webp` (`opacity: 0.3`) | Sakura petals + 11-frame Q-chibi runner (`03a-day-terrace-column-pet.svg`, 131.7 KiB, no side rails) |
 | `03a-gemini-day-terrace-light-static` | Light | `assets/03a-day-terrace-home-static.webp` (52.8 KiB, static) | 16% right portrait (SVG) | Soft prism hairline rail with rising diamond glints (`03a-day-terrace-column.svg`) |
-| `03b-gemini-night-observatory-dark` | Dark | `assets/03b-night-observatory-home.webp` (1.19 MiB, 56 frames, 1280x800) | `assets/03b-night-observatory-chat.webp` (441.0 KiB, 43 frames, cameo + shooting star) | Meridian rail + winter snow + 11-frame Q-chibi runner (`03b-night-observatory-column-pet.svg`, 134.4 KiB) |
+| `03b-gemini-night-observatory-dark` | Dark | `assets/03b-night-observatory-home.webp` (1.19 MiB, 56 frames, 1280x800) | Full-bleed `03b-night-observatory-home.webp` (`opacity: 0.3`) | Winter snow + 11-frame Q-chibi runner (`03b-night-observatory-column-pet.svg`, 131.9 KiB, no side rails) |
 | `03b-gemini-night-observatory-dark-static` | Dark | `assets/03b-night-observatory-home-static.webp` (44.0 KiB, static) | 15% right portrait (SVG) | Astronomical meridian tick rail with twinkling stars (`03b-night-observatory-column.svg`) |
-| `04-gemini-overclock-dark` | Dark | `assets/04-overclock-home.webp` (3.09 MiB, 112 frames, 1280x720) | `assets/04-overclock-chat.webp` (783.4 KiB, 56 frames, spinning vinyl + EQ) | Energy conduit + starlight snow + 11-frame Q-chibi runner (`04-overclock-column-pet.svg`, 133.2 KiB) |
+| `04-gemini-overclock-dark` | Dark | `assets/04-overclock-home.webp` (3.09 MiB, 112 frames, 1280x720) | Full-bleed `04-overclock-home.webp` (`opacity: 0.22`) | Starlight snow + 11-frame Q-chibi runner (`04-overclock-column-pet.svg`, 131.3 KiB, no side rails) |
 | `04-gemini-overclock-dark-static` | Dark | `assets/04-overclock-home-static.webp` (34.6 KiB, static) | 18% mini vinyl plus chibi (SVG) | Dual-color energy conduit with rhythm ticks (`04-overclock-column.svg`) |
 
-Home Animated WebPs (`03a`/`03b` at `1280x800` 16:10 @ `16 fps`, q=`76`; `04` at `1280x720` @ `16 fps`, q=`82`) and Chat Animated WebPs (`1024x960` viewport-safe transparent @ `10–12 fps`, q=`84`, free of duplicate Q-chibis) all run with `Loop Count: 0`. Dynamic `chatColumn` pet SVGs (`*-column-pet.svg`) embed an 11-frame Q-chibi sprite strip (4-frame alternating run stride, blink idle, crouch anticipation, cheer jump, 2-frame typing, star toss) + pure-CSS falling snow/petals anchored above the default single-line composer border, while `-static` themes remain on minimal `*-column.svg` rails. All wallpaper SVGs include `@media (prefers-reduced-motion: reduce)` fallbacks and keep the central Chat code reading area unobstructed (`centerNonZeroOver10 = 0` and `midPx = 0`).
+Home Animated WebPs (`03a`/`03b` at `1280x800` 16:10 @ `16 fps`, q=`76`; `04` at `1280x720` @ `16 fps`, q=`82`) run with `Loop Count: 0`. Presets `03a`, `03b`, and `04` reuse those same full-bleed WebPs in `wallpapers.chat` with tuned low opacity (`0.3` / `0.3` / `0.22`) so the entire seated scene appears edge-to-edge without the Home fade mask while keeping code readable (`01`/`02` keep clean corners). Dynamic `chatColumn` pet SVGs (`*-column-pet.svg`) embed an 11-frame Q-chibi sprite strip (4-frame alternating run stride, blink idle, crouch anticipation, cheer jump, 2-frame typing, star toss) + pure-CSS falling snow/petals anchored above the default single-line composer border with no side rails; `-static` themes remain on minimal `*-column.svg` rails with subtle static corner SVGs. All wallpaper SVGs include `@media (prefers-reduced-motion: reduce)` fallbacks and keep the central Chat code reading area unobstructed (`centerNonZeroOver10 = 0` and `midPx = 0`).
 
 ![Animated WebP 关键帧抽查](docs/preview-webp-frames.png)
 
@@ -202,7 +202,6 @@ antigravity-gemini-chan-universe/
     logo.svg                  # Plugin icon
     *.svg                     # 17 animated Home, Chat, and chatColumn SVGs (incl. 5 composer-top pet SVGs)
     *-home.webp               # 3 looping Animated WebP Home wallpapers
-    *-chat.webp               # 5 looping 1024x960 viewport-safe transparent Chat Animated WebPs
     *-home-static.webp        # 3 frame-1 still WebPs for static power-saving presets
     *.png                     # Source transparent portrait and sprite sheet PNGs
     chibi-frames/             # Individual transparent Q-chibi action & run-stride PNG frames
@@ -210,7 +209,7 @@ antigravity-gemini-chan-universe/
     build_theme.py            # Reproducible SVG, static WebP, and 8-theme generator
     build_column_pets.py      # 5 composer-top 11-frame Q-chibi + ambient snow/petal chatColumn SVGs
     extract_chibi_frames.py   # Clean chroma-key extractor for 2x2 chibi sprite sheets
-    build_chat_webps.py       # 5 viewport-safe transparent Chat Animated WebPs
+    build_chat_webps.py       # Optional generator for removed corner Chat WebPs
     build_video_wallpapers.py # Reproducible 3-video Animated WebP pipeline
     rebuild_chibi_sheet.py    # Lossless 4-equal-cell chibi sprite sheet builder
     video_to_webp.py          # General MP4 -> looping <=4 MiB WebP converter

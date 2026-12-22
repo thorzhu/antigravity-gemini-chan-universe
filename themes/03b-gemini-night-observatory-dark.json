@@ -49,9 +49,9 @@
       "opacity": 1
     },
     "chat": {
-      "src": "assets/03b-night-observatory-chat.webp",
+      "src": "assets/03b-night-observatory-home.webp",
       "rendering": "auto",
-      "opacity": 1
+      "opacity": 0.3
     },
     "chatColumn": {
       "src": "assets/03b-night-observatory-column-pet.svg",

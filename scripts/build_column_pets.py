@@ -653,9 +653,10 @@ def verify_svg_rules(path: Path) -> None:
 
 
 def build_one_svg(cfg: dict, strip_b64: str) -> Path:
-    base_text = (ASSETS_DIR / cfg["base_svg"]).read_text(encoding="utf-8")
     c0, c1, c2 = cfg["rim_colors"]
-    defs_inject = f"""    <style>{build_pet_css()}    </style>
+    out_text = f"""<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <style>{build_pet_css()}    </style>
     <linearGradient id="pet-rim-g" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{c0}" stop-opacity="0"/>
       <stop offset="18%" stop-color="{c0}" stop-opacity="0.88"/>
@@ -669,15 +670,11 @@ def build_one_svg(cfg: dict, strip_b64: str) -> Path:
     </radialGradient>
     <clipPath id="pet-cell"><rect x="0" y="0" width="{DISP_W}" height="{DISP_H}"/></clipPath>
     <image id="pet-strip" width="{STRIP_W}" height="{DISP_H}" preserveAspectRatio="none" href="data:image/webp;base64,{strip_b64}"/>
-  </defs>"""
-
-    assert "  </defs>" in base_text, f"Missing </defs> in {cfg['base_svg']}"
-    assert base_text.rstrip().endswith("</svg>"), f"Missing closing </svg> in {cfg['base_svg']}"
-
-    out_text = base_text.replace("  </defs>", defs_inject, 1)
-    idx = out_text.rfind("</svg>")
-    extra_layers = f"{render_particles(cfg)}\n{render_runway(cfg)}\n"
-    out_text = out_text[:idx] + extra_layers + out_text[idx:]
+  </defs>
+{render_particles(cfg)}
+{render_runway(cfg)}
+</svg>
+"""
 
     out_path = ASSETS_DIR / cfg["out_svg"]
     out_path.write_text(out_text, encoding="utf-8")
