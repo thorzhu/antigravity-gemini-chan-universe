@@ -1,0 +1,62 @@
+{
+  "id": "06-gemini-sunset-train-dark",
+  "label": "Gemini娘 · 落日海滨电车 (Dusk Dark)",
+  "mode": "dark",
+  "seeds": {
+    "background": "#151022",
+    "foreground": "#F5EEF8",
+    "primary": "#B84062",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#87D4F5",
+    "sidebar": "#1E1730",
+    "card": "#281F3E",
+    "border": "#3C3057",
+    "cardBorder": "#3C3057",
+    "link": "#FF9D7E",
+    "success": "#6FE0B8",
+    "warning": "#FFD07B",
+    "error": "#FF82A9",
+    "sidebarStrong": "#181228",
+    "cardStrong": "#211934",
+    "borderStrong": "#584780",
+    "cardBorderStrong": "#584780",
+    "homeGlow": "#FF9D7E30"
+  },
+  "syntax": {
+    "comment": "#9A8BB0",
+    "punctuation": "#B9AAC9",
+    "operator": "#B9AAC9",
+    "keyword": "#FF82A9",
+    "string": "#FFD07B",
+    "attrValue": "#FFD07B",
+    "function": "#FF9D7E",
+    "builtin": "#FF9D7E",
+    "className": "#D3A4FF",
+    "variable": "#87D4F5",
+    "property": "#87D4F5",
+    "attrName": "#87D4F5",
+    "number": "#FFB070",
+    "constant": "#FFB070",
+    "regex": "#6FE0B8",
+    "inserted": "#6FE0B8",
+    "tag": "#FF82A9",
+    "deleted": "#FF82A9"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/06-sunset-train-home.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/06-sunset-train-home.webp",
+      "rendering": "auto",
+      "opacity": 0.24
+    },
+    "chatColumn": {
+      "src": "assets/06-sunset-train-column-pet.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

@@ -134,6 +134,60 @@ THEME_CONFIGS = [
         "particle_colors": ["#7DD3FC", "#FF66A8", "#F2C96B", "#FFFFFF"],
         "particle_opacity": 0.44,
     },
+    {
+        "id": "05-rainy-cafe",
+        "base_svg": "05-rainy-cafe-column.svg",
+        "out_svg": "05-rainy-cafe-column-pet.svg",
+        "rim_mode": "line",
+        "rim_colors": ("#F2A872", "#F7CA88", "#FF8FA3"),
+        "rim_opacity": "0.34",
+        "shadow_color": "#090608",
+        "shadow_opacity": "0.46",
+        "star_colors": ("#F7CA88", "#F2A872", "#FFF8EE"),
+        "heart_color": "#FF8FA3",
+        "code_bg": "#241D26",
+        "code_border": "#F2A872",
+        "code_text": "#F7CA88",
+        "particle_kind": "cafe",
+        "particle_colors": ["#F7CA88", "#F2A872", "#FF8FA3", "#F4EDE6"],
+        "particle_opacity": 0.42,
+    },
+    {
+        "id": "06-sunset-train",
+        "base_svg": "06-sunset-train-column.svg",
+        "out_svg": "06-sunset-train-column-pet.svg",
+        "rim_mode": "line",
+        "rim_colors": ("#FF9D7E", "#FF82A9", "#D3A4FF"),
+        "rim_opacity": "0.36",
+        "shadow_color": "#0A0714",
+        "shadow_opacity": "0.46",
+        "star_colors": ("#FFD07B", "#FF9D7E", "#FFF5EB"),
+        "heart_color": "#FF82A9",
+        "code_bg": "#281F3E",
+        "code_border": "#FF9D7E",
+        "code_text": "#FFD07B",
+        "particle_kind": "starlight",
+        "particle_colors": ["#FFD07B", "#FF9D7E", "#FF82A9", "#D3A4FF"],
+        "particle_opacity": 0.44,
+    },
+    {
+        "id": "07-sakura-study",
+        "base_svg": "07-sakura-study-column.svg",
+        "out_svg": "07-sakura-study-column-pet.svg",
+        "rim_mode": "line",
+        "rim_colors": ("#B83760", "#F472B6", "#245499"),
+        "rim_opacity": "0.28",
+        "shadow_color": "#8B7479",
+        "shadow_opacity": "0.24",
+        "star_colors": ("#F59E0B", "#EC4899", "#FFFBEB"),
+        "heart_color": "#B83760",
+        "code_bg": "#FFFFFF",
+        "code_border": "#F472B6",
+        "code_text": "#B83760",
+        "particle_kind": "sakura",
+        "particle_colors": ["#F472B6", "#FB7185", "#FDA4AF", "#F59E0B"],
+        "particle_opacity": 0.44,
+    },
 ]
 
 PARTICLE_SPECS = [
@@ -468,6 +522,16 @@ def render_particles(cfg: dict) -> str:
                     f'<path d="M0 -{s:.1f} Q0 0 {s:.1f} 0 Q0 0 0 {s:.1f} '
                     f'Q0 0 -{s:.1f} 0 Q0 0 0 -{s:.1f} Z" fill="{col}"/>'
                 )
+        elif kind == "cafe":
+            if idx % 3 == 0:
+                s = 4.8 * sc
+                shape = (
+                    f'<path d="M0 -{s:.1f} Q0 0 {s:.1f} 0 Q0 0 0 {s:.1f} '
+                    f'Q0 0 -{s:.1f} 0 Q0 0 0 -{s:.1f} Z" fill="{col}"/>'
+                )
+            else:
+                r = f"{3.4 * sc:.1f}"
+                shape = f'<circle cx="0" cy="0" r="{r}" fill="{col}" fill-opacity="0.72"/>'
         elif kind in ("holo", "starlight"):
             if idx % 3 == 0:
                 s = 5.4 * sc

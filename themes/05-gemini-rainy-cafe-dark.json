@@ -1,0 +1,62 @@
+{
+  "id": "05-gemini-rainy-cafe-dark",
+  "label": "Gemini娘 · 暮色雨窗咖啡馆 (Warm Dark)",
+  "mode": "dark",
+  "seeds": {
+    "background": "#141016",
+    "foreground": "#F4EDE6",
+    "primary": "#AD5737",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#F7CA88",
+    "sidebar": "#1C161E",
+    "card": "#241D26",
+    "border": "#382D3B",
+    "cardBorder": "#382D3B",
+    "link": "#F2A872",
+    "success": "#7BD8B3",
+    "warning": "#F7CA88",
+    "error": "#FF8FA3",
+    "sidebarStrong": "#171219",
+    "cardStrong": "#1F1922",
+    "borderStrong": "#544459",
+    "cardBorderStrong": "#544459",
+    "homeGlow": "#F2A8722E"
+  },
+  "syntax": {
+    "comment": "#9B8D86",
+    "punctuation": "#B8ABA4",
+    "operator": "#B8ABA4",
+    "keyword": "#FF8FA3",
+    "string": "#F7CA88",
+    "attrValue": "#F7CA88",
+    "function": "#F2A872",
+    "builtin": "#F2A872",
+    "className": "#D7A8F5",
+    "variable": "#8AD7E6",
+    "property": "#8AD7E6",
+    "attrName": "#8AD7E6",
+    "number": "#FFAB76",
+    "constant": "#FFAB76",
+    "regex": "#7BD8B3",
+    "inserted": "#7BD8B3",
+    "tag": "#FF8FA3",
+    "deleted": "#FF8FA3"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/05-rainy-cafe-home.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/05-rainy-cafe-home.webp",
+      "rendering": "auto",
+      "opacity": 0.28
+    },
+    "chatColumn": {
+      "src": "assets/05-rainy-cafe-column-pet.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

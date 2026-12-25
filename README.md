@@ -7,17 +7,21 @@
 [![Code License: MIT](https://img.shields.io/badge/code-MIT-5561E0.svg)](LICENSE)
 [![Assets License: CC BY-NC 4.0](https://img.shields.io/badge/assets-CC%20BY--NC%204.0-FF66A8.svg)](ASSETS-LICENSE.md)
 
-Google Antigravity 的开源自定义动态主题插件：内置 **5 套动态预设 + 3 套静态省电预设（共 8 套）**——含 3 套满屏无重影视频级首页壁纸（其中「星穹观测站」为 **11.0s / 176 帧 @ 16 fps 全程连续光流丝滑动画**）与 2 套纯 SVG 星轨/剧场动画首页，动态预设聊天区均搭载 **11 帧输入框上方 Q 版桌宠伴侣**，护眼高对比度、不挡代码。
+Google Antigravity 的开源自定义动态主题插件：内置 **8 套动态预设 + 6 套静态省电预设（共 14 套）**——含 6 套满屏无重影视频级/光流级 16 fps 首页壁纸（涵盖 30° 俯视咖啡馆、一点透视海滨电车、居中圆形丸窓樱花、星穹观测站 **11.0s / 176 帧 @ 16 fps 连续光流丝滑动画**等多样构图）与 2 套纯 SVG 星轨/剧场动画首页，动态预设聊天区均搭载 **11 帧输入框上方 Q 版桌宠伴侣**，护眼高对比度、不挡代码。
 
-> 已测试版本：Antigravity 桌面端 `2.42.0` / `agy` CLI `1.5.30` · 🌐 [在线试穿全部 8 套主题](https://thorzhu.github.io/antigravity-gemini-chan-universe/) · 📖 [中文制作指南](docs/GUIDE.zh-CN.md)
+> 已测试版本：Antigravity 桌面端 `2.42.0` / `agy` CLI `1.5.30` · 🌐 [在线试穿全部 14 套主题](https://thorzhu.github.io/antigravity-gemini-chan-universe/) · 📖 [中文制作指南](docs/GUIDE.zh-CN.md)
 
 ## 效果预览
 
-以下 3 张无重影闭环动态壁纸可在 GitHub 页面直接播放：
+以下 6 张无重影闭环动态壁纸可在 GitHub 页面直接播放：
 
 | 超频律动舱（深色） | 彩虹晴空露台（浅色） | 星穹观测站（深色） |
 | --- | --- | --- |
 | ![超频律动舱动态壁纸](assets/04-overclock-home.webp) | ![彩虹晴空露台动态壁纸](assets/03a-day-terrace-home.webp) | ![星穹观测站动态壁纸](assets/03b-night-observatory-home.webp) |
+
+| 暮色雨窗咖啡馆（暖深色） | 落日海滨电车（暮紫深色） | 樱吹雪和风书斋（暖浅色） |
+| --- | --- | --- |
+| ![暮色雨窗咖啡馆动态壁纸](assets/05-rainy-cafe-home.webp) | ![落日海滨电车动态壁纸](assets/06-sunset-train-home.webp) | ![樱吹雪和风书斋动态壁纸](assets/07-sakura-study-home.webp) |
 
 ## 安装（小白直接看这里）
 
@@ -48,7 +52,7 @@ When installing `https://github.com/thorzhu/antigravity-gemini-chan-universe` fo
      irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/main/install.ps1 | iex
      ```
 2. If copying files manually instead of running the script, copy **only** `plugin.json`, `themes/`, `assets/`, `README.md`, `LICENSE`, and `ASSETS-LICENSE.md` into `~/.gemini/config/plugins/antigravity-gemini-chan-universe` (Windows: `%USERPROFILE%\.gemini\config\plugins\antigravity-gemini-chan-universe`). Do **not** copy `docs/`, `scripts/`, `marketplace/`, or `.git/` into the plugin directory.
-3. Verify `plugin.json`, `themes/` (8 `.json` files), and `assets/` exist in the target directory. If `agy` is available, `agy plugin list` should show `antigravity-gemini-chan-universe`.
+3. Verify `plugin.json`, `themes/` (14 `.json` files), and `assets/` exist in the target directory. If `agy` is available, `agy plugin list` should show `antigravity-gemini-chan-universe`.
 4. Reply with the clickable plugin link `[Gemini娘 · 全套星穹宇宙 (Gemini-Chan Universe)](customization://antigravity-gemini-chan-universe)` and tell the user to open **Themes**, click **Apply** on any preset, and refresh or restart Antigravity if the plugin does not appear immediately.
 
 </details>
@@ -81,7 +85,7 @@ irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/m
 
 > 如果刚装完插件列表里还没看到，刷新或重启一次 Antigravity 即可。
 
-## 8 套主题一览（5 动态 + 3 静态省电）
+## 14 套主题一览（8 动态 + 6 静态省电）
 
 | 主题名称 | 深/浅色 | 首页效果 | 聊天区效果 |
 | --- | --- | --- | --- |
@@ -93,12 +97,18 @@ irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/m
 | **星穹观测站 · 静态省电** | 深色 | 星穹观测站完整坐姿静态帧（`48.4 KiB`，省电/防晕动） | 低透明度立绘（`15%`）+ 经纬星点边轨（SVG 跟随减少动画设置） |
 | **超频律动舱** | 深色 | 全幅宇宙星云网格 + 蓝紫星轨漩涡 + 烟花欢呼 + 黑胶唱片动态壁纸（`1280×720`，105 帧 @ 16 fps，人脸对齐 + 双向光流无重影闭环） | 全屏低透明度动态背景（`0.22`）+ 输入框上方 **11 帧 Q 版桌宠与星光飘雪**（无侧边轨） |
 | **超频律动舱 · 静态省电** | 深色 | 超频律动舱静态帧（`36.7 KiB`，省电/防晕动） | 迷你唱片与 Q 版欢呼（`18%`）+ 律动能量轨（SVG 跟随减少动画设置） |
+| **暮色雨窗咖啡馆** | 暖深色 | **30° 斜俯视左三分构图**（`1280×800`，128f @ 16 fps，`2.42 MiB`）：窗面滑落雨滴、热可可袅袅轻烟、台灯与爱迪生吊灯暖光呼吸、眠猫轻缓呼吸、微风轻发（`med MAE=0.11, seam=0.14`） | 全屏低透明度暖棕动态背景（`0.28`）+ 输入框上方 **11 帧 Q 版桌宠与咖啡馆暖金散景**（无侧边轨） |
+| **暮色雨窗咖啡馆 · 静态省电** | 暖深色 | 咖啡馆静态帧（`92.0 KiB`，省电/防晕动） | 低透明度静态背景（`0.18`）+ 琥珀雨丝细轨（SVG 跟随减少动画设置） |
+| **落日海滨电车** | 暮紫深色 | **低机位一点透视纵深回眸**（`1280×800`，128f @ 16 fps，`3.37 MiB`）：海面晚霞波光闪烁、空闲吊环轻摆、夕阳尘粒飘浮、发尾与裙摆微颤（`med MAE=0.19, seam=0.21`） | 全屏低透明度暮紫动态背景（`0.24`）+ 输入框上方 **11 帧 Q 版桌宠与星光微粒**（无侧边轨） |
+| **落日海滨电车 · 静态省电** | 暮紫深色 | 海滨电车静态帧（`125.2 KiB`，省电/防晕动） | 低透明度静态背景（`0.16`）+ 晚霞暮紫细轨（SVG 跟随减少动画设置） |
+| **樱吹雪和风书斋** | 暖浅色 | **居中圆形 `丸窓` 对称留白构图**（`1280×800`，128f @ 16 fps，`2.11 MiB`）：窗外樱枝微摇、分层樱花花瓣前后飘落、丁达尔晨光流转、伸手接樱呼吸（`med MAE=0.17, seam=0.17`） | 全屏低透明度暖米纸动态背景（`0.26`）+ 输入框上方 **11 帧 Q 版桌宠与樱花花瓣**（无侧边轨） |
+| **樱吹雪和风书斋 · 静态省电** | 暖浅色 | 和风书斋静态帧（`72.2 KiB`，省电/防晕动） | 低透明度静态背景（`0.16`）+ 障子樱瓣细轨（SVG 跟随减少动画设置） |
 
-5 套主视觉首页与聊天区总览：
+8 套动态主视觉首页与聊天区总览：
 
-![5 套首页总览](docs/preview-home.png)
+![8 套动态首页总览](docs/preview-home.png)
 
-![5 套聊天区总览](docs/preview-chat.png)
+![8 套动态聊天区总览](docs/preview-chat.png)
 
 ## 常见问题
 
@@ -107,7 +117,7 @@ irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/m
 - **我开启了系统「减少动画」或用笔记本电池模式怎么办？** `01`、`02` 和所有聊天区 SVG 都原生遵循 `prefers-reduced-motion: reduce`；三套动态 WebP 首页不受 CSS 媒体查询控制，因此单独提供了 **「静态省电」** 预设，在 **Themes** 里一键切换即可。
 - **怎么更新到最新版本？** 再执行一遍安装命令（会提示「已从 v旧版本 更新到 v新版本」），或再发一次方式一的提示词给 AI。
 - **怎么彻底卸载？** 执行上面的卸载命令（或手动删除插件目录），再在 **Settings → Appearance → Preset** 切回 `Default`。
-- **网络下载慢或打不开 `raw.githubusercontent.com` 怎么办？** 打开 [Releases 页面](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest)下载**纯净运行时 ZIP**（当前主分支打包约 `9.24 MiB` / 32 个文件，不含源图与文档），解压到 `~/.gemini/config/plugins/antigravity-gemini-chan-universe`（Windows 为 `%USERPROFILE%\.gemini\config\plugins\antigravity-gemini-chan-universe`），然后重启 Antigravity。
+- **网络下载慢或打不开 `raw.githubusercontent.com` 怎么办？** 打开 [Releases 页面](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest)下载**纯净运行时 ZIP**（当前主分支打包约 `17.82 MiB` / 50 个文件，不含源图与文档），解压到 `~/.gemini/config/plugins/antigravity-gemini-chan-universe`（Windows 为 `%USERPROFILE%\.gemini\config\plugins\antigravity-gemini-chan-universe`），然后重启 Antigravity。
 
 ## 版权与免责声明
 
@@ -144,8 +154,10 @@ python3 scripts/build_release.py             # 生成确定性纯净运行时 ZI
 ```bash
 python3 scripts/extract_chibi_frames.py      # 从 2×2 Q 版图集扣出透明单帧
 python3 scripts/rebuild_chibi_sheet.py       # 无损重建 4 等分 Q 版 sprite sheet
-python3 scripts/build_theme.py               # 重新生成 SVG、3 张静态 WebP 与 8 套主题 JSON
-python3 scripts/build_column_pets.py         # 生成 5 套输入框上方 11 帧 Q 版桌宠与飘雪/樱花 SVG
+python3 scripts/build_theme.py               # 重新生成 SVG、6 张静态 WebP 与 14 套主题 JSON
+python3 scripts/build_column_pets.py         # 生成 8 套输入框上方 11 帧 Q 版桌宠与飘雪/樱花/咖啡馆光点 SVG
+uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
+  python3 scripts/build_v2_scenes_live.py    # 由 assets/05..07-*-base.jpg 合成 3 套 16fps 周期闭环动态壁纸
 python3 scripts/build_video_wallpapers.py \
   --day-night-video <day-night.mp4> \
   --overclock-video <overclock.mp4>          # 原始视频未随仓库分发；可用自备视频复现 03a/03b/04
@@ -171,6 +183,12 @@ uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
 | `03b-gemini-night-observatory-dark-static` | Dark | `assets/03b-night-observatory-home-static.webp` (48.4 KiB, static) | 15% right portrait (SVG) | Astronomical meridian tick rail with twinkling stars (`03b-night-observatory-column.svg`) |
 | `04-gemini-overclock-dark` | Dark | `assets/04-overclock-home.webp` (2.97 MiB, 105 frames @ 16 fps, 1280x720) | Full-bleed `04-overclock-home.webp` (`opacity: 0.22`) | Starlight snow + 11-frame Q-chibi runner (`04-overclock-column-pet.svg`, 131.3 KiB, no side rails) |
 | `04-gemini-overclock-dark-static` | Dark | `assets/04-overclock-home-static.webp` (36.7 KiB, static) | 18% mini vinyl plus chibi (SVG) | Dual-color energy conduit with rhythm ticks (`04-overclock-column.svg`) |
+| `05-gemini-rainy-cafe-dark` | Warm Dark | `assets/05-rainy-cafe-home.webp` (2.42 MiB, 128f @ 16 fps, 1280x800) | Full-bleed `05-rainy-cafe-home.webp` (`opacity: 0.28`) | Warm amber bokeh + 11-frame Q-chibi runner (`05-rainy-cafe-column-pet.svg`, 131.5 KiB) |
+| `05-gemini-rainy-cafe-dark-static` | Warm Dark | `assets/05-rainy-cafe-home-static.webp` (92.0 KiB, static) | `05-rainy-cafe-home-static.webp` (`opacity: 0.18`) | Amber rain-streak rail (`05-rainy-cafe-column.svg`, 1.9 KiB) |
+| `06-gemini-sunset-train-dark` | Dusk Dark | `assets/06-sunset-train-home.webp` (3.37 MiB, 128f @ 16 fps, 1280x800) | Full-bleed `06-sunset-train-home.webp` (`opacity: 0.24`) | Starlight sparkles + 11-frame Q-chibi runner (`06-sunset-train-column-pet.svg`, 131.3 KiB) |
+| `06-gemini-sunset-train-dark-static` | Dusk Dark | `assets/06-sunset-train-home-static.webp` (125.2 KiB, static) | `06-sunset-train-home-static.webp` (`opacity: 0.16`) | Coral-violet dusk rail (`06-sunset-train-column.svg`, 2.2 KiB) |
+| `07-gemini-sakura-study-light` | Warm Light | `assets/07-sakura-study-home.webp` (2.11 MiB, 128f @ 16 fps, 1280x800) | Full-bleed `07-sakura-study-home.webp` (`opacity: 0.26`) | Sakura petals + 11-frame Q-chibi runner (`07-sakura-study-column-pet.svg`, 131.7 KiB) |
+| `07-gemini-sakura-study-light-static` | Warm Light | `assets/07-sakura-study-home-static.webp` (72.2 KiB, static) | `07-sakura-study-home-static.webp` (`opacity: 0.16`) | Shoji sakura petal rail (`07-sakura-study-column.svg`, 2.2 KiB) |
 
 Home Animated WebPs (`03a` `1280×800` @ `16 fps`, 108f ping-pong; `03b` `1280×800` @ `16 fps`, 176f q=`78` 5-pose continuous bidirectional DIS optical flow with `max MAE=1.04`; `04` `1280×720` @ `16 fps`, 105f q=`82` cosmic stage with ECC+DIS loop bridge) all run with `Loop Count: 0` and zero double-head/double-mug ghosting. Presets `03a`, `03b`, and `04` reuse those same full-bleed WebPs in `wallpapers.chat` with tuned low opacity (`0.3` / `0.3` / `0.22`) so the entire seated scene appears edge-to-edge without the Home fade mask while keeping code readable (`01`/`02` keep clean corners). Dynamic `chatColumn` pet SVGs (`*-column-pet.svg`) embed an 11-frame Q-chibi sprite strip (4-frame alternating run stride, blink idle, crouch anticipation, cheer jump, 2-frame typing, star toss) + pure-CSS falling snow/petals anchored above the default single-line composer border with no side rails; `-static` themes remain on minimal `*-column.svg` rails with subtle static corner SVGs. All wallpaper SVGs include `@media (prefers-reduced-motion: reduce)` fallbacks and keep the central Chat code reading area unobstructed.
 
@@ -205,7 +223,7 @@ All listed ratios are computed against `seeds.background` unless noted.
 ```text
 antigravity-gemini-chan-universe/
   plugin.json                 # Antigravity plugin manifest (v0.2.0)
-  themes/                     # 8 theme preset JSON files (5 animated + 3 static)
+  themes/                     # 14 theme preset JSON files (8 animated + 6 static)
   assets/
     logo.svg                  # Plugin icon
     *.svg                     # 17 animated Home, Chat, and chatColumn SVGs (incl. 5 composer-top pet SVGs)
@@ -217,8 +235,9 @@ antigravity-gemini-chan-universe/
     chibi-frames/             # Individual transparent Q-chibi action & run-stride PNG frames
     night-keyframes/          # 5 ultra-tight aligned 540x536 Night Observatory pose WebPs (<=17.3 px flow)
   scripts/
-    build_theme.py            # Reproducible SVG, static WebP, and 8-theme generator
-    build_column_pets.py      # 5 composer-top 11-frame Q-chibi + ambient snow/petal chatColumn SVGs
+    build_theme.py            # Reproducible SVG, static WebP, and 14-theme generator
+    build_column_pets.py      # 8 composer-top 11-frame Q-chibi + ambient particle chatColumn SVGs
+    build_v2_scenes_live.py   # 8.0s 16fps periodic-harmonic Animated WebP generator (05/06/07)
     extract_chibi_frames.py   # Clean chroma-key extractor for 2x2 chibi sprite sheets
     build_chat_webps.py       # Optional generator for removed corner Chat WebPs
     build_video_wallpapers.py # Reproducible 3-video Animated WebP pipeline
@@ -230,15 +249,15 @@ antigravity-gemini-chan-universe/
     build_release.py          # Deterministic runtime-only release ZIP packager
     init_template.py          # Scaffold CLI after clicking 'Use this template'
   site/
-    index.html                # GitHub Pages interactive 8-preset live playground
+    index.html                # GitHub Pages interactive 14-preset live playground
   marketplace/
     marketplace.json          # Catalog metadata prepared for Marketplace submission
   docs/
     GUIDE.md                  # Complete authoring guide (English)
     GUIDE.zh-CN.md            # Complete authoring guide (Chinese)
-    preview-home.png          # 5-preset Home preview sheet
-    preview-chat.png          # 5-preset Chat plus chatColumn preview sheet
-    preview-webp-frames.png   # Keyframe audit sheet for the 3 Animated WebP assets
+    preview-home.png          # 8-preset animated Home preview sheet
+    preview-chat.png          # 8-preset animated Chat plus chatColumn preview sheet
+    preview-webp-frames.png   # Keyframe audit sheet for the 6 Animated WebP assets
     social-preview.png        # 1280x640 GitHub Social Preview image
   .github/
     dependabot.yml            # Weekly GitHub Actions dependency updates

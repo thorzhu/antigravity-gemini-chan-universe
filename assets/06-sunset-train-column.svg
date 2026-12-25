@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <style>
+      @keyframes dusk-rail { from { stroke-dashoffset: 320; } to { stroke-dashoffset: 0; } }
+      @keyframes dusk-glint { 0%, 100% { opacity: 0.36; transform: translateY(0px); } 50% { opacity: 0.95; transform: translateY(-14px); } }
+      .train-pulse { stroke-dasharray: 64 256; animation: dusk-rail 5.8s linear infinite; }
+      .train-g1 { animation: dusk-glint 4.8s ease-in-out infinite; }
+      .train-g2 { animation: dusk-glint 6.0s ease-in-out infinite 1.8s; }
+      @media (prefers-reduced-motion: reduce) {
+        .train-pulse, .train-g1, .train-g2 { animation: none !important; }
+      }
+    </style>
+    <linearGradient id="dusk-v" gradientUnits="userSpaceOnUse" x1="0" y1="45" x2="0" y2="955">
+      <stop offset="0%" stop-color="#FFD07B"/>
+      <stop offset="45%" stop-color="#FF9D7E"/>
+      <stop offset="100%" stop-color="#D3A4FF"/>
+    </linearGradient>
+  </defs>
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 48 1000" preserveAspectRatio="xMinYMid meet">
+    <g opacity="0.40">
+      <line x1="16" y1="45" x2="16" y2="955" stroke="url(#dusk-v)" stroke-opacity="0.32" stroke-width="1.4"/>
+      <line class="train-pulse" x1="16" y1="45" x2="16" y2="955" stroke="url(#dusk-v)" stroke-width="2.2" stroke-linecap="round"/>
+      <path class="train-g1" d="M 16 280 Q 16 288 23 288 Q 16 288 16 296 Q 16 288 9 288 Q 16 288 16 280 Z" fill="#FFD07B"/>
+      <path class="train-g2" d="M 16 690 Q 16 698 23 698 Q 16 698 16 706 Q 16 698 9 698 Q 16 698 16 690 Z" fill="#FF82A9"/>
+    </g>
+  </svg>
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 48 1000" preserveAspectRatio="xMaxYMid meet">
+    <g opacity="0.40">
+      <line x1="32" y1="45" x2="32" y2="955" stroke="url(#dusk-v)" stroke-opacity="0.32" stroke-width="1.4"/>
+      <line class="train-pulse" x1="32" y1="955" x2="32" y2="45" stroke="url(#dusk-v)" stroke-width="2.2" stroke-linecap="round"/>
+      <path class="train-g2" d="M 32 320 Q 32 328 39 328 Q 32 328 32 336 Q 32 328 25 328 Q 32 328 32 320 Z" fill="#FF9D7E"/>
+      <path class="train-g1" d="M 32 720 Q 32 728 39 728 Q 32 728 32 736 Q 32 728 25 728 Q 32 728 32 720 Z" fill="#D3A4FF"/>
+    </g>
+  </svg>
+</svg>

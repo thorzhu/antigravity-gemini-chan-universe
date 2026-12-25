@@ -23,6 +23,9 @@ STATIC_HOME_PAIRS = [
     ("03a-day-terrace-home.webp", "03a-day-terrace-home-static.webp", 1),
     ("03b-night-observatory-home.webp", "03b-night-observatory-home-static.webp", 1),
     ("04-overclock-home.webp", "04-overclock-home-static.webp", 1),
+    ("05-rainy-cafe-home.webp", "05-rainy-cafe-home-static.webp", 1),
+    ("06-sunset-train-home.webp", "06-sunset-train-home-static.webp", 1),
+    ("07-sakura-study-home.webp", "07-sakura-study-home-static.webp", 1),
 ]
 
 MAX_SVG_BYTES = 512 * 1024
@@ -135,6 +138,132 @@ LIGHT_SYNTAX = {
     "inserted": "#0A704E",
     "tag": "#C92646",
     "deleted": "#C92646",
+}
+
+RAINY_CAFE_SEEDS = {
+    "background": "#141016",
+    "foreground": "#F4EDE6",
+    "primary": "#AD5737",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#F7CA88",
+    "sidebar": "#1C161E",
+    "card": "#241D26",
+    "border": "#382D3B",
+    "cardBorder": "#382D3B",
+    "link": "#F2A872",
+    "success": "#7BD8B3",
+    "warning": "#F7CA88",
+    "error": "#FF8FA3",
+    "sidebarStrong": "#171219",
+    "cardStrong": "#1F1922",
+    "borderStrong": "#544459",
+    "cardBorderStrong": "#544459",
+    "homeGlow": "#F2A8722E",
+}
+
+RAINY_CAFE_SYNTAX = {
+    "comment": "#9B8D86",
+    "punctuation": "#B8ABA4",
+    "operator": "#B8ABA4",
+    "keyword": "#FF8FA3",
+    "string": "#F7CA88",
+    "attrValue": "#F7CA88",
+    "function": "#F2A872",
+    "builtin": "#F2A872",
+    "className": "#D7A8F5",
+    "variable": "#8AD7E6",
+    "property": "#8AD7E6",
+    "attrName": "#8AD7E6",
+    "number": "#FFAB76",
+    "constant": "#FFAB76",
+    "regex": "#7BD8B3",
+    "inserted": "#7BD8B3",
+    "tag": "#FF8FA3",
+    "deleted": "#FF8FA3",
+}
+
+SUNSET_TRAIN_SEEDS = {
+    "background": "#151022",
+    "foreground": "#F5EEF8",
+    "primary": "#B84062",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#87D4F5",
+    "sidebar": "#1E1730",
+    "card": "#281F3E",
+    "border": "#3C3057",
+    "cardBorder": "#3C3057",
+    "link": "#FF9D7E",
+    "success": "#6FE0B8",
+    "warning": "#FFD07B",
+    "error": "#FF82A9",
+    "sidebarStrong": "#181228",
+    "cardStrong": "#211934",
+    "borderStrong": "#584780",
+    "cardBorderStrong": "#584780",
+    "homeGlow": "#FF9D7E30",
+}
+
+SUNSET_TRAIN_SYNTAX = {
+    "comment": "#9A8BB0",
+    "punctuation": "#B9AAC9",
+    "operator": "#B9AAC9",
+    "keyword": "#FF82A9",
+    "string": "#FFD07B",
+    "attrValue": "#FFD07B",
+    "function": "#FF9D7E",
+    "builtin": "#FF9D7E",
+    "className": "#D3A4FF",
+    "variable": "#87D4F5",
+    "property": "#87D4F5",
+    "attrName": "#87D4F5",
+    "number": "#FFB070",
+    "constant": "#FFB070",
+    "regex": "#6FE0B8",
+    "inserted": "#6FE0B8",
+    "tag": "#FF82A9",
+    "deleted": "#FF82A9",
+}
+
+SAKURA_STUDY_SEEDS = {
+    "background": "#FBF8F6",
+    "foreground": "#2E2326",
+    "primary": "#B83760",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#176360",
+    "sidebar": "#F4EDE9",
+    "card": "#FFFFFF",
+    "border": "#E3D6D0",
+    "cardBorder": "#E3D6D0",
+    "link": "#245499",
+    "success": "#166343",
+    "warning": "#824700",
+    "error": "#B5245B",
+    "sidebarStrong": "#ECE2DC",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#C4B0A8",
+    "cardBorderStrong": "#C4B0A8",
+    "homeGlow": "#F472B634",
+}
+
+SAKURA_STUDY_SYNTAX = {
+    "comment": "#69565B",
+    "punctuation": "#5F4E52",
+    "operator": "#5F4E52",
+    "keyword": "#B5245B",
+    "string": "#824700",
+    "attrValue": "#824700",
+    "function": "#245499",
+    "builtin": "#245499",
+    "className": "#7539A8",
+    "variable": "#176360",
+    "property": "#176360",
+    "attrName": "#176360",
+    "number": "#A8401B",
+    "constant": "#A8401B",
+    "regex": "#166343",
+    "inserted": "#166343",
+    "tag": "#B5245B",
+    "deleted": "#B5245B",
 }
 
 
@@ -1763,6 +1892,120 @@ def make_04_overclock_column() -> str:
 """
 
 
+def make_05_rainy_cafe_column() -> str:
+    return """<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <style>
+      @keyframes cafe-rain { from { stroke-dashoffset: 340; } to { stroke-dashoffset: 0; } }
+      @keyframes cafe-glow { 0%, 100% { opacity: 0.32; transform: scale(0.85); } 50% { opacity: 0.92; transform: scale(1.18); } }
+      .cafe-streak { stroke-dasharray: 52 288; animation: cafe-rain 6.5s linear infinite; }
+      .cafe-b1 { animation: cafe-glow 5.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .cafe-b2 { animation: cafe-glow 6.6s ease-in-out infinite 2.1s; transform-box: fill-box; transform-origin: center; }
+      @media (prefers-reduced-motion: reduce) {
+        .cafe-streak, .cafe-b1, .cafe-b2 { animation: none !important; }
+      }
+    </style>
+  </defs>
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 48 1000" preserveAspectRatio="xMinYMid meet">
+    <g opacity="0.38">
+      <line x1="16" y1="50" x2="16" y2="950" stroke="#F2A872" stroke-opacity="0.28" stroke-width="1.3"/>
+      <line class="cafe-streak" x1="16" y1="50" x2="16" y2="950" stroke="#F7CA88" stroke-width="2.1" stroke-linecap="round"/>
+      <circle class="cafe-b1" cx="16" cy="210" r="4.5" fill="#F7CA88"/>
+      <circle class="cafe-b2" cx="16" cy="540" r="3.8" fill="#FF8FA3"/>
+      <circle class="cafe-b1" cx="16" cy="820" r="4.2" fill="#F2A872"/>
+    </g>
+  </svg>
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 48 1000" preserveAspectRatio="xMaxYMid meet">
+    <g opacity="0.38">
+      <line x1="32" y1="50" x2="32" y2="950" stroke="#F7CA88" stroke-opacity="0.28" stroke-width="1.3"/>
+      <line class="cafe-streak" x1="32" y1="50" x2="32" y2="950" stroke="#F2A872" stroke-width="2.1" stroke-linecap="round"/>
+      <circle class="cafe-b2" cx="32" cy="260" r="4.2" fill="#F2A872"/>
+      <circle class="cafe-b1" cx="32" cy="590" r="4.5" fill="#F7CA88"/>
+      <circle class="cafe-b2" cx="32" cy="800" r="3.6" fill="#FF8FA3"/>
+    </g>
+  </svg>
+</svg>
+"""
+
+
+def make_06_sunset_train_column() -> str:
+    return """<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <style>
+      @keyframes dusk-rail { from { stroke-dashoffset: 320; } to { stroke-dashoffset: 0; } }
+      @keyframes dusk-glint { 0%, 100% { opacity: 0.36; transform: translateY(0px); } 50% { opacity: 0.95; transform: translateY(-14px); } }
+      .train-pulse { stroke-dasharray: 64 256; animation: dusk-rail 5.8s linear infinite; }
+      .train-g1 { animation: dusk-glint 4.8s ease-in-out infinite; }
+      .train-g2 { animation: dusk-glint 6.0s ease-in-out infinite 1.8s; }
+      @media (prefers-reduced-motion: reduce) {
+        .train-pulse, .train-g1, .train-g2 { animation: none !important; }
+      }
+    </style>
+    <linearGradient id="dusk-v" gradientUnits="userSpaceOnUse" x1="0" y1="45" x2="0" y2="955">
+      <stop offset="0%" stop-color="#FFD07B"/>
+      <stop offset="45%" stop-color="#FF9D7E"/>
+      <stop offset="100%" stop-color="#D3A4FF"/>
+    </linearGradient>
+  </defs>
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 48 1000" preserveAspectRatio="xMinYMid meet">
+    <g opacity="0.40">
+      <line x1="16" y1="45" x2="16" y2="955" stroke="url(#dusk-v)" stroke-opacity="0.32" stroke-width="1.4"/>
+      <line class="train-pulse" x1="16" y1="45" x2="16" y2="955" stroke="url(#dusk-v)" stroke-width="2.2" stroke-linecap="round"/>
+      <path class="train-g1" d="M 16 280 Q 16 288 23 288 Q 16 288 16 296 Q 16 288 9 288 Q 16 288 16 280 Z" fill="#FFD07B"/>
+      <path class="train-g2" d="M 16 690 Q 16 698 23 698 Q 16 698 16 706 Q 16 698 9 698 Q 16 698 16 690 Z" fill="#FF82A9"/>
+    </g>
+  </svg>
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 48 1000" preserveAspectRatio="xMaxYMid meet">
+    <g opacity="0.40">
+      <line x1="32" y1="45" x2="32" y2="955" stroke="url(#dusk-v)" stroke-opacity="0.32" stroke-width="1.4"/>
+      <line class="train-pulse" x1="32" y1="955" x2="32" y2="45" stroke="url(#dusk-v)" stroke-width="2.2" stroke-linecap="round"/>
+      <path class="train-g2" d="M 32 320 Q 32 328 39 328 Q 32 328 32 336 Q 32 328 25 328 Q 32 328 32 320 Z" fill="#FF9D7E"/>
+      <path class="train-g1" d="M 32 720 Q 32 728 39 728 Q 32 728 32 736 Q 32 728 25 728 Q 32 728 32 720 Z" fill="#D3A4FF"/>
+    </g>
+  </svg>
+</svg>
+"""
+
+
+def make_07_sakura_study_column() -> str:
+    return """<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <style>
+      @keyframes shoji-flow { from { stroke-dashoffset: 320; } to { stroke-dashoffset: 0; } }
+      @keyframes petal-drift { 0%, 100% { opacity: 0.35; transform: translate(0px, 0px) rotate(0deg); } 50% { opacity: 0.90; transform: translate(3px, 14px) rotate(22deg); } }
+      .shoji-rail { stroke-dasharray: 72 248; animation: shoji-flow 8s linear infinite; }
+      .sakura-d1 { animation: petal-drift 6.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .sakura-d2 { animation: petal-drift 7.6s ease-in-out infinite 2.4s; transform-box: fill-box; transform-origin: center; }
+      @media (prefers-reduced-motion: reduce) {
+        .shoji-rail, .sakura-d1, .sakura-d2 { animation: none !important; }
+      }
+    </style>
+    <linearGradient id="sakura-v" gradientUnits="userSpaceOnUse" x1="0" y1="45" x2="0" y2="955">
+      <stop offset="0%" stop-color="#B83760"/>
+      <stop offset="50%" stop-color="#F472B6"/>
+      <stop offset="100%" stop-color="#245499"/>
+    </linearGradient>
+  </defs>
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 48 1000" preserveAspectRatio="xMinYMid meet">
+    <g opacity="0.44">
+      <line x1="16" y1="45" x2="16" y2="955" stroke="#C4B0A8" stroke-opacity="0.48" stroke-width="1.4"/>
+      <line class="shoji-rail" x1="16" y1="45" x2="16" y2="955" stroke="url(#sakura-v)" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse class="sakura-d1" cx="16" cy="240" rx="5.5" ry="3.0" fill="#F472B6"/>
+      <ellipse class="sakura-d2" cx="16" cy="640" rx="5.0" ry="2.8" fill="#B83760"/>
+    </g>
+  </svg>
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 48 1000" preserveAspectRatio="xMaxYMid meet">
+    <g opacity="0.44">
+      <line x1="32" y1="45" x2="32" y2="955" stroke="#C4B0A8" stroke-opacity="0.48" stroke-width="1.4"/>
+      <line class="shoji-rail" x1="32" y1="45" x2="32" y2="955" stroke="url(#sakura-v)" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse class="sakura-d2" cx="32" cy="310" rx="5.0" ry="2.8" fill="#FB7185"/>
+      <ellipse class="sakura-d1" cx="32" cy="710" rx="5.5" ry="3.0" fill="#F472B6"/>
+    </g>
+  </svg>
+</svg>
+"""
+
+
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
     h.update(path.read_bytes())
@@ -1860,9 +2103,9 @@ def validate_themes(themes_spec: list[dict]) -> None:
             for bg_key in ("background", "sidebar", "card"):
                 assert contrast_ratio(s[tok], s[bg_key]) >= 4.5, f"{tpath.name} {tok}/{bg_key} < 4.5"
         assert contrast_ratio(data["syntax"]["comment"], s["sidebar"]) >= 4.5, f"{tpath.name} comment/sidebar < 4.5"
-        for surf in ("home", "chat", "chatColumn"):
-            assert surf in data["wallpapers"], f"{tpath.name} missing wallpaper surface {surf}"
-            rel = data["wallpapers"][surf]["src"]
+        for surf, entry in data["wallpapers"].items():
+            assert surf in {"home", "chat", "chatColumn"}, f"{tpath.name} unknown wallpaper surface {surf}"
+            rel = entry["src"]
             asset_p = ROOT / rel
             assert asset_p.is_file(), f"{tpath.name} missing {rel}"
             if rel.endswith(".webp"):
@@ -1894,7 +2137,8 @@ def main() -> None:
     for old_json in THEMES_DIR.glob("*.json"):
         old_json.unlink()
     for old_svg in ASSETS_DIR.glob("*.svg"):
-        old_svg.unlink()
+        if not old_svg.name.endswith("-column-pet.svg"):
+            old_svg.unlink()
 
     # Verify original source PNGs are present in assets/
     source_hashes = {}
@@ -1930,6 +2174,9 @@ def main() -> None:
         "03b-night-observatory-column.svg": (make_03b_night_observatory_column(), True),
         "04-overclock-chat.svg": (make_04_overclock_chat(b64["chibi_typing_chat"]), True),
         "04-overclock-column.svg": (make_04_overclock_column(), True),
+        "05-rainy-cafe-column.svg": (make_05_rainy_cafe_column(), True),
+        "06-sunset-train-column.svg": (make_06_sunset_train_column(), True),
+        "07-sakura-study-column.svg": (make_07_sakura_study_column(), True),
     }
 
     svg_sizes = {}
@@ -2031,6 +2278,78 @@ def main() -> None:
                 "home": {"src": "assets/04-overclock-home-static.webp", "rendering": "auto", "opacity": 1},
                 "chat": {"src": "assets/04-overclock-chat.svg", "rendering": "auto", "opacity": 1},
                 "chatColumn": {"src": "assets/04-overclock-column.svg", "rendering": "auto", "opacity": 1},
+            },
+        },
+        {
+            "id": "05-gemini-rainy-cafe-dark",
+            "label": "Gemini娘 · 暮色雨窗咖啡馆 (Warm Dark)",
+            "mode": "dark",
+            "seeds": RAINY_CAFE_SEEDS,
+            "syntax": RAINY_CAFE_SYNTAX,
+            "wallpapers": {
+                "home": {"src": "assets/05-rainy-cafe-home.webp", "rendering": "auto", "opacity": 1},
+                "chat": {"src": "assets/05-rainy-cafe-home.webp", "rendering": "auto", "opacity": 0.28},
+                "chatColumn": {"src": "assets/05-rainy-cafe-column-pet.svg", "rendering": "auto", "opacity": 1},
+            },
+        },
+        {
+            "id": "05-gemini-rainy-cafe-dark-static",
+            "label": "Gemini娘 · 暮色雨窗咖啡馆 · 静态省电 (Warm Dark)",
+            "mode": "dark",
+            "seeds": RAINY_CAFE_SEEDS,
+            "syntax": RAINY_CAFE_SYNTAX,
+            "wallpapers": {
+                "home": {"src": "assets/05-rainy-cafe-home-static.webp", "rendering": "auto", "opacity": 1},
+                "chat": {"src": "assets/05-rainy-cafe-home-static.webp", "rendering": "auto", "opacity": 0.18},
+                "chatColumn": {"src": "assets/05-rainy-cafe-column.svg", "rendering": "auto", "opacity": 1},
+            },
+        },
+        {
+            "id": "06-gemini-sunset-train-dark",
+            "label": "Gemini娘 · 落日海滨电车 (Dusk Dark)",
+            "mode": "dark",
+            "seeds": SUNSET_TRAIN_SEEDS,
+            "syntax": SUNSET_TRAIN_SYNTAX,
+            "wallpapers": {
+                "home": {"src": "assets/06-sunset-train-home.webp", "rendering": "auto", "opacity": 1},
+                "chat": {"src": "assets/06-sunset-train-home.webp", "rendering": "auto", "opacity": 0.24},
+                "chatColumn": {"src": "assets/06-sunset-train-column-pet.svg", "rendering": "auto", "opacity": 1},
+            },
+        },
+        {
+            "id": "06-gemini-sunset-train-dark-static",
+            "label": "Gemini娘 · 落日海滨电车 · 静态省电 (Dusk Dark)",
+            "mode": "dark",
+            "seeds": SUNSET_TRAIN_SEEDS,
+            "syntax": SUNSET_TRAIN_SYNTAX,
+            "wallpapers": {
+                "home": {"src": "assets/06-sunset-train-home-static.webp", "rendering": "auto", "opacity": 1},
+                "chat": {"src": "assets/06-sunset-train-home-static.webp", "rendering": "auto", "opacity": 0.16},
+                "chatColumn": {"src": "assets/06-sunset-train-column.svg", "rendering": "auto", "opacity": 1},
+            },
+        },
+        {
+            "id": "07-gemini-sakura-study-light",
+            "label": "Gemini娘 · 樱吹雪和风书斋 (Warm Light)",
+            "mode": "light",
+            "seeds": SAKURA_STUDY_SEEDS,
+            "syntax": SAKURA_STUDY_SYNTAX,
+            "wallpapers": {
+                "home": {"src": "assets/07-sakura-study-home.webp", "rendering": "auto", "opacity": 1},
+                "chat": {"src": "assets/07-sakura-study-home.webp", "rendering": "auto", "opacity": 0.26},
+                "chatColumn": {"src": "assets/07-sakura-study-column-pet.svg", "rendering": "auto", "opacity": 1},
+            },
+        },
+        {
+            "id": "07-gemini-sakura-study-light-static",
+            "label": "Gemini娘 · 樱吹雪和风书斋 · 静态省电 (Warm Light)",
+            "mode": "light",
+            "seeds": SAKURA_STUDY_SEEDS,
+            "syntax": SAKURA_STUDY_SYNTAX,
+            "wallpapers": {
+                "home": {"src": "assets/07-sakura-study-home-static.webp", "rendering": "auto", "opacity": 1},
+                "chat": {"src": "assets/07-sakura-study-home-static.webp", "rendering": "auto", "opacity": 0.16},
+                "chatColumn": {"src": "assets/07-sakura-study-column.svg", "rendering": "auto", "opacity": 1},
             },
         },
     ]

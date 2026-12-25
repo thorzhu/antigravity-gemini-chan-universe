@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <style>
+      @keyframes shoji-flow { from { stroke-dashoffset: 320; } to { stroke-dashoffset: 0; } }
+      @keyframes petal-drift { 0%, 100% { opacity: 0.35; transform: translate(0px, 0px) rotate(0deg); } 50% { opacity: 0.90; transform: translate(3px, 14px) rotate(22deg); } }
+      .shoji-rail { stroke-dasharray: 72 248; animation: shoji-flow 8s linear infinite; }
+      .sakura-d1 { animation: petal-drift 6.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .sakura-d2 { animation: petal-drift 7.6s ease-in-out infinite 2.4s; transform-box: fill-box; transform-origin: center; }
+      @media (prefers-reduced-motion: reduce) {
+        .shoji-rail, .sakura-d1, .sakura-d2 { animation: none !important; }
+      }
+    </style>
+    <linearGradient id="sakura-v" gradientUnits="userSpaceOnUse" x1="0" y1="45" x2="0" y2="955">
+      <stop offset="0%" stop-color="#B83760"/>
+      <stop offset="50%" stop-color="#F472B6"/>
+      <stop offset="100%" stop-color="#245499"/>
+    </linearGradient>
+  </defs>
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 48 1000" preserveAspectRatio="xMinYMid meet">
+    <g opacity="0.44">
+      <line x1="16" y1="45" x2="16" y2="955" stroke="#C4B0A8" stroke-opacity="0.48" stroke-width="1.4"/>
+      <line class="shoji-rail" x1="16" y1="45" x2="16" y2="955" stroke="url(#sakura-v)" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse class="sakura-d1" cx="16" cy="240" rx="5.5" ry="3.0" fill="#F472B6"/>
+      <ellipse class="sakura-d2" cx="16" cy="640" rx="5.0" ry="2.8" fill="#B83760"/>
+    </g>
+  </svg>
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 48 1000" preserveAspectRatio="xMaxYMid meet">
+    <g opacity="0.44">
+      <line x1="32" y1="45" x2="32" y2="955" stroke="#C4B0A8" stroke-opacity="0.48" stroke-width="1.4"/>
+      <line class="shoji-rail" x1="32" y1="45" x2="32" y2="955" stroke="url(#sakura-v)" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse class="sakura-d2" cx="32" cy="310" rx="5.0" ry="2.8" fill="#FB7185"/>
+      <ellipse class="sakura-d1" cx="32" cy="710" rx="5.5" ry="3.0" fill="#F472B6"/>
+    </g>
+  </svg>
+</svg>

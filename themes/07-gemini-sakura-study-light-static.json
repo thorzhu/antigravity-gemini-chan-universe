@@ -1,0 +1,62 @@
+{
+  "id": "07-gemini-sakura-study-light-static",
+  "label": "Gemini娘 · 樱吹雪和风书斋 · 静态省电 (Warm Light)",
+  "mode": "light",
+  "seeds": {
+    "background": "#FBF8F6",
+    "foreground": "#2E2326",
+    "primary": "#B83760",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#176360",
+    "sidebar": "#F4EDE9",
+    "card": "#FFFFFF",
+    "border": "#E3D6D0",
+    "cardBorder": "#E3D6D0",
+    "link": "#245499",
+    "success": "#166343",
+    "warning": "#824700",
+    "error": "#B5245B",
+    "sidebarStrong": "#ECE2DC",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#C4B0A8",
+    "cardBorderStrong": "#C4B0A8",
+    "homeGlow": "#F472B634"
+  },
+  "syntax": {
+    "comment": "#69565B",
+    "punctuation": "#5F4E52",
+    "operator": "#5F4E52",
+    "keyword": "#B5245B",
+    "string": "#824700",
+    "attrValue": "#824700",
+    "function": "#245499",
+    "builtin": "#245499",
+    "className": "#7539A8",
+    "variable": "#176360",
+    "property": "#176360",
+    "attrName": "#176360",
+    "number": "#A8401B",
+    "constant": "#A8401B",
+    "regex": "#166343",
+    "inserted": "#166343",
+    "tag": "#B5245B",
+    "deleted": "#B5245B"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/07-sakura-study-home-static.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/07-sakura-study-home-static.webp",
+      "rendering": "auto",
+      "opacity": 0.16
+    },
+    "chatColumn": {
+      "src": "assets/07-sakura-study-column.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}
