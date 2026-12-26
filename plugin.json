@@ -1,8 +1,8 @@
 {
   "name": "antigravity-gemini-chan-universe",
   "displayName": "Gemini娘 · 全套星穹宇宙 (Gemini-Chan Universe)",
-  "description": "Gemini娘全套星穹宇宙电影级动态主题插件：内置 9 套动态主题预设（7 套满屏无重影 16fps Animated WebP 动态壁纸 + 2 套纯 SVG 动态壁纸，涵盖 30° 俯视咖啡馆、一点透视海滨电车、居中圆形丸窓樱花、20° 低角仰拍赛博雨夜天台等多样构图，聊天区配备全屏低透明度背景与 11 帧输入框上方 Q 版桌宠伴侣）与 7 套静态省电变体（共 16 套预设）。",
-  "version": "0.3.0",
+  "description": "Gemini娘全套星穹宇宙电影级动态主题插件：内置 9 套动态主题预设（7 套满屏无重影 16fps Animated WebP 动态壁纸，其中 03b/05/06/07/08 全程采用双向光流多姿态人物+场景连贯动画 + 2 套纯 SVG 动态壁纸，聊天区配备全屏低透明度背景与 11 帧输入框上方 Q 版桌宠伴侣）与 7 套静态省电变体（共 16 套预设）。",
+  "version": "0.3.1",
   "logo": "assets/logo.svg",
   "author": {
     "name": "thorzhu",

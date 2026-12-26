@@ -35,7 +35,7 @@ Use SVG when you need razor-sharp geometry, small file sizes (`2 KiB` to `180 Ki
 | Crisp 3D vector lines and rails | Native | Rasterized |
 | `prefers-reduced-motion` control | Native CSS media query | Not controlled by CSS inside WebP |
 
-This repository combines both formats. Presets `03a`, `03b`, `05`, `06`, `07`, and `08` use full-bleed `1280×800` (16:10) Animated WebPs on `home`, preset `04` uses a `1280×720` cosmic-stage Animated WebP on `home`, and presets `01` and `02` use full-effect SVG on `home`. In Chat, dynamic `03a`/`03b`/`04`/`05`/`06`/`07`/`08` reuse those full-bleed WebPs at low opacity (`0.22–0.30`) while all 9 dynamic presets mount an 11-frame composer-top Q-chibi pet with seasonal snow/petals/bokeh/holo particles in `chatColumn` (`*-column-pet.svg`, no side rails). The 7 `-static` presets pair `36.7–138.2 KiB` still WebPs with reduced-motion static/corner backgrounds and `*-column.svg` rails.
+This repository combines both formats. Presets `03a`, `03b`, `05`, `06`, `07`, and `08` use full-bleed `1280×800` (16:10) Animated WebPs on `home` (`03b`/`05`/`06`/`07`/`08` all run continuous bidirectional DIS optical-flow character + scene animations), preset `04` uses a `1280×720` cosmic-stage Animated WebP on `home`, and presets `01` and `02` use full-effect SVG on `home`. In Chat, dynamic `03a`/`03b`/`04`/`05`/`06`/`07`/`08` reuse those full-bleed WebPs at low opacity (`0.22–0.30`) while all 9 dynamic presets mount an 11-frame composer-top Q-chibi pet with seasonal snow/petals/bokeh/holo particles in `chatColumn` (`*-column-pet.svg`, no side rails). The 7 `-static` presets pair `36.7–119.4 KiB` still WebPs with reduced-motion static/corner backgrounds and `*-column.svg` rails.
 
 ## How to build pure SVG effects safely
 
@@ -170,7 +170,7 @@ python3 scripts/build_release.py --write-sha-file
 
 ### Static power-saving presets for Animated WebP
 
-Because `@media (prefers-reduced-motion: reduce)` does not pause Animated WebP playback inside an `<img>` element, the build extracts frame 1 of each Animated WebP with `webpmux -get frame 1` into a lightweight still WebP (`36.7–138.2 KiB`) and registers a paired `-static` preset with reduced-motion `chat` and `chatColumn` layers.
+Because `@media (prefers-reduced-motion: reduce)` does not pause Animated WebP playback inside an `<img>` element, the build extracts frame 1 of each Animated WebP with `webpmux -get frame 1` into a lightweight still WebP (`36.7–119.4 KiB`) and registers a paired `-static` preset with reduced-motion `chat` and `chatColumn` layers.
 
 ## How to validate and troubleshoot
 

@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.1] - 2026-12-26
+
+### Added
+- `assets/v2-keyframes/` (8 ECC affine-aligned ROI WebP pose keyframes, `cc >= 0.9954`, `flow_max <= 14.6 px`) powering continuous character acting across themes `05`–`08`.
+
+### Changed
+- Upgraded `scripts/build_v2_scenes_live.py` and all 4 Breakthrough v2 Animated WebPs (`05`–`08`) to **`10.0s / 160f @ 16 fps` continuous bidirectional DIS optical-flow character + choreographed scene animations** (real AI-painted closed-eye blink ovals, zero procedural fake eyelids, `Loop Count: 0`):
+  - `assets/05-rainy-cafe-home.webp` (`2.80 MiB`, `q=80`, `med=0.10 / max=0.89 / seam=0.11`, static `85.1 KiB`): gaze left toward rainy window + cat ear twitch → cozy `^_^` smile + sleeping cat breath, sliding raindrops, rising cocoa steam, tungsten lamp/Edison glow.
+  - `assets/06-sunset-train-home.webp` (`3.41 MiB`, `q=76`, `med=0.20 / max=0.74 / seam=0.19`, static `100.0 KiB`): open-lipped sunset smile → blissful `^_^` music head-sway, cruising coastal ocean parallax glints, passing floor sunbeams, swaying unoccupied leather straps.
+  - `assets/07-sakura-study-home.webp` (`2.18 MiB`, `q=80`, `med=0.15 / max=0.50 / seam=0.14`, static `66.2 KiB`): gaze left onto cupped palm + hero sakura petal catch choreography → serene `^_^` spring smile, layered behind/front drifting petals, morning Tyndall sunbeams.
+  - `assets/08-cyber-rain-home.webp` (`3.24 MiB`, `q=72`, `med=0.27 / max=0.96 / seam=0.28`, static `119.4 KiB`): gaze right + fingertip star tap with expanding cyan holographic pulse ring & 8 bursting sparkles → peaceful `^_^` neon-rain smile, umbrella canopy ripples, slanted neon rain, orbital sky-rings glow.
+- Refreshed static frame-1 WebPs, `docs/preview-home.png`, `docs/preview-chat.png`, `docs/preview-webp-frames.png`, `plugin.json` (`0.3.1`), `marketplace/marketplace.json` (`0.3.1`), `site/index.html`, `README.md`, `README.en.md`, `docs/GUIDE.zh-CN.md`, and `docs/GUIDE.md`.
+
 ## [0.3.0] - 2026-12-26
 
 ### Added
