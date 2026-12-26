@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.2] - 2026-12-26
+
+### Changed
+- Upgraded `scripts/build_v2_scenes_live.py` from subtle whole-image warps (`v0.3.1`: `flow p95 = 3.0–6.2 px`) to a **foreground-separated 8.0s multi-layer 3-act 2.5D Live2D + independent rigid child-limb (`cv2.warpAffine`) + AI keyframe DIS optical-flow + interactive prop/parallax engine** (6.7×–13.8× larger real character motion across `05`–`08`, `Loop Count: 0`, all `< 4.0 MiB`):
+  - `assets/05-rainy-cafe-home.webp` (`1280×800`, `128f @ 16 fps`, `q=76`, `3.85 MiB`, static `69.0 KiB`, `flow p95=41.5 / max=52.6 px`): Act I double blink + spine-aligned **3D curved book page flip**; Act II new ECC-aligned `05_window_gaze.webp` (`550×565`, real 3D head turn + chin lift + hand reach to latte) + passing street car-headlight sweep + waking black cat ear perks & breath + taller curling steam; Act III joyful `^_^` smile & cafe sway.
+  - `assets/06-sunset-train-home.webp` (`1280×800`, `112f @ 14 fps`, `q=68`, `3.84 MiB`, static `87.2 KiB`, `flow p95=62.2 / max=87.3 px`): **cruising coastal ocean wave shimmer, drifting sunset clouds, and passing utility poles** casting moving shadow/light sweeps across the aisle & uniform, 8 swaying unoccupied leather straps, track-joint suspension bounce, full-body railcar pendulum sway anchored at gripped strap, billowing hair/tie/skirt, and Act III `^_^` 2 Hz headphone groove.
+  - `assets/07-sakura-study-home.webp` (`1280×800`, `128f @ 16 fps`, `q=76`, `3.46 MiB`, static `54.6 KiB`, `flow p95=26.2 / max=40.2 px`): **independent rigid scissoring lower legs** with moving cast shadows over reconstructed cream wood wall, windowsill & tatami trim; **independent rigid catching right arm** performing a 3-stage hero sakura petal catch, cradle & swirling 6-petal breeze release; swaying outdoor sakura branches, 48+ layered petals & Act III cheerful `^_^` spring smile.
+  - `assets/08-cyber-rain-home.webp` (`1024×640`, `112f @ 14 fps`, `q=64`, `3.59 MiB`, static `77.6 KiB`, `flow p95=39.2 / max=51.1 px` normalized to 1280-eq): **independent rigid sweeping right forearm** drawing a glowing cyan-to-magenta **Gemini constellation ribbon & rotating holographic astrolabe HUD ring** from her fingertip; rocking translucent umbrella with canopy raindrop ripples, billowing hair & starry techwear coat hems, hero-corridor rain & byte-locked static right skyscrapers.
+- Added `--seg-audit-only` and `--pose-audit-only` diagnostics plus per-`fps` PNG frame caching in `scripts/build_v2_scenes_live.py`.
+- Refreshed static frame-1 WebPs, `docs/preview-home.png`, `docs/preview-chat.png`, `docs/preview-webp-frames.png` (showing `base`, Act I, Act II peak, and Act III `^_^` frames for `05`–`08`), `plugin.json` (`0.3.2`), `marketplace/marketplace.json` (`0.3.2`), `site/index.html`, `README.md`, `README.en.md`, `docs/GUIDE.zh-CN.md`, and `docs/GUIDE.md`.
+
 ## [0.3.1] - 2026-12-26
 
 ### Added

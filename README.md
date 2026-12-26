@@ -7,7 +7,7 @@
 [![Code License: MIT](https://img.shields.io/badge/code-MIT-5561E0.svg)](LICENSE)
 [![Assets License: CC BY-NC 4.0](https://img.shields.io/badge/assets-CC%20BY--NC%204.0-FF66A8.svg)](ASSETS-LICENSE.md)
 
-Google Antigravity 的开源自定义动态主题插件：内置 **9 套动态预设 + 7 套静态省电预设（共 16 套）**——含 7 套满屏无重影 16 fps 首页壁纸（其中 **`03b` / `05` / `06` / `07` / `08` 全程采用双向光流多姿态人物+场景连贯动画**，涵盖 30° 俯视咖啡馆、一点透视海滨电车、居中圆形丸窓樱花、20° 低角仰拍赛博霓虹雨夜天台与星穹观测站）与 2 套纯 SVG 星轨/剧场动画首页，动态预设聊天区均搭载 **11 帧输入框上方 Q 版桌宠伴侣**，护眼高对比度、不挡代码。
+Google Antigravity 的开源自定义动态主题插件：内置 **9 套动态预设 + 7 套静态省电预设（共 16 套）**——含 7 套满屏无重影闭环动态壁纸（其中 **`05` / `06` / `07` / `08` 升级为 `8.0s` 三幕剧多层 2.5D Live2D + 独立刚体子肢体 + AI 双向光流 + 交互道具/视差动画**，`03b` 为 `11.0s` 连续光流动画，涵盖 30° 俯视咖啡馆、一点透视海滨电车、居中圆形丸窓樱花、20° 低角仰拍赛博霓虹雨夜天台与星穹观测站）与 2 套纯 SVG 星轨/剧场动画首页，动态预设聊天区均搭载 **11 帧输入框上方 Q 版桌宠伴侣**，护眼高对比度、不挡代码。
 
 > 已测试版本：Antigravity 桌面端 `2.42.0` / `agy` CLI `1.5.30` · 🌐 [在线试穿全部 16 套主题](https://thorzhu.github.io/antigravity-gemini-chan-universe/) · 📖 [中文制作指南](docs/GUIDE.zh-CN.md)
 
@@ -79,7 +79,7 @@ irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/m
 > - macOS / Linux：`curl -fsSL https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/main/install.sh | bash -s -- --uninstall`
 > - Windows PowerShell：`& ([scriptblock]::Create((irm 'https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/main/install.ps1'))) -Uninstall`
 
-> 如需锁定某个发布版本（如 `v0.3.1`），可加 `--ref v0.3.1` 或直接到 [Releases 页面](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest)下载纯净运行时 ZIP。
+> 如需锁定某个发布版本（如 `v0.3.2`），可加 `--ref v0.3.2` 或直接到 [Releases 页面](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest)下载纯净运行时 ZIP。
 
 ## 装完怎么切换主题（3 步）
 
@@ -101,14 +101,14 @@ irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/m
 | **星穹观测站 · 静态省电** | 深色 | 星穹观测站完整坐姿静态帧（`48.4 KiB`，省电/防晕动） | 低透明度立绘（`15%`）+ 经纬星点边轨（SVG 跟随减少动画设置） |
 | **超频律动舱** | 深色 | 全幅宇宙星云网格 + 蓝紫星轨漩涡 + 烟花欢呼 + 黑胶唱片动态壁纸（`1280×720`，105 帧 @ 16 fps，人脸对齐 + 双向光流无重影闭环） | 全屏低透明度动态背景（`0.22`）+ 输入框上方 **11 帧 Q 版桌宠与星光飘雪**（无侧边轨） |
 | **超频律动舱 · 静态省电** | 深色 | 超频律动舱静态帧（`36.7 KiB`，省电/防晕动） | 迷你唱片与 Q 版欢呼（`18%`）+ 律动能量轨（SVG 跟随减少动画设置） |
-| **暮色雨窗咖啡馆** | 暖深色 | **30° 斜俯视左三分构图 · `10.0s` 双向光流人物+场景**（`1280×800`，160f @ 16 fps，`2.80 MiB`）：自然眨眼 → 转眸望雨窗 + 眠猫动耳 → 闭眼 `^_^` 暖笑，搭配滑落雨滴、热可可轻烟、暖灯呼吸（`med MAE=0.10, seam=0.11`） | 全屏低透明度暖棕动态背景（`0.28`）+ 输入框上方 **11 帧 Q 版桌宠与咖啡馆暖金散景**（无侧边轨） |
-| **暮色雨窗咖啡馆 · 静态省电** | 暖深色 | 咖啡馆静态帧（`85.1 KiB`，省电/防晕动） | 低透明度静态背景（`0.18`）+ 琥珀雨丝细轨（SVG 跟随减少动画设置） |
-| **落日海滨电车** | 暮紫深色 | **低机位一点透视纵深回眸 · `10.0s` 双向光流人物+场景**（`1280×800`，160f @ 16 fps，`3.41 MiB`）：自然眨眼 → 开口轻笑望落日 → 闭眼 `^_^` 随音乐轻晃，搭配巡航海岸波光视差、阳光扫过地板、空闲吊环轻摆（`med MAE=0.20, seam=0.19`） | 全屏低透明度暮紫动态背景（`0.24`）+ 输入框上方 **11 帧 Q 版桌宠与星光微粒**（无侧边轨） |
-| **落日海滨电车 · 静态省电** | 暮紫深色 | 海滨电车静态帧（`100.0 KiB`，省电/防晕动） | 低透明度静态背景（`0.16`）+ 晚霞暮紫细轨（SVG 跟随减少动画设置） |
-| **樱吹雪和风书斋** | 暖浅色 | **居中圆形 `丸窓` 对称留白 · `10.0s` 双向光流人物+场景**（`1280×800`，160f @ 16 fps，`2.18 MiB`）：自然眨眼 → 低眸轻拢接住飘落樱花主角瓣 → 闭眼 `^_^` 春日暖笑，搭配前后分层樱吹雪与丁达尔晨光（`med MAE=0.15, seam=0.14`） | 全屏低透明度暖米纸动态背景（`0.26`）+ 输入框上方 **11 帧 Q 版桌宠与樱花花瓣**（无侧边轨） |
-| **樱吹雪和风书斋 · 静态省电** | 暖浅色 | 和风书斋静态帧（`66.2 KiB`，省电/防晕动） | 低透明度静态背景（`0.16`）+ 障子樱瓣细轨（SVG 跟随减少动画设置） |
-| **赛博霓虹雨夜天台** | 赛博深色 | **20° 低角仰拍左侧全息透明伞 · `10.0s` 双向光流人物+场景**（`1280×800`，160f @ 16 fps，`3.24 MiB`）：自然眨眼 → 望向四芒星并指尖轻点迸发全息脉冲与星芒火花 → 闭眼 `^_^` 霓虹雨笑，搭配伞面涟漪、细雨丝流与轨道光环呼吸（`med MAE=0.27, seam=0.28`） | 全屏低透明度青黑动态背景（`0.26`）+ 输入框上方 **11 帧 Q 版桌宠与全息微粒**（无侧边轨） |
-| **赛博霓虹雨夜天台 · 静态省电** | 赛博深色 | 赛博雨夜天台静态帧（`119.4 KiB`，省电/防晕动） | 低透明度静态背景（`0.16`）+ 青粉霓虹细轨（SVG 跟随减少动画设置） |
+| **暮色雨窗咖啡馆** | 暖深色 | **30° 斜俯视左三分构图 · `8.0s` 三幕剧 2.5D Live2D + 翻书/扫光**（`1280×800`，128f @ 16 fps，`3.85 MiB`）：双眨眼 + **书脊对齐 3D 翻页** → 3D 转头抬下巴伸手向拿铁 + 车灯扫光 + 眠猫动耳呼吸 → 闭眼 `^_^` 暖笑与轻快摇曳（人物光流 `p95=41.5 px`） | 全屏低透明度暖棕动态背景（`0.28`）+ 输入框上方 **11 帧 Q 版桌宠与咖啡馆暖金散景**（无侧边轨） |
+| **暮色雨窗咖啡馆 · 静态省电** | 暖深色 | 咖啡馆静态帧（`69.0 KiB`，省电/防晕动） | 低透明度静态背景（`0.18`）+ 琥珀雨丝细轨（SVG 跟随减少动画设置） |
+| **落日海滨电车** | 暮紫深色 | **低机位一点透视纵深回眸 · `8.0s` 三幕剧全身吊环摆动 + 视差海景**（`1280×800`，112f @ 14 fps，`3.84 MiB`）：**巡航波光/晚霞云层/飞掠电线杆光影** + 8 个吊环摆动 + 铁轨双震动 + 扶环全身摆动/风吹发带裙摆 + `^_^` 2 Hz 耳机律动（人物光流 `p95=62.2 px`） | 全屏低透明度暮紫动态背景（`0.24`）+ 输入框上方 **11 帧 Q 版桌宠与星光微粒**（无侧边轨） |
+| **落日海滨电车 · 静态省电** | 暮紫深色 | 海滨电车静态帧（`87.2 KiB`，省电/防晕动） | 低透明度静态背景（`0.16`）+ 晚霞暮紫细轨（SVG 跟随减少动画设置） |
+| **樱吹雪和风书斋** | 暖浅色 | **居中圆形 `丸窓` 对称留白 · `8.0s` 三幕剧独立刚体双腿晃踢 + 接花**（`1280×800`，128f @ 16 fps，`3.46 MiB`）：**独立小腿在重建木墙上交替晃踢（含实时墙影）** + **独立右臂抬起接住/轻托/吹散主角樱花瓣与 6 瓣旋风** + `^_^` 春日暖笑（人物光流 `p95=26.2 px`） | 全屏低透明度暖米纸动态背景（`0.26`）+ 输入框上方 **11 帧 Q 版桌宠与樱花花瓣**（无侧边轨） |
+| **樱吹雪和风书斋 · 静态省电** | 暖浅色 | 和风书斋静态帧（`54.6 KiB`，省电/防晕动） | 低透明度静态背景（`0.16`）+ 障子樱瓣细轨（SVG 跟随减少动画设置） |
+| **赛博霓虹雨夜天台** | 赛博深色 | **20° 低角仰拍左侧全息透明伞 · `8.0s` 三幕剧独立右臂划星轨**（`1024×640`，112f @ 14 fps，`3.59 MiB`）：**独立刚体右前臂指尖绘出青粉双子座全息星轨与旋转星盘 HUD** + 透明伞摇曳涟漪 + 疾风掀动长发星空风衣 + `^_^` 自信雨笑（等效 `p95=39.2 px`） | 全屏低透明度青黑动态背景（`0.26`）+ 输入框上方 **11 帧 Q 版桌宠与全息微粒**（无侧边轨） |
+| **赛博霓虹雨夜天台 · 静态省电** | 赛博深色 | 赛博雨夜天台静态帧（`77.6 KiB`，省电/防晕动） | 低透明度静态背景（`0.16`）+ 青粉霓虹细轨（SVG 跟随减少动画设置） |
 
 9 套动态主视觉首页与聊天区总览：
 
@@ -123,7 +123,7 @@ irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/m
 - **我开启了系统「减少动画」或用笔记本电池模式怎么办？** `01`、`02` 和所有聊天区 SVG 都原生遵循 `prefers-reduced-motion: reduce`；三套动态 WebP 首页不受 CSS 媒体查询控制，因此单独提供了 **「静态省电」** 预设，在 **Themes** 里一键切换即可。
 - **怎么更新到最新版本？** 再执行一遍安装命令（会提示「已从 v旧版本 更新到 v新版本」），或再发一次方式一的提示词给 AI。
 - **怎么彻底卸载？** 执行上面的卸载命令（或手动删除插件目录），再在 **Settings → Appearance → Preset** 切回 `Default`。
-- **网络下载慢或打不开 `raw.githubusercontent.com` 怎么办？** 打开 [Releases 页面](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest)下载**纯净运行时 ZIP**（当前打包约 `21.77 MiB` / 56 个文件，不含源图与文档），解压到 `~/.gemini/config/plugins/antigravity-gemini-chan-universe`（Windows 为 `%USERPROFILE%\.gemini\config\plugins\antigravity-gemini-chan-universe`），然后重启 Antigravity。
+- **网络下载慢或打不开 `raw.githubusercontent.com` 怎么办？** 打开 [Releases 页面](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest)下载**纯净运行时 ZIP**（当前打包约 `24.82 MiB` / 56 个文件，不含源图与文档），解压到 `~/.gemini/config/plugins/antigravity-gemini-chan-universe`（Windows 为 `%USERPROFILE%\.gemini\config\plugins\antigravity-gemini-chan-universe`），然后重启 Antigravity。
 
 ## 版权与免责声明
 
@@ -163,7 +163,7 @@ python3 scripts/rebuild_chibi_sheet.py       # 无损重建 4 等分 Q 版 sprit
 python3 scripts/build_theme.py               # 重新生成 SVG、7 张静态 WebP 与 16 套主题 JSON
 python3 scripts/build_column_pets.py         # 生成 9 套输入框上方 11 帧 Q 版桌宠与飘雪/樱花/咖啡馆/全息 SVG
 uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
-  python3 scripts/build_v2_scenes_live.py    # 由 assets/05..08-*-base.jpg 合成 4 套 16fps 周期闭环动态壁纸
+  python3 scripts/build_v2_scenes_live.py    # 由 assets/05..08-*-base.jpg 合成 4 套 8.0s 三幕剧 2.5D Live2D+刚体肢体动态壁纸
 python3 scripts/build_video_wallpapers.py \
   --day-night-video <day-night.mp4> \
   --overclock-video <overclock.mp4>          # 原始视频未随仓库分发；可用自备视频复现 03a/03b/04
@@ -189,14 +189,14 @@ uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
 | `03b-gemini-night-observatory-dark-static` | Dark | `assets/03b-night-observatory-home-static.webp` (48.4 KiB, static) | 15% right portrait (SVG) | Astronomical meridian tick rail with twinkling stars (`03b-night-observatory-column.svg`) |
 | `04-gemini-overclock-dark` | Dark | `assets/04-overclock-home.webp` (2.97 MiB, 105 frames @ 16 fps, 1280x720) | Full-bleed `04-overclock-home.webp` (`opacity: 0.22`) | Starlight snow + 11-frame Q-chibi runner (`04-overclock-column-pet.svg`, 131.3 KiB, no side rails) |
 | `04-gemini-overclock-dark-static` | Dark | `assets/04-overclock-home-static.webp` (36.7 KiB, static) | 18% mini vinyl plus chibi (SVG) | Dual-color energy conduit with rhythm ticks (`04-overclock-column.svg`) |
-| `05-gemini-rainy-cafe-dark` | Warm Dark | `assets/05-rainy-cafe-home.webp` (2.80 MiB, 160f @ 16 fps, 1280x800) | Full-bleed `05-rainy-cafe-home.webp` (`opacity: 0.28`) | Warm amber bokeh + 11-frame Q-chibi runner (`05-rainy-cafe-column-pet.svg`, 131.5 KiB) |
-| `05-gemini-rainy-cafe-dark-static` | Warm Dark | `assets/05-rainy-cafe-home-static.webp` (85.1 KiB, static) | `05-rainy-cafe-home-static.webp` (`opacity: 0.18`) | Amber rain-streak rail (`05-rainy-cafe-column.svg`, 1.9 KiB) |
-| `06-gemini-sunset-train-dark` | Dusk Dark | `assets/06-sunset-train-home.webp` (3.41 MiB, 160f @ 16 fps, 1280x800) | Full-bleed `06-sunset-train-home.webp` (`opacity: 0.24`) | Starlight sparkles + 11-frame Q-chibi runner (`06-sunset-train-column-pet.svg`, 131.3 KiB) |
-| `06-gemini-sunset-train-dark-static` | Dusk Dark | `assets/06-sunset-train-home-static.webp` (100.0 KiB, static) | `06-sunset-train-home-static.webp` (`opacity: 0.16`) | Coral-violet dusk rail (`06-sunset-train-column.svg`, 2.2 KiB) |
-| `07-gemini-sakura-study-light` | Warm Light | `assets/07-sakura-study-home.webp` (2.18 MiB, 160f @ 16 fps, 1280x800) | Full-bleed `07-sakura-study-home.webp` (`opacity: 0.26`) | Sakura petals + 11-frame Q-chibi runner (`07-sakura-study-column-pet.svg`, 131.7 KiB) |
-| `07-gemini-sakura-study-light-static` | Warm Light | `assets/07-sakura-study-home-static.webp` (66.2 KiB, static) | `07-sakura-study-home-static.webp` (`opacity: 0.16`) | Shoji sakura petal rail (`07-sakura-study-column.svg`, 2.2 KiB) |
-| `08-gemini-cyber-rain-dark` | Cyber Dark | `assets/08-cyber-rain-home.webp` (3.24 MiB, 160f @ 16 fps, 1280x800) | Full-bleed `08-cyber-rain-home.webp` (`opacity: 0.26`) | Holo cyan/pink particles + 11-frame Q-chibi runner (`08-cyber-rain-column-pet.svg`, 131.3 KiB) |
-| `08-gemini-cyber-rain-dark-static` | Cyber Dark | `assets/08-cyber-rain-home-static.webp` (119.4 KiB, static) | `08-cyber-rain-home-static.webp` (`opacity: 0.16`) | Cyan/magenta neon rain rail (`08-cyber-rain-column.svg`, 2.3 KiB) |
+| `05-gemini-rainy-cafe-dark` | Warm Dark | `assets/05-rainy-cafe-home.webp` (3.85 MiB, 128f @ 16 fps, 1280x800) | Full-bleed `05-rainy-cafe-home.webp` (`opacity: 0.28`) | Warm amber bokeh + 11-frame Q-chibi runner (`05-rainy-cafe-column-pet.svg`, 131.5 KiB) |
+| `05-gemini-rainy-cafe-dark-static` | Warm Dark | `assets/05-rainy-cafe-home-static.webp` (69.0 KiB, static) | `05-rainy-cafe-home-static.webp` (`opacity: 0.18`) | Amber rain-streak rail (`05-rainy-cafe-column.svg`, 1.9 KiB) |
+| `06-gemini-sunset-train-dark` | Dusk Dark | `assets/06-sunset-train-home.webp` (3.84 MiB, 112f @ 14 fps, 1280x800) | Full-bleed `06-sunset-train-home.webp` (`opacity: 0.24`) | Starlight sparkles + 11-frame Q-chibi runner (`06-sunset-train-column-pet.svg`, 131.3 KiB) |
+| `06-gemini-sunset-train-dark-static` | Dusk Dark | `assets/06-sunset-train-home-static.webp` (87.2 KiB, static) | `06-sunset-train-home-static.webp` (`opacity: 0.16`) | Coral-violet dusk rail (`06-sunset-train-column.svg`, 2.2 KiB) |
+| `07-gemini-sakura-study-light` | Warm Light | `assets/07-sakura-study-home.webp` (3.46 MiB, 128f @ 16 fps, 1280x800) | Full-bleed `07-sakura-study-home.webp` (`opacity: 0.26`) | Sakura petals + 11-frame Q-chibi runner (`07-sakura-study-column-pet.svg`, 131.7 KiB) |
+| `07-gemini-sakura-study-light-static` | Warm Light | `assets/07-sakura-study-home-static.webp` (54.6 KiB, static) | `07-sakura-study-home-static.webp` (`opacity: 0.16`) | Shoji sakura petal rail (`07-sakura-study-column.svg`, 2.2 KiB) |
+| `08-gemini-cyber-rain-dark` | Cyber Dark | `assets/08-cyber-rain-home.webp` (3.59 MiB, 112f @ 14 fps, 1024x640) | Full-bleed `08-cyber-rain-home.webp` (`opacity: 0.26`) | Holo cyan/pink particles + 11-frame Q-chibi runner (`08-cyber-rain-column-pet.svg`, 131.3 KiB) |
+| `08-gemini-cyber-rain-dark-static` | Cyber Dark | `assets/08-cyber-rain-home-static.webp` (77.6 KiB, static) | `08-cyber-rain-home-static.webp` (`opacity: 0.16`) | Cyan/magenta neon rain rail (`08-cyber-rain-column.svg`, 2.3 KiB) |
 
 Home Animated WebPs (`03a` `1280×800` @ `16 fps`, 108f ping-pong; `03b` `1280×800` @ `16 fps`, 176f q=`78` 5-pose continuous bidirectional DIS optical flow with `max MAE=1.04`; `04` `1280×720` @ `16 fps`, 105f q=`82` cosmic stage with ECC+DIS loop bridge) all run with `Loop Count: 0` and zero double-head/double-mug ghosting. Presets `03a`, `03b`, and `04` reuse those same full-bleed WebPs in `wallpapers.chat` with tuned low opacity (`0.3` / `0.3` / `0.22`) so the entire seated scene appears edge-to-edge without the Home fade mask while keeping code readable (`01`/`02` keep clean corners). Dynamic `chatColumn` pet SVGs (`*-column-pet.svg`) embed an 11-frame Q-chibi sprite strip (4-frame alternating run stride, blink idle, crouch anticipation, cheer jump, 2-frame typing, star toss) + pure-CSS falling snow/petals anchored above the default single-line composer border with no side rails; `-static` themes remain on minimal `*-column.svg` rails with subtle static corner SVGs. All wallpaper SVGs include `@media (prefers-reduced-motion: reduce)` fallbacks and keep the central Chat code reading area unobstructed.
 
@@ -230,7 +230,7 @@ All listed ratios are computed against `seeds.background` unless noted.
 
 ```text
 antigravity-gemini-chan-universe/
-  plugin.json                 # Antigravity plugin manifest (v0.3.1)
+  plugin.json                 # Antigravity plugin manifest (v0.3.2)
   themes/                     # 16 theme preset JSON files (9 animated + 7 static)
   assets/
     logo.svg                  # Plugin icon
@@ -246,7 +246,7 @@ antigravity-gemini-chan-universe/
   scripts/
     build_theme.py            # Reproducible SVG, static WebP, and 16-theme generator
     build_column_pets.py      # 9 composer-top 11-frame Q-chibi + ambient particle chatColumn SVGs
-    build_v2_scenes_live.py   # 10.0s 16fps continuous DIS character+scene WebP generator (05-08)
+    build_v2_scenes_live.py   # 8.0s 3-act 2.5D Live2D + rigid limbs + DIS WebP generator (05-08)
     extract_chibi_frames.py   # Clean chroma-key extractor for 2x2 chibi sprite sheets
     build_chat_webps.py       # Optional generator for removed corner Chat WebPs
     build_video_wallpapers.py # Reproducible 3-video Animated WebP pipeline
