@@ -4,10 +4,11 @@ periodic-harmonic Animated WebP wallpapers for Breakthrough v2 scenes:
   - 05-rainy-cafe-home.webp     (overhead rainy cafe, steam, lamp glow, rain, cat breath)
   - 06-sunset-train-home.webp   (coastal train corridor, ocean shimmer, swaying straps, hair breeze)
   - 07-sakura-study-home.webp   (marumado sakura room, layered petals, morning sunbeams, hair breeze)
+  - 08-cyber-rain-home.webp     (low-angle cyber rooftop, umbrella ripples, neon rain, star hologram)
 
 Reads ONLY assets/05-rainy-cafe-base.jpg, assets/06-sunset-train-base.jpg,
-and assets/07-sakura-study-base.jpg. No procedural eyelids are drawn over
-Gemini-Chan's eyes so painted facial crispness is preserved 100%.
+assets/07-sakura-study-base.jpg, and assets/08-cyber-rain-base.jpg. No procedural
+eyelids are drawn over Gemini-Chan's eyes so painted facial crispness is preserved 100%.
 
 Run with:
   uv run --offline --with pillow --with numpy --with scipy --with opencv-python-headless \
@@ -43,7 +44,7 @@ LADDER = [
     (14, 72),
 ]
 
-SCENES = ["05", "06", "07"]
+SCENES = ["05", "06", "07", "08"]
 
 
 def require_bin(name: str) -> str:
@@ -691,10 +692,226 @@ def render_sakura_frame(st: dict, xx: np.ndarray, yy: np.ndarray, phase: float) 
     return np.clip(buf, 0, 255).astype(np.uint8)
 
 
+# =============================================================================
+# Scene 08: Cyberpunk Neon Rain Rooftop (Cyber Dark)
+# =============================================================================
+def build_cyber_state(base: np.ndarray) -> dict:
+    # Foreground character silhouette mask (keeps face, ears, hands & torso crisp behind falling rain)
+    char_fg = poly_mask([
+        (450, 128), (578, 130), (620, 215), (605, 310), (722, 318),
+        (728, 390), (684, 468), (758, 575), (760, 770), (218, 795),
+        (215, 650), (318, 530), (318, 375), (362, 232), (402, 162),
+    ], blur=5.0)
+    # Character head/ears exclusion for umbrella canopy ripple overlay
+    char_head = poly_mask([
+        (432, 128), (576, 132), (618, 224), (594, 345), (432, 345), (390, 212),
+    ], blur=6.0)
+
+    # Translucent cyan holographic umbrella canopy (minus her head/ears!)
+    canopy_raw = poly_mask([
+        (102, 228), (218, 132), (370, 50), (528, 58), (632, 150),
+        (666, 212), (620, 300), (578, 300), (566, 200), (492, 178),
+        (420, 210), (376, 326), (264, 378), (170, 412), (144, 362), (118, 280),
+    ], blur=3.0)
+    canopy_mask = np.clip(canopy_raw * (1.0 - char_head), 0.0, 1.0)
+
+    # Background rain region (skyline & sky behind character & umbrella canopy)
+    rain_bg = np.clip((1.0 - char_fg) * (1.0 - canopy_raw * 0.85), 0.0, 1.0)
+
+    # Micro-life regions
+    ahoge = ellipse_mask((494, 124, 550, 174), blur=5.0)
+    breath = poly_mask([(420, 620), (428, 215), (625, 215), (620, 620)], blur=16.0)
+    # Pin her raised right hand touching the floating star hologram
+    hand_pin = ellipse_mask((646, 298, 725, 398), blur=10.0)
+    breath *= (1.0 - hand_pin)
+    hair_l = poly_mask([(200, 325), (368, 285), (358, 555), (206, 560)], blur=14.0)
+    hair_r = poly_mask([(658, 465), (722, 465), (726, 560), (656, 558)], blur=10.0)
+    coat_l = poly_mask([(142, 585), (350, 550), (320, 795), (138, 795)], blur=14.0)
+    coat_r = poly_mask([(672, 560), (776, 560), (778, 775), (674, 775)], blur=12.0)
+
+    # Canopy raindrop ripple sites: (cx, cy, max_rx, max_ry, phase_off, cycles)
+    ripples = [
+        (190, 272, 34, 19, 0.00, 2),
+        (264, 152, 38, 20, 0.14, 2),
+        (345, 118, 36, 18, 0.28, 2),
+        (472, 112, 34, 17, 0.42, 2),
+        (572, 176, 30, 16, 0.56, 2),
+        (212, 328, 28, 16, 0.70, 2),
+        (316, 224, 34, 18, 0.84, 2),
+        (528, 144, 28, 15, 0.36, 3),
+    ]
+
+    # Dripping droplets from umbrella rim tips
+    drips = [
+        (142, 412, 0.05, 3),
+        (262, 378, 0.38, 3),
+        (618, 302, 0.62, 3),
+        (662, 222, 0.18, 4),
+    ]
+
+    rng = np.random.default_rng(8080)
+    rain_streaks = []
+    for _ in range(52):
+        rain_streaks.append((
+            float(rng.uniform(-40, W + 80)),
+            float(rng.uniform(0.0, 1.0)),
+            int(rng.choice([3, 4, 5])),
+            float(rng.uniform(34.0, 74.0)),
+            int(rng.uniform(48, 105)),
+        ))
+
+    motes = []
+    for _ in range(18):
+        motes.append((
+            float(rng.uniform(620, 1230)),
+            float(rng.uniform(120, 620)),
+            float(rng.uniform(1.1, 2.4)),
+            float(rng.uniform(0, 2 * math.pi)),
+            float(rng.uniform(12.0, 26.0)),
+        ))
+
+    return {
+        "clean": base,
+        "char_fg": char_fg,
+        "canopy_mask": canopy_mask,
+        "rain_bg": rain_bg,
+        "ahoge": ahoge,
+        "breath": breath,
+        "hair_l": hair_l,
+        "hair_r": hair_r,
+        "coat_l": coat_l,
+        "coat_r": coat_r,
+        "ripples": ripples,
+        "drips": drips,
+        "rain_streaks": rain_streaks,
+        "motes": motes,
+        "audit_masks": [
+            (canopy_mask, (92, 228, 255)),
+            (char_head, (255, 110, 180)),
+            (hair_l, (190, 130, 255)),
+            (hair_r, (190, 130, 255)),
+            (coat_l, (94, 242, 182)),
+            (coat_r, (94, 242, 182)),
+            (ahoge, (255, 220, 90)),
+        ],
+    }
+
+
+def render_cyber_frame(st: dict, xx: np.ndarray, yy: np.ndarray, phase: float) -> np.ndarray:
+    ang = 2.0 * math.pi * phase
+    dy = st["breath"] * (math.sin(ang) * 0.9)
+    dx = st["ahoge"] * (math.sin(ang + 0.5) * 1.9)
+    dy += st["ahoge"] * (math.cos(2.0 * ang) * 0.8)
+
+    # Rooftop breeze sweeping left/right hair tails & billowing techwear coat straps
+    hl_w = np.sin(ang * 2.0 + (yy - 300.0) / 110.0) * 2.4 + np.sin(ang + (xx - 290.0) / 130.0) * 1.0
+    dx += st["hair_l"] * hl_w
+    dx += st["hair_r"] * (np.sin(ang * 2.0 + (yy - 410.0) / 95.0) * 1.8)
+    dx += st["coat_l"] * (np.sin(ang + (yy - 560.0) / 115.0) * 2.1)
+    dx += st["coat_r"] * (np.sin(ang + 1.1 + (yy - 560.0) / 110.0) * 1.6)
+
+    buf = apply_warp(st["clean"], xx, yy, dx, dy)
+
+    # Orbital sky-rings & distant spire beacons gentle additive breathing
+    ring_p = 0.5 + 0.5 * math.sin(ang)
+    add_radial_glow(buf, xx, yy, 940, 88, 210, 92, (82, 224, 255), 0.045 + 0.055 * ring_p)
+    add_radial_glow(buf, xx, yy, 1184, 130, 74, 42, (92, 232, 255), 0.04 + 0.05 * (0.5 + 0.5 * math.cos(ang)))
+    for idx, (bx, by, col) in enumerate([
+        (846, 286, (92, 228, 255)),
+        (942, 172, (114, 242, 224)),
+        (1088, 210, (92, 228, 255)),
+        (752, 535, (255, 110, 180)),
+        (878, 608, (255, 110, 180)),
+    ]):
+        bp = 0.5 + 0.5 * math.sin(2.0 * ang + idx * 1.35)
+        add_radial_glow(buf, xx, yy, bx, by, 38, 42, col, 0.03 + 0.055 * bp)
+
+    # Floating cyan 4-pointed star hologram near raised fingertip (712, 294)
+    star_p = 0.5 + 0.5 * math.sin(2.0 * ang + 0.3)
+    star_y = 294.0 + math.sin(ang) * 2.5
+    add_radial_glow(buf, xx, yy, 712, star_y, 38, 38, (92, 236, 255), 0.08 + 0.11 * star_p)
+
+    # Slanted neon rain streaks behind character & umbrella
+    rain_ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    rd = ImageDraw.Draw(rain_ov)
+    for rx0, off, cyc, slen, alpha_b in st["rain_streaks"]:
+        u = (phase * cyc + off) % 1.0
+        y_top = -90.0 + u * (H + 170.0)
+        x_top = rx0 - u * 118.0
+        x_bot = x_top - slen * 0.16
+        y_bot = y_top + slen
+        col = (152, 236, 255, alpha_b) if alpha_b < 82 else (218, 246, 255, alpha_b)
+        rd.line([(x_top, y_top), (x_bot, y_bot)], fill=col, width=1)
+    r_arr = np.array(rain_ov, dtype=np.float32)
+    ra = (r_arr[..., 3:4] / 255.0) * st["rain_bg"][..., None]
+    buf = buf * (1.0 - ra) + r_arr[..., :3] * ra
+
+    # Umbrella canopy expanding luminous cyan concentric raindrop ripples
+    rip_ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    rpd = ImageDraw.Draw(rip_ov)
+    for cx, cy, max_rx, max_ry, off, cyc in st["ripples"]:
+        u = (phase * cyc + off) % 1.0
+        fade = smoothstep(u / 0.15) * (1.0 - smoothstep((u - 0.55) / 0.45))
+        if fade <= 0.02:
+            continue
+        rx = 4.0 + u * max_rx
+        ry = 2.5 + u * max_ry
+        a = int(175 * fade)
+        rpd.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], outline=(118, 242, 255, a), width=2)
+        if u > 0.22:
+            rx2 = rx * 0.56
+            ry2 = ry * 0.56
+            rpd.ellipse([cx - rx2, cy - ry2, cx + rx2, cy + ry2], outline=(224, 252, 255, int(a * 0.65)), width=1)
+    rp_arr = np.array(rip_ov, dtype=np.float32)
+    rpa = (rp_arr[..., 3:4] / 255.0) * st["canopy_mask"][..., None]
+    buf = buf * (1.0 - rpa) + rp_arr[..., :3] * rpa
+
+    # Foreground umbrella rim drips, floating star sparkle, neon motes & iris twinkle
+    fg_ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    fd = ImageDraw.Draw(fg_ov)
+    for dx0, dy0, off, cyc in st["drips"]:
+        u = (phase * cyc + off) % 1.0
+        py = dy0 + (u ** 1.35) * 195.0
+        px = dx0 - u * 16.0
+        da = int(165 * (1.0 - smoothstep((u - 0.65) / 0.35)))
+        if da > 4:
+            fd.line([(px + 1.5, py - 9.0), (px, py)], fill=(155, 240, 255, int(da * 0.7)), width=1)
+            fd.ellipse([px - 1.8, py - 2.4, px + 1.8, py + 2.4], fill=(224, 252, 255, da))
+
+    # Crisp twinkling sparkle overlay on the floating 4-point hologram star
+    sc = 4.2 + 2.2 * star_p
+    sa_i = int(120 + 115 * star_p)
+    pts = [
+        (712, star_y - sc * 2.1), (712 + sc * 0.28, star_y - sc * 0.28),
+        (712 + sc * 2.1, star_y), (712 + sc * 0.28, star_y + sc * 0.28),
+        (712, star_y + sc * 2.1), (712 - sc * 0.28, star_y + sc * 0.28),
+        (712 - sc * 2.1, star_y), (712 - sc * 0.28, star_y - sc * 0.28),
+    ]
+    fd.polygon(pts, fill=(228, 252, 255, sa_i))
+
+    for mx, my, mr, mph, amp in st["motes"]:
+        px = mx + math.sin(ang + mph) * amp
+        py = my - math.cos(ang + mph * 0.7) * amp * 0.45
+        ma = int(96 * (0.3 + 0.7 * (0.5 + 0.5 * math.sin(2.0 * ang + mph))))
+        col = (92, 228, 255) if mph < 3.6 else (255, 118, 186)
+        fd.ellipse([px - mr, py - mr, px + mr, py + mr], fill=(*col, ma))
+
+    tw = int(26 + 38 * (0.5 + 0.5 * math.sin(2.0 * ang + 0.9)))
+    draw_iris_twinkle(fd, (472, 272), tw, r=1.8)
+    draw_iris_twinkle(fd, (528, 268), tw, r=1.8)
+
+    fg_arr = np.array(fg_ov, dtype=np.float32)
+    fa = fg_arr[..., 3:4] / 255.0
+    buf = buf * (1.0 - fa) + fg_arr[..., :3] * fa
+
+    return np.clip(buf, 0, 255).astype(np.uint8)
+
+
 SCENE_SPECS = {
     "05": ("05-rainy-cafe", build_cafe_state, render_cafe_frame),
     "06": ("06-sunset-train", build_train_state, render_train_frame),
     "07": ("07-sakura-study", build_sakura_state, render_sakura_frame),
+    "08": ("08-cyber-rain", build_cyber_state, render_cyber_frame),
 }
 
 

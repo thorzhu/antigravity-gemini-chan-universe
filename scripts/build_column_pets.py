@@ -188,6 +188,24 @@ THEME_CONFIGS = [
         "particle_colors": ["#F472B6", "#FB7185", "#FDA4AF", "#F59E0B"],
         "particle_opacity": 0.44,
     },
+    {
+        "id": "08-cyber-rain",
+        "base_svg": "08-cyber-rain-column.svg",
+        "out_svg": "08-cyber-rain-column-pet.svg",
+        "rim_mode": "line",
+        "rim_colors": ("#5CE4FF", "#72F2E0", "#FF6EB4"),
+        "rim_opacity": "0.36",
+        "shadow_color": "#04080E",
+        "shadow_opacity": "0.46",
+        "star_colors": ("#5CE4FF", "#FF6EB4", "#F0FDFF"),
+        "heart_color": "#FF6EB4",
+        "code_bg": "#162233",
+        "code_border": "#5CE4FF",
+        "code_text": "#72F2E0",
+        "particle_kind": "holo",
+        "particle_colors": ["#5CE4FF", "#72F2E0", "#FF6EB4", "#C89BFF"],
+        "particle_opacity": 0.44,
+    },
 ]
 
 PARTICLE_SPECS = [

@@ -5,9 +5,9 @@
     {
       "name": "antigravity-gemini-chan-universe",
       "displayName": "Gemini娘 · 全套星穹宇宙 (Gemini-Chan Universe)",
-      "version": "0.2.0",
-      "description": "Gemini娘全套星穹宇宙电影级动态主题插件：内置 5 套动态主题预设（3 套视频级 Animated WebP 实景动态壁纸 + 2 套纯 SVG 动态壁纸）与 3 套静态省电变体（共 8 套预设），全套配备 chatColumn 阅读列双轨。",
-      "logo": "https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/v0.2.0/assets/logo.svg",
+      "version": "0.3.0",
+      "description": "Gemini娘全套星穹宇宙电影级动态主题插件：内置 9 套动态主题预设（7 套满屏无重影 16fps Animated WebP 动态壁纸 + 2 套纯 SVG 动态壁纸，涵盖 30° 俯视咖啡馆、一点透视海滨电车、居中圆形丸窓樱花、20° 低角仰拍赛博雨夜天台等多样构图）与 7 套静态省电变体（共 16 套预设），动态聊天区配备 11 帧输入框上方 Q 版桌宠伴侣。",
+      "logo": "https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/v0.3.0/assets/logo.svg",
       "author": {
         "name": "thorzhu",
         "url": "https://github.com/thorzhu"
@@ -18,14 +18,14 @@
         "url": "https://github.com/thorzhu/antigravity-gemini-chan-universe.git"
       },
       "suggestedPrompts": [
-        "预览或微调「全息星穹指挥舱」或「超频律动舱」主题配色",
-        "调整双子剧场桌宠动画的节奏或透明小窗不透明度",
-        "查看当前插件提供的 8 套 Gemini 娘主题预设（含 3 套静态省电变体）"
+        "预览或微调「赛博霓虹雨夜天台」「暮色雨窗咖啡馆」「落日海滨电车」或「樱吹雪和风书斋」配色",
+        "调整聊天区 11 帧 Q 版桌宠伴侣与飘落雪花/樱花/咖啡馆光点/全息微粒效果",
+        "查看当前插件提供的 16 套 Gemini 娘主题预设（含 7 套静态省电变体）"
       ],
       "source": {
         "type": "archive",
-        "url": "https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/download/v0.2.0/antigravity-gemini-chan-universe-v0.2.0.zip",
-        "sha256": "10c355e78b9908f633b69bca56f9047e076a74119c55e30f57e0261d35f7b13c"
+        "url": "https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/download/v0.3.0/antigravity-gemini-chan-universe-v0.3.0.zip",
+        "sha256": "4f2baa4aa6ba5db24c22e30ee820c85d6b634c012112de480f3d9c8afc9ab7dd"
       }
     }
   ]

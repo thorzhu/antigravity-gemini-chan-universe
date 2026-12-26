@@ -5,19 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.3.0] - 2026-12-26
 
 ### Added
-- Breakthrough-composition theme pairs `05` (`暮色雨窗咖啡馆`, Warm Dark), `06` (`落日海滨电车`, Dusk Dark), and `07` (`樱吹雪和风书斋`, Warm Light) — 6 new presets bringing the plugin from 8 to **14 presets (8 animated + 6 static)**.
-- Clean `1280×800` base plates (`assets/05-rainy-cafe-base.jpg`, `assets/06-sunset-train-base.jpg`, `assets/07-sakura-study-base.jpg`), reproducible periodic-harmonic generator `scripts/build_v2_scenes_live.py`, 3 new static column rails (`assets/05..07-*-column.svg`), and 3 new composer-top Q-chibi pet SVGs (`assets/05..07-*-column-pet.svg`, incl. new `"cafe"` bokeh particle style).
+- Breakthrough-composition theme pairs `05` (`暮色雨窗咖啡馆`, Warm Dark), `06` (`落日海滨电车`, Dusk Dark), `07` (`樱吹雪和风书斋`, Warm Light), and `08` (`赛博霓虹雨夜天台`, Cyber Dark) — 8 new presets bringing the plugin from 8 to **16 presets (9 animated + 7 static)**.
+- Clean `1280×800` base plates (`assets/05-rainy-cafe-base.jpg`, `assets/06-sunset-train-base.jpg`, `assets/07-sakura-study-base.jpg`, `assets/08-cyber-rain-base.jpg`), reproducible periodic-harmonic generator `scripts/build_v2_scenes_live.py`, 4 new static column rails (`assets/05..08-*-column.svg`), and 4 new composer-top Q-chibi pet SVGs (`assets/05..08-*-column-pet.svg`, incl. new `"cafe"` bokeh particle style).
 - `assets/night-keyframes/` (5 ultra-tight aligned `540×536` pose WebPs, max inter-pose flow `<= 17.3 px`) and `scripts/build_night_observatory_live.py` for the slow, silky `11.0s` (`176f @ 16 fps`) Night Observatory continuous DIS optical-flow pipeline.
 - `--video <mp4>` seamless ECC+DIS loop-bridging mode in `scripts/upgrade_overclock_home.py`.
 
 ### Changed
-- Rendered `assets/05-rainy-cafe-home.webp` (`2.42 MiB`, `128f @ 16 fps`, `q=82`, `med=0.11 / max=0.16 / seam=0.14`, static `92.0 KiB`), `assets/06-sunset-train-home.webp` (`3.37 MiB`, `128f @ 16 fps`, `q=82`, `med=0.19 / max=0.26 / seam=0.21`, static `125.2 KiB`), and `assets/07-sakura-study-home.webp` (`2.11 MiB`, `128f @ 16 fps`, `q=82`, `med=0.17 / max=0.20 / seam=0.17`, static `72.2 KiB`) with `Loop Count: 0` and zero procedural eyelid artifacts.
-- Rebuilt `assets/03b-night-observatory-home.webp` into a silky `11.0s` (`176f @ 16 fps`, `q=78`, `3.40 MiB`, `Loop Count: 0`, `frame_MAE med=0.25 / p95=0.53 / max=1.04 / seam=0.96`) 100% continuous DIS optical-flow loop anchored on the cozy two-handed warm-mug silhouette — eliminating fast stepped cuts and slideshow snaps (soft blink, stargaze + Meteor #1 + ear twitch, warm coffee sip nod, blissful `^_^` blush + cozy sway + left-shoe double toe-tap + Meteor #2, live mug-tracking steam, hair/plant/curtain breeze); static fallback refreshed to `48.4 KiB`.
+- Rendered `assets/05-rainy-cafe-home.webp` (`2.42 MiB`, `128f @ 16 fps`, `q=82`, `med=0.11 / max=0.16 / seam=0.14`, static `92.0 KiB`), `assets/06-sunset-train-home.webp` (`3.37 MiB`, `128f @ 16 fps`, `q=82`, `med=0.19 / max=0.26 / seam=0.21`, static `125.2 KiB`), `assets/07-sakura-study-home.webp` (`2.11 MiB`, `128f @ 16 fps`, `q=82`, `med=0.17 / max=0.20 / seam=0.17`, static `72.2 KiB`), and `assets/08-cyber-rain-home.webp` (`3.28 MiB`, `128f @ 16 fps`, `q=78`, `med=0.28 / max=0.36 / seam=0.32`, static `138.2 KiB`, dramatic 20° low-angle upward shot with non-mirrored heterochromia/hairpins) — all `Loop Count: 0` with zero procedural eyelid artifacts.
+- Rebuilt `assets/03b-night-observatory-home.webp` into a silky `11.0s` (`176f @ 16 fps`, `q=78`, `3.40 MiB`, `Loop Count: 0`, `frame_MAE med=0.25 / p95=0.53 / max=1.04 / seam=0.96`) 100% continuous DIS optical-flow loop anchored on the cozy two-handed warm-mug silhouette — eliminating fast stepped cuts and slideshow snaps; static fallback refreshed to `48.4 KiB`.
 - Fixed `assets/04-overclock-home.webp` loop-seam double-head ghosting & EQ/vinyl jump using ECC face-translation alignment plus an 8-frame bidirectional DIS optical-flow bridge (`f142 -> f45`, `105f @ 16fps`, `2.97 MiB`, `Loop Count: 0`); static fallback refreshed to `36.7 KiB`.
-- Updated `scripts/build_theme.py` (preserve `*-column-pet.svg`, support optional `chat` surface in validator, register 14 presets), `site/index.html` (14 presets), `.github/workflows/ci.yml` (`theme_count == 14`), `plugin.json`, `docs/preview-home.png`, `docs/preview-chat.png`, `docs/preview-webp-frames.png`, `README.md`, `README.en.md`, `docs/GUIDE.zh-CN.md`, and `docs/GUIDE.md`.
+- Updated `scripts/build_theme.py` (preserve `*-column-pet.svg`, support optional `chat` surface in validator, register 16 presets), `site/index.html` (16 presets, 4×4 grid), `.github/workflows/ci.yml` (`theme_count == 16`), `plugin.json` (`0.3.0`), `marketplace/marketplace.json` (`0.3.0`), 3×3 `docs/preview-home.png` & `docs/preview-chat.png`, 7×4 `docs/preview-webp-frames.png`, `README.md`, `README.en.md`, `docs/GUIDE.zh-CN.md`, and `docs/GUIDE.md`.
 
 ## [0.2.0] - 2026-12-22
 

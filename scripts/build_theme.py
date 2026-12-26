@@ -26,6 +26,7 @@ STATIC_HOME_PAIRS = [
     ("05-rainy-cafe-home.webp", "05-rainy-cafe-home-static.webp", 1),
     ("06-sunset-train-home.webp", "06-sunset-train-home-static.webp", 1),
     ("07-sakura-study-home.webp", "07-sakura-study-home-static.webp", 1),
+    ("08-cyber-rain-home.webp", "08-cyber-rain-home-static.webp", 1),
 ]
 
 MAX_SVG_BYTES = 512 * 1024
@@ -264,6 +265,48 @@ SAKURA_STUDY_SYNTAX = {
     "inserted": "#166343",
     "tag": "#B5245B",
     "deleted": "#B5245B",
+}
+
+CYBER_RAIN_SEEDS = {
+    "background": "#090F17",
+    "foreground": "#E6F2FA",
+    "primary": "#0C768C",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#72F2E0",
+    "sidebar": "#0F1824",
+    "card": "#162233",
+    "border": "#24374F",
+    "cardBorder": "#24374F",
+    "link": "#5CE4FF",
+    "success": "#5EF2B6",
+    "warning": "#FFD166",
+    "error": "#FF6EB4",
+    "sidebarStrong": "#0C141E",
+    "cardStrong": "#121D2C",
+    "borderStrong": "#355175",
+    "cardBorderStrong": "#355175",
+    "homeGlow": "#5CE4FF2E",
+}
+
+CYBER_RAIN_SYNTAX = {
+    "comment": "#768FA6",
+    "punctuation": "#9BB2C7",
+    "operator": "#9BB2C7",
+    "keyword": "#FF6EB4",
+    "string": "#FFD166",
+    "attrValue": "#FFD166",
+    "function": "#5CE4FF",
+    "builtin": "#5CE4FF",
+    "className": "#C89BFF",
+    "variable": "#72F2E0",
+    "property": "#72F2E0",
+    "attrName": "#72F2E0",
+    "number": "#FF9B71",
+    "constant": "#FF9B71",
+    "regex": "#5EF2B6",
+    "inserted": "#5EF2B6",
+    "tag": "#FF6EB4",
+    "deleted": "#FF6EB4",
 }
 
 
@@ -2006,6 +2049,45 @@ def make_07_sakura_study_column() -> str:
 """
 
 
+def make_08_cyber_rain_column() -> str:
+    return """<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <style>
+      @keyframes cyber-drop { from { stroke-dashoffset: 320; } to { stroke-dashoffset: 0; } }
+      @keyframes cyber-ping { 0%, 100% { opacity: 0.34; transform: scale(0.8); } 50% { opacity: 0.96; transform: scale(1.22); } }
+      .cyber-rail { stroke-dasharray: 56 264; animation: cyber-drop 4.8s linear infinite; }
+      .cyber-n1 { animation: cyber-ping 4.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .cyber-n2 { animation: cyber-ping 5.6s ease-in-out infinite 1.7s; transform-box: fill-box; transform-origin: center; }
+      @media (prefers-reduced-motion: reduce) {
+        .cyber-rail, .cyber-n1, .cyber-n2 { animation: none !important; }
+      }
+    </style>
+    <linearGradient id="cyber-v" gradientUnits="userSpaceOnUse" x1="0" y1="45" x2="0" y2="955">
+      <stop offset="0%" stop-color="#5CE4FF"/>
+      <stop offset="55%" stop-color="#72F2E0"/>
+      <stop offset="100%" stop-color="#FF6EB4"/>
+    </linearGradient>
+  </defs>
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 48 1000" preserveAspectRatio="xMinYMid meet">
+    <g opacity="0.40">
+      <line x1="16" y1="45" x2="16" y2="955" stroke="#5CE4FF" stroke-opacity="0.28" stroke-width="1.3" stroke-dasharray="6 10"/>
+      <line class="cyber-rail" x1="16" y1="45" x2="16" y2="955" stroke="url(#cyber-v)" stroke-width="2.2" stroke-linecap="round"/>
+      <path class="cyber-n1" d="M 16 192 Q 16 200 23 200 Q 16 200 16 208 Q 16 200 9 200 Q 16 200 16 192 Z" fill="#5CE4FF"/>
+      <path class="cyber-n2" d="M 16 592 Q 16 600 23 600 Q 16 600 16 608 Q 16 600 9 600 Q 16 600 16 592 Z" fill="#FF6EB4"/>
+    </g>
+  </svg>
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 48 1000" preserveAspectRatio="xMaxYMid meet">
+    <g opacity="0.40">
+      <line x1="32" y1="45" x2="32" y2="955" stroke="#FF6EB4" stroke-opacity="0.28" stroke-width="1.3" stroke-dasharray="6 10"/>
+      <line class="cyber-rail" x1="32" y1="955" x2="32" y2="45" stroke="url(#cyber-v)" stroke-width="2.2" stroke-linecap="round"/>
+      <path class="cyber-n2" d="M 32 232 Q 32 240 39 240 Q 32 240 32 248 Q 32 240 25 240 Q 32 240 32 232 Z" fill="#72F2E0"/>
+      <path class="cyber-n1" d="M 32 672 Q 32 680 39 680 Q 32 680 32 688 Q 32 680 25 680 Q 32 680 32 672 Z" fill="#5CE4FF"/>
+    </g>
+  </svg>
+</svg>
+"""
+
+
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
     h.update(path.read_bytes())
@@ -2177,6 +2259,7 @@ def main() -> None:
         "05-rainy-cafe-column.svg": (make_05_rainy_cafe_column(), True),
         "06-sunset-train-column.svg": (make_06_sunset_train_column(), True),
         "07-sakura-study-column.svg": (make_07_sakura_study_column(), True),
+        "08-cyber-rain-column.svg": (make_08_cyber_rain_column(), True),
     }
 
     svg_sizes = {}
@@ -2350,6 +2433,30 @@ def main() -> None:
                 "home": {"src": "assets/07-sakura-study-home-static.webp", "rendering": "auto", "opacity": 1},
                 "chat": {"src": "assets/07-sakura-study-home-static.webp", "rendering": "auto", "opacity": 0.16},
                 "chatColumn": {"src": "assets/07-sakura-study-column.svg", "rendering": "auto", "opacity": 1},
+            },
+        },
+        {
+            "id": "08-gemini-cyber-rain-dark",
+            "label": "Gemini娘 · 赛博霓虹雨夜天台 (Cyber Dark)",
+            "mode": "dark",
+            "seeds": CYBER_RAIN_SEEDS,
+            "syntax": CYBER_RAIN_SYNTAX,
+            "wallpapers": {
+                "home": {"src": "assets/08-cyber-rain-home.webp", "rendering": "auto", "opacity": 1},
+                "chat": {"src": "assets/08-cyber-rain-home.webp", "rendering": "auto", "opacity": 0.26},
+                "chatColumn": {"src": "assets/08-cyber-rain-column-pet.svg", "rendering": "auto", "opacity": 1},
+            },
+        },
+        {
+            "id": "08-gemini-cyber-rain-dark-static",
+            "label": "Gemini娘 · 赛博霓虹雨夜天台 · 静态省电 (Cyber Dark)",
+            "mode": "dark",
+            "seeds": CYBER_RAIN_SEEDS,
+            "syntax": CYBER_RAIN_SYNTAX,
+            "wallpapers": {
+                "home": {"src": "assets/08-cyber-rain-home-static.webp", "rendering": "auto", "opacity": 1},
+                "chat": {"src": "assets/08-cyber-rain-home-static.webp", "rendering": "auto", "opacity": 0.16},
+                "chatColumn": {"src": "assets/08-cyber-rain-column.svg", "rendering": "auto", "opacity": 1},
             },
         },
     ]

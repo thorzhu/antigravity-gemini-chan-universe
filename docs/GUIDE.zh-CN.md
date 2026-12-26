@@ -35,7 +35,7 @@ Antigravity 将壁纸渲染在被动的 `<img>` 元素中，设计效果前请�
 | 锐利 3D 矢量线与边轨 | 原生矢量 | 光栅化 |
 | `prefers-reduced-motion` 控制 | 原生 CSS 媒体查询 | 不受 WebP 内 CSS 控制 |
 
-本仓库混合使用两种格式：`03a`、`03b`、`05`、`06`、`07` 首页使用 `1280×800`（16:10）满屏 Animated WebP，`04` 首页使用 `1280×720` 全幅宇宙舞台 Animated WebP，同时各配了单帧 `-static` 静态省电预设（`36.7–125.2 KiB`）；`01`、`02` 首页用纯 SVG 动画；动态预设的 `chat` 在 `03a`/`03b`/`04`/`05`/`06`/`07` 复用满屏低透明度 WebP（`0.22–0.30`），`chatColumn` 挂载 11 帧输入框上方 Q 版桌宠与飘雪/樱花/咖啡馆光点 SVG（`*-column-pet.svg`），`-static` 预设使用轻量角落/低透明度静态背景与不变形双轨边轨（`*-column.svg`）。
+本仓库混合使用两种格式：`03a`、`03b`、`05`、`06`、`07`、`08` 首页使用 `1280×800`（16:10）满屏 Animated WebP，`04` 首页使用 `1280×720` 全幅宇宙舞台 Animated WebP，同时各配了单帧 `-static` 静态省电预设（`36.7–138.2 KiB`）；`01`、`02` 首页用纯 SVG 动画；动态预设的 `chat` 在 `03a`/`03b`/`04`/`05`/`06`/`07`/`08` 复用满屏低透明度 WebP（`0.22–0.30`），`chatColumn` 挂载 11 帧输入框上方 Q 版桌宠与飘雪/樱花/咖啡馆/全息微粒 SVG（`*-column-pet.svg`），`-static` 预设使用轻量角落/低透明度静态背景与不变形双轨边轨（`*-column.svg`）。
 
 ## 纯 SVG 特效的安全写法
 
@@ -140,14 +140,14 @@ python3 scripts/build_video_wallpapers.py \
   --out-dir assets
 ```
 
-3. **重建全部 SVG、6 张单帧静态 WebP 与 14 套主题 JSON**（需 `cwebp` 与 `webpmux`）：
+3. **重建全部 SVG、7 张单帧静态 WebP 与 16 套主题 JSON**（需 `cwebp` 与 `webpmux`）：
 
 ```bash
 python3 scripts/build_column_pets.py
 python3 scripts/build_theme.py
 ```
 
-4. **合成 03b 多姿态动画 / 修复 04 无重影宇宙舞台循环 / 合成 05–07 周期闭环动态壁纸**（需 `uv` 自动拉取 `pillow`/`numpy`/`scipy`/`opencv-python-headless`）：
+4. **合成 03b 多姿态动画 / 修复 04 无重影宇宙舞台循环 / 合成 05–08 周期闭环动态壁纸**（需 `uv` 自动拉取 `pillow`/`numpy`/`scipy`/`opencv-python-headless`）：
 
 ```bash
 uv run --with pillow --with numpy --with opencv-python-headless \
@@ -166,7 +166,7 @@ python3 scripts/build_release.py --write-sha-file
 
 ### 为 Animated WebP 提供静态省电预设
 
-因为 `@media (prefers-reduced-motion: reduce)` 无法暂停 `<img>` 里的 Animated WebP 播放，脚本通过 `webpmux -get frame 1` 提取每张动态壁纸的第 1 帧作为轻量静态 WebP（`36.7–125.2 KiB`），并注册成对的 `-static` 预设，同时搭配遵循 `prefers-reduced-motion` 的静态背景/角落 SVG 与边轨。
+因为 `@media (prefers-reduced-motion: reduce)` 无法暂停 `<img>` 里的 Animated WebP 播放，脚本通过 `webpmux -get frame 1` 提取每张动态壁纸的第 1 帧作为轻量静态 WebP（`36.7–138.2 KiB`），并注册成对的 `-static` 预设，同时搭配遵循 `prefers-reduced-motion` 的静态背景/角落 SVG 与边轨。
 
 ## 校验与排错
 

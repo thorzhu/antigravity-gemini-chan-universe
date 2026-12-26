@@ -1,0 +1,62 @@
+{
+  "id": "08-gemini-cyber-rain-dark",
+  "label": "Gemini娘 · 赛博霓虹雨夜天台 (Cyber Dark)",
+  "mode": "dark",
+  "seeds": {
+    "background": "#090F17",
+    "foreground": "#E6F2FA",
+    "primary": "#0C768C",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#72F2E0",
+    "sidebar": "#0F1824",
+    "card": "#162233",
+    "border": "#24374F",
+    "cardBorder": "#24374F",
+    "link": "#5CE4FF",
+    "success": "#5EF2B6",
+    "warning": "#FFD166",
+    "error": "#FF6EB4",
+    "sidebarStrong": "#0C141E",
+    "cardStrong": "#121D2C",
+    "borderStrong": "#355175",
+    "cardBorderStrong": "#355175",
+    "homeGlow": "#5CE4FF2E"
+  },
+  "syntax": {
+    "comment": "#768FA6",
+    "punctuation": "#9BB2C7",
+    "operator": "#9BB2C7",
+    "keyword": "#FF6EB4",
+    "string": "#FFD166",
+    "attrValue": "#FFD166",
+    "function": "#5CE4FF",
+    "builtin": "#5CE4FF",
+    "className": "#C89BFF",
+    "variable": "#72F2E0",
+    "property": "#72F2E0",
+    "attrName": "#72F2E0",
+    "number": "#FF9B71",
+    "constant": "#FF9B71",
+    "regex": "#5EF2B6",
+    "inserted": "#5EF2B6",
+    "tag": "#FF6EB4",
+    "deleted": "#FF6EB4"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/08-cyber-rain-home.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/08-cyber-rain-home.webp",
+      "rendering": "auto",
+      "opacity": 0.26
+    },
+    "chatColumn": {
+      "src": "assets/08-cyber-rain-column-pet.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

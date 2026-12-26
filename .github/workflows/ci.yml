@@ -91,7 +91,7 @@ jobs:
 
           theme_count="$(ls -1 "$TARGET/themes"/*.json | wc -l | tr -d ' ')"
           echo "theme_count=$theme_count"
-          test "$theme_count" -eq 14
+          test "$theme_count" -eq 16
 
           HOME="$TEST_HOME" bash install.sh --uninstall
           test ! -e "$TARGET"
@@ -121,7 +121,7 @@ jobs:
           Write-Host "entries=$($actual -join ',')"
           if ($diff) { throw "Unexpected entries: $($diff | Out-String)" }
           $count = (Get-ChildItem (Join-Path $target "themes\*.json")).Count
-          if ($count -ne 14) { throw "Expected 14 themes, got $count" }
+          if ($count -ne 16) { throw "Expected 16 themes, got $count" }
 
           & .\install.ps1 -Uninstall
           if (Test-Path $target) { throw "Uninstall did not remove $target" }
@@ -139,7 +139,7 @@ jobs:
           & .\install.ps1
 
           $count = (Get-ChildItem (Join-Path $target "themes\*.json")).Count
-          if ($count -ne 14) { throw "Expected 14 themes, got $count" }
+          if ($count -ne 16) { throw "Expected 16 themes, got $count" }
 
           & .\install.ps1 -Uninstall
           if (Test-Path $target) { throw "Uninstall did not remove $target" }

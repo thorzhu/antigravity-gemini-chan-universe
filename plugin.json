@@ -1,8 +1,8 @@
 {
   "name": "antigravity-gemini-chan-universe",
   "displayName": "Gemini娘 · 全套星穹宇宙 (Gemini-Chan Universe)",
-  "description": "Gemini娘全套星穹宇宙电影级动态主题插件：内置 8 套动态主题预设（6 套满屏无重影 16fps Animated WebP 动态壁纸 + 2 套纯 SVG 动态壁纸，涵盖俯视咖啡馆、海滨电车一点透视、圆形丸窓樱花等多样构图，聊天区配备全屏低透明度背景与 11 帧输入框上方 Q 版桌宠伴侣）与 6 套静态省电变体（共 14 套预设）。",
-  "version": "0.2.0",
+  "description": "Gemini娘全套星穹宇宙电影级动态主题插件：内置 9 套动态主题预设（7 套满屏无重影 16fps Animated WebP 动态壁纸 + 2 套纯 SVG 动态壁纸，涵盖 30° 俯视咖啡馆、一点透视海滨电车、居中圆形丸窓樱花、20° 低角仰拍赛博雨夜天台等多样构图，聊天区配备全屏低透明度背景与 11 帧输入框上方 Q 版桌宠伴侣）与 7 套静态省电变体（共 16 套预设）。",
+  "version": "0.3.0",
   "logo": "assets/logo.svg",
   "author": {
     "name": "thorzhu",
@@ -14,8 +14,8 @@
     "url": "https://github.com/thorzhu/antigravity-gemini-chan-universe.git"
   },
   "suggestedPrompts": [
-    "预览或微调「暮色雨窗咖啡馆」「落日海滨电车」或「樱吹雪和风书斋」主题配色",
-    "调整聊天区 11 帧 Q 版桌宠伴侣与飘落雪花/樱花/咖啡馆光点效果",
-    "查看当前插件提供的 14 套 Gemini 娘主题预设（含 6 套静态省电变体）"
+    "预览或微调「赛博霓虹雨夜天台」「暮色雨窗咖啡馆」「落日海滨电车」或「樱吹雪和风书斋」配色",
+    "调整聊天区 11 帧 Q 版桌宠伴侣与飘落雪花/樱花/咖啡馆光点/全息微粒效果",
+    "查看当前插件提供的 16 套 Gemini 娘主题预设（含 7 套静态省电变体）"
   ]
 }

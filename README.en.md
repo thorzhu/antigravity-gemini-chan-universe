@@ -7,13 +7,13 @@
 [![Code License: MIT](https://img.shields.io/badge/code-MIT-5561E0.svg)](LICENSE)
 [![Assets License: CC BY-NC 4.0](https://img.shields.io/badge/assets-CC%20BY--NC%204.0-FF66A8.svg)](ASSETS-LICENSE.md)
 
-An open-source animated UI theme plugin for Google Antigravity with **8 animated presets plus 6 static power-saving variants (14 presets total)**, featuring 6 full-bleed ghost-free 16 fps looping Animated WebP Home wallpapers (including **30° overhead rainy café**, **one-point perspective coastal sunset train**, **centered circular `marumado` sakura room**, and a **silky 11.0s / 176f @ 16 fps continuous optical-flow Night Observatory loop**), 2 full-effect SVG Home wallpapers, **11-frame composer-top Q-chibi pets** in Chat, and unobstructed, WCAG AA high-contrast code views.
+An open-source animated UI theme plugin for Google Antigravity with **9 animated presets plus 7 static power-saving variants (16 presets total)**, featuring 7 full-bleed ghost-free 16 fps looping Animated WebP Home wallpapers (including **30° overhead rainy café**, **one-point perspective coastal sunset train**, **centered circular `marumado` sakura room**, **20° low-angle upward cyberpunk neon rain rooftop**, and a **silky 11.0s / 176f @ 16 fps continuous optical-flow Night Observatory loop**), 2 full-effect SVG Home wallpapers, **11-frame composer-top Q-chibi pets** in Chat, and unobstructed, WCAG AA high-contrast code views.
 
-> Tested with: Antigravity desktop app `2.42.0` / `agy` CLI `1.5.30` · 🌐 [Try all 14 presets live](https://thorzhu.github.io/antigravity-gemini-chan-universe/) · 📖 [Authoring Guide (EN)](docs/GUIDE.md) / [中文](docs/GUIDE.zh-CN.md)
+> Tested with: Antigravity desktop app `2.42.0` / `agy` CLI `1.5.30` · 🌐 [Try all 16 presets live](https://thorzhu.github.io/antigravity-gemini-chan-universe/) · 📖 [Authoring Guide (EN)](docs/GUIDE.md) / [中文](docs/GUIDE.zh-CN.md)
 
 ## Live previews
 
-All 6 ghost-free looping Animated WebP wallpapers play directly on GitHub:
+All 7 ghost-free looping Animated WebP wallpapers play directly on GitHub:
 
 | Overclock Rhythm Pod (Dark) | Day Terrace (Light) | Night Observatory (Dark) |
 | --- | --- | --- |
@@ -22,6 +22,10 @@ All 6 ghost-free looping Animated WebP wallpapers play directly on GitHub:
 | Rainy Cafe Overhead (Warm Dark) | Sunset Coastal Train (Dusk Dark) | Sakura Marumado Study (Warm Light) |
 | --- | --- | --- |
 | ![Rainy Cafe Animated WebP](assets/05-rainy-cafe-home.webp) | ![Sunset Train Animated WebP](assets/06-sunset-train-home.webp) | ![Sakura Study Animated WebP](assets/07-sakura-study-home.webp) |
+
+| Cyber Rain Rooftop (Cyber Dark) |
+| --- |
+| ![Cyber Rain Animated WebP](assets/08-cyber-rain-home.webp) |
 
 ## Install
 
@@ -52,7 +56,7 @@ When installing `https://github.com/thorzhu/antigravity-gemini-chan-universe` fo
      irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/main/install.ps1 | iex
      ```
 2. If copying files manually, copy **only** `plugin.json`, `themes/`, `assets/`, `README.md`, `LICENSE`, and `ASSETS-LICENSE.md` into `~/.gemini/config/plugins/antigravity-gemini-chan-universe` (Windows: `%USERPROFILE%\.gemini\config\plugins\antigravity-gemini-chan-universe`). Do **not** copy `docs/`, `scripts/`, `marketplace/`, or `.git/`.
-3. Verify `plugin.json`, `themes/` (14 `.json` files), and `assets/` exist. If `agy` is available, `agy plugin list` should show `antigravity-gemini-chan-universe`.
+3. Verify `plugin.json`, `themes/` (16 `.json` files), and `assets/` exist. If `agy` is available, `agy plugin list` should show `antigravity-gemini-chan-universe`.
 4. Reply with `[Gemini娘 · 全套星穹宇宙 (Gemini-Chan Universe)](customization://antigravity-gemini-chan-universe)` and tell the user to open **Themes**, click **Apply**, and refresh or restart Antigravity if needed.
 
 </details>
@@ -75,7 +79,7 @@ irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/m
 > - macOS / Linux: `curl -fsSL https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/main/install.sh | bash -s -- --uninstall`
 > - Windows PowerShell: `& ([scriptblock]::Create((irm 'https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/main/install.ps1'))) -Uninstall`
 
-> To pin a release tag (for example `v0.2.0`), pass `--ref v0.2.0` or download the runtime-only ZIP from [Releases](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest).
+> To pin a release tag (for example `v0.3.0`), pass `--ref v0.3.0` or download the runtime-only ZIP from [Releases](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest).
 
 ## Activate a preset (3 steps)
 
@@ -85,7 +89,7 @@ irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/m
 
 > Refresh or restart Antigravity if the plugin does not appear immediately.
 
-## Included presets (14 total: 8 animated + 6 static)
+## Included presets (16 total: 9 animated + 7 static)
 
 | Preset ID | Mode | Home wallpaper | Chat & composer-top companion | Reduced motion / battery |
 | --- | --- | --- | --- | --- |
@@ -103,17 +107,19 @@ irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/m
 | `06-gemini-sunset-train-dark-static` | Dusk Dark | Frame-1 still WebP (`125.2 KiB`) | Static WebP (`opacity: 0.16`) + dusk rail | Static Home + reduced-motion Chat |
 | `07-gemini-sakura-study-light` | Warm Light | **`1280×800` circular `marumado` sakura WebP** (`2.11 MiB`, 128f @ 16 fps, `seam=0.17`): layered drifting sakura petals, breeze branches, morning sunbeams | Full-bleed WebP (`opacity: 0.26`) + 11-frame Q-chibi runner & sakura petals | Use `-static` variant below |
 | `07-gemini-sakura-study-light-static` | Warm Light | Frame-1 still WebP (`72.2 KiB`) | Static WebP (`opacity: 0.16`) + shoji sakura rail | Static Home + reduced-motion Chat |
+| `08-gemini-cyber-rain-dark` | Cyber Dark | **`1280×800` 20° low-angle cyber rooftop WebP** (`3.28 MiB`, 128f @ 16 fps, `seam=0.32`): canopy ripples, slanted neon rain, star hologram, orbital sky-rings, billowing coat | Full-bleed WebP (`opacity: 0.26`) + 11-frame Q-chibi runner & holo particles | Use `-static` variant below |
+| `08-gemini-cyber-rain-dark-static` | Cyber Dark | Frame-1 still WebP (`138.2 KiB`) | Static WebP (`opacity: 0.16`) + cyan/magenta rail | Static Home + reduced-motion Chat |
 
-![8-preset animated Home overview](docs/preview-home.png)
+![9-preset animated Home overview](docs/preview-home.png)
 
-![8-preset animated Chat plus chatColumn overview](docs/preview-chat.png)
+![9-preset animated Chat plus chatColumn overview](docs/preview-chat.png)
 
 ## FAQ
 
 - **Why no `npx` installer?** `npx` requires Node.js. A one-sentence Antigravity prompt or a zero-dependency script works out of the box for everyone.
 - **Are the scripts safe?** Both [install.sh](install.sh) and [install.ps1](install.ps1) are open source, write **only** to `~/.gemini/config/plugins/antigravity-gemini-chan-universe` (Windows: `%USERPROFILE%\.gemini\config\plugins\antigravity-gemini-chan-universe`), collect no telemetry, and verify archive contents before overwriting. See [SECURITY.md](SECURITY.md).
 - **How do I update or uninstall?** Re-run the installer to update (it prints old and new versions). Use `--uninstall` / `-Uninstall` or delete the plugin folder to uninstall, then switch back to `Default`.
-- **Download failed or slow?** Grab the runtime-only ZIP (~`17.82 MiB`, 50 files, no source PNGs or docs) from [Releases](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest), extract it to the plugin folder above, and restart Antigravity.
+- **Download failed or slow?** Grab the runtime-only ZIP (~`21.38 MiB`, 56 files, no source PNGs or docs) from [Releases](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest), extract it to the plugin folder above, and restart Antigravity.
 
 ## License & Disclaimer
 
@@ -148,10 +154,10 @@ Regenerate artifacts from source:
 ```bash
 python3 scripts/extract_chibi_frames.py      # Clean chroma-key extractor for 2x2 chibi sheets
 python3 scripts/rebuild_chibi_sheet.py       # Lossless 4-equal-cell chibi sprite sheet
-python3 scripts/build_theme.py               # SVGs, 6 static WebPs, and 14 theme JSONs
-python3 scripts/build_column_pets.py         # 8 composer-top 11-frame Q-chibi + ambient particle SVGs
+python3 scripts/build_theme.py               # SVGs, 7 static WebPs, and 16 theme JSONs
+python3 scripts/build_column_pets.py         # 9 composer-top 11-frame Q-chibi + ambient particle SVGs
 uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
-  python3 scripts/build_v2_scenes_live.py    # 8.0s 16fps periodic-harmonic WebPs (05/06/07)
+  python3 scripts/build_v2_scenes_live.py    # 8.0s 16fps periodic-harmonic WebPs (05/06/07/08)
 python3 scripts/build_video_wallpapers.py \
   --day-night-video <day-night.mp4> \
   --overclock-video <overclock.mp4>          # Source videos are not distributed in git
