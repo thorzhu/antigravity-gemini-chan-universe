@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.3] - 2026-12-26
+
+### Changed
+- Upgraded `scripts/build_v2_scenes_live.py` with **KyoAni spring-cushioned easing & expressive holds (`Ma / 間`), root-pivoted kemonomimi physics, and soulful facial micro-acting** across themes `05`–`08` (smoother frame-to-frame motion, smaller files, and `06` back at `16 fps`):
+  - Replaced mechanical `2×` sinusoidal oscillation with `spring_pose` (7% spring-cushion settle → calm hold), asymmetric `organic_breath`, progressive travelling-wave `silky_wave` hair/cloth physics, and unhurried anime blink cadence.
+  - Added exact `FACE_RIGS` (`1:1` verified): subtle `eyes_open`-gated iris gaze follow, `うるうる` catchlight twinkle + glint dots, gentle eyebrow lift, warm rosy coral-pink cheek blush (`頬染め`), root-pivoted asymmetric `ぴくぴく` cat-ear twitches, happy `ぺたん` outward ear droop on `^_^` smiles, and bouncy `アホ毛` spring wag.
+  - `assets/05-rainy-cafe-home.webp` (`1280×800`, `128f @ 16 fps`, `q=76`, `3.64 MiB`, static `68.9 KiB`, `seam=0.71`, `flow p95=27.6 / max=36.9 px`): cozy cheek-nuzzle `かしげ` hold into palm + delicate rising translucent **steam-heart** above latte cup + rosy blush & `ぺたん` ears.
+  - `assets/06-sunset-train-home.webp` (`1280×800`, `128f @ 16 fps`, `q=62`, `3.75 MiB`, static `80.4 KiB`, `seam=1.90`, `flow p95=52.1 / max=72.5 px`): fixed mid-air pendulum into **planted floor stance `(755, 795)`** + adorable `かしげ` headphone tilt groove + floating warm-gold/pink **`♪ ♫`** notes drifting from her headphones.
+  - `assets/07-sakura-study-home.webp` (`1280×800`, `128f @ 16 fps`, `q=76`, `3.24 MiB`, static `54.9 KiB`, `seam=0.87`, `flow p95=25.3 / max=44.8 px`): halo-free catching hand alpha cleanup + natural **attentive dangling-leg pause** while catching the petal → **joyful bouncy kicks** on `^_^` breeze release.
+  - `assets/08-cyber-rain-home.webp` (`1024×640`, `112f @ 14 fps`, `q=64`, `3.10 MiB`, static `77.6 KiB`, `seam=1.97`, `1280-eq flow p95=33.4 / max=46.9 px`): cleaner forearm cuff joint (`-9.6°` graceful arc) + silky `1×` storm cloth wave + upward star-wonder gaze & sparkle + `かしげ` rosy smile.
+- Added `--face-audit-only` (`1:1` native zoom facial/kemonomimi/prop audit sheet).
+- Refreshed static frame-1 WebPs, `docs/preview-home.png`, `docs/preview-chat.png`, `docs/preview-webp-frames.png`, `plugin.json` (`0.3.3`), `marketplace/marketplace.json` (`0.3.3`), `site/index.html`, `README.md`, `README.en.md`, `docs/GUIDE.zh-CN.md`, and `docs/GUIDE.md`.
+
 ## [0.3.2] - 2026-12-26
 
 ### Changed

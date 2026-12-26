@@ -170,7 +170,7 @@ python3 scripts/build_release.py --write-sha-file
 
 ### Static power-saving presets for Animated WebP
 
-Because `@media (prefers-reduced-motion: reduce)` does not pause Animated WebP playback inside an `<img>` element, the build extracts frame 1 of each Animated WebP with `webpmux -get frame 1` into a lightweight still WebP (`36.7–87.2 KiB`) and registers a paired `-static` preset with reduced-motion `chat` and `chatColumn` layers.
+Because `@media (prefers-reduced-motion: reduce)` does not pause Animated WebP playback inside an `<img>` element, the build extracts frame 1 of each Animated WebP with `webpmux -get frame 1` into a lightweight still WebP (`36.7–80.4 KiB`) and registers a paired `-static` preset with reduced-motion `chat` and `chatColumn` layers.
 
 ## How to validate and troubleshoot
 

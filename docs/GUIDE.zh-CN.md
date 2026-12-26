@@ -166,7 +166,7 @@ python3 scripts/build_release.py --write-sha-file
 
 ### 为 Animated WebP 提供静态省电预设
 
-因为 `@media (prefers-reduced-motion: reduce)` 无法暂停 `<img>` 里的 Animated WebP 播放，脚本通过 `webpmux -get frame 1` 提取每张动态壁纸的第 1 帧作为轻量静态 WebP（`36.7–87.2 KiB`），并注册成对的 `-static` 预设，同时搭配遵循 `prefers-reduced-motion` 的静态背景/角落 SVG 与边轨。
+因为 `@media (prefers-reduced-motion: reduce)` 无法暂停 `<img>` 里的 Animated WebP 播放，脚本通过 `webpmux -get frame 1` 提取每张动态壁纸的第 1 帧作为轻量静态 WebP（`36.7–80.4 KiB`），并注册成对的 `-static` 预设，同时搭配遵循 `prefers-reduced-motion` 的静态背景/角落 SVG 与边轨。
 
 ## 校验与排错
 
