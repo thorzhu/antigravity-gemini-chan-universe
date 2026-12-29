@@ -9,6 +9,7 @@
   - `assets/*.webp`（含动态与静态省电版）
   - 内嵌于 `assets/*.svg` 中的角色位图画面
   - `docs/preview-*.png`、`docs/social-preview.png`
+  - `site/companion/*.webp`（网页试穿用的 Q 版动作图集及两张静态首帧，制作来源见 [COMPANION.md](docs/COMPANION.md)）
 
 协议全文：<https://creativecommons.org/licenses/by-nc/4.0/>
 
@@ -29,7 +30,7 @@
 ## English summary
 
 - **Code, scripts, theme JSONs, and SVG structure/animation code** are licensed under the **MIT License** (see [LICENSE](LICENSE)).
-- **Character artwork and video-derived visual assets** (`assets/*.png`, `assets/chibi-frames/*.png`, `assets/chibi-frames/*.webp`, `assets/*.webp`, raster art embedded inside `assets/*.svg`, `docs/preview-*.png`, and `docs/social-preview.png`) are licensed under **CC BY-NC 4.0** (<https://creativecommons.org/licenses/by-nc/4.0/>).
+- **Character artwork and video-derived visual assets** (`assets/*.png`, `assets/chibi-frames/*.png`, `assets/chibi-frames/*.webp`, `assets/*.webp`, raster art embedded inside `assets/*.svg`, `docs/preview-*.png`, `docs/social-preview.png`, and the derived `site/companion/*.webp` previews) are licensed under **CC BY-NC 4.0** (<https://creativecommons.org/licenses/by-nc/4.0/>).
   - Attribution: `Gemini-Chan Universe by thorzhu` with a link to `https://github.com/thorzhu/antigravity-gemini-chan-universe`.
   - Non-commercial use only unless otherwise permitted by the author.
 - **Origin:** Character illustrations and animated video assets were created by the project author or generated with AI tools.

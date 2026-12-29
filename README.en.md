@@ -11,6 +11,8 @@ An open-source animated UI theme plugin for Google Antigravity (**32 / 32 Full-C
 
 > Tested with: Antigravity desktop app `2.42.0` / `agy` CLI `1.5.30` · 🌐 [Try all 32 presets live](https://thorzhu.github.io/antigravity-gemini-chan-universe/) · 📖 [Authoring Guide (EN)](docs/GUIDE.md) / [中文](docs/GUIDE.zh-CN.md)
 
+**Playground · [Star chase](https://thorzhu.github.io/antigravity-gemini-chan-universe/#orbit)**: type, try a sample turn, stop it or ask again. This is a local web demo; no prompt is sent to a model and no client hook is installed. See [offline preview, event API and tests](docs/COMPANION.md).
+
 ## Live previews
 
 All 17 ghost-free looping Animated WebP wallpapers play directly on GitHub:

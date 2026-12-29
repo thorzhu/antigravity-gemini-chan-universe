@@ -11,6 +11,8 @@ Google Antigravity 的开源自定义动态主题插件（**`32 / 32` 满额典�
 
 > 已测试版本：Antigravity 桌面端 `2.42.0` / `agy` CLI `1.5.30` · 🌐 [在线试穿全部 32 套主题](https://thorzhu.github.io/antigravity-gemini-chan-universe/) · 📖 [中文制作指南](docs/GUIDE.zh-CN.md)
 
+**网页试穿 · [追星桌宠](https://thorzhu.github.io/antigravity-gemini-chan-universe/#orbit)**：输入文字、模拟提问，试试中途停止或连续提问。页面只播放本地示例，不向模型发送内容。它不会为客户端安装监听器。见[离线预览、事件接口与测试](docs/COMPANION.md)。
+
 ## 效果预览
 
 以下 17 张无重影闭环动态壁纸可在 GitHub 页面直接播放：

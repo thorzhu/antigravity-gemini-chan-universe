@@ -17,6 +17,12 @@ jobs:
       - name: Validate plugin schema, SVGs, WebPs, and WCAG AA contrast
         run: python3 scripts/validate_plugin.py
 
+      - name: Check the static playground and companion state machine
+        run: |
+          python3 scripts/build_playground.py --out-dir "$RUNNER_TEMP/preview"
+          node --test tests/companion.test.cjs
+          bash -n scripts/build_companion_art.sh
+
       - name: Compile-check Python scripts
         run: python3 -m py_compile scripts/*.py
 

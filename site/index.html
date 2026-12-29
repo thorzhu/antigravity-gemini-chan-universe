@@ -48,7 +48,8 @@
       background: var(--bg);
       color: var(--fg);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      transition: background 0.25s ease, color 0.25s ease;
+      /* Keep ink and surfaces in step: interpolating between light and
+         dark palettes passes through unreadable gray-on-gray states. */
     }
     a { color: var(--link); text-decoration: none; }
     a:hover { text-decoration: underline; }
@@ -109,7 +110,7 @@
       padding: 7px 12px;
       font-size: 13px;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+      transition: border-color 0.15s, transform 0.1s;
     }
     .btn:hover { border-color: var(--link); }
     .btn:active { transform: translateY(1px); }
@@ -526,6 +527,83 @@
       .chat-column-wrap { padding: 6px 26px; }
       .snippet-box { flex-direction: column; }
     }
+
+    /* Keep the selected scene above the fold, including on a phone. */
+    [hidden] { display: none !important; }
+    .theme-choice, .orbit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    select, #orbit-input {
+      color: var(--fg);
+      font: inherit;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      min-width: 0;
+    }
+    #theme-choice { flex: 1; font-size: 14px; }
+    #preset-grid { margin-top: 14px; }
+    .toolbar .seg { flex-wrap: wrap; }
+    .toolbar .seg button { padding-inline: 11px; }
+    :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+    .sim-stage, .chat-column-wrap, .controls-panel, .stage-chat { min-width: 0; }
+    img:not([src]) { visibility: hidden; }
+
+    .orbit-stage {
+      width: min(100%, 760px);
+      margin-inline: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 24px;
+      background: radial-gradient(ellipse 70% 35% at 50% 70%, color-mix(in srgb, var(--primary) 10%, transparent), transparent);
+    }
+    #orbit-scenario { font-size: 13px; }
+    .orbit-meta { display: flex; gap: 10px; align-items: center; }
+    #orbit-status { font-size: 13px; color: var(--fg); }
+    .orbit-conversation { display: flex; flex-direction: column; gap: 16px; }
+    #orbit-question { overflow-wrap: anywhere; }
+    .orbit-reply { display: flex; align-items: flex-start; gap: 10px; }
+    .orbit-reply img { border-radius: 8px; }
+    #orbit-answer { min-height: 3.2em; margin: 0; }
+    #orbit-canvas {
+      display: block;
+      width: 100%;
+      height: clamp(164px, 25vw, 237px);
+      pointer-events: none;
+      contain: strict;
+    }
+    .orbit-composer { margin-top: auto; }
+    #orbit-form { padding: 12px 14px; text-align: left; }
+    #orbit-input { width: 100%; padding: 6px 3px; font-size: 16px; border: 0; background: transparent; }
+    #orbit-input::placeholder { color: var(--fg); opacity: .8; }
+    #orbit-input:focus-visible { outline: none; }
+    #orbit-form:focus-within { border-color: var(--link); box-shadow: 0 0 0 2px color-mix(in srgb, var(--link) 27%, transparent); }
+    #stage-orbit[data-phase="answering"] #orbit-status::before, #stage-orbit[data-phase="waiting"] #orbit-status::before { content: "✦ "; color: var(--link); }
+    #orbit-form .orbit-row { margin-top: 10px; font-size: 12px; }
+    #orbit-form .btn { font-size: 13px; font-family: inherit; }
+    #orbit-form .btn:disabled { cursor: default; }
+    .orbit-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+    @media (max-width: 620px) {
+      .shell { padding: 12px 10px 20px; }
+      .orbit-stage { padding: 14px 11px; }
+      #theme-choice { flex-basis: 60%; width: 60%; }
+      #orbit-form .btn, .toolbar .seg button { padding-inline: 8px; }
+      .orbit-actions { gap: 5px; }
+      .app-body, .sim-stage { min-height: 0; }
+      .stage-home { min-height: 406px; }
+      #orbit-canvas { height: clamp(122px, 40vw, 212px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn, .preset-btn { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -546,11 +624,16 @@
     </header>
 
     <section class="controls-panel">
-      <div class="preset-grid" id="preset-grid"></div>
+      <div class="theme-choice">
+        <select id="theme-choice" aria-label="主题"></select>
+        <button class="btn" type="button" id="show-grid" aria-expanded="false" aria-controls="preset-grid">全部主题</button>
+      </div>
+      <div class="preset-grid" id="preset-grid" hidden></div>
       <div class="toolbar">
-        <div class="seg" role="tablist" aria-label="View mode">
+        <div class="seg" role="group" aria-label="View mode">
           <button id="view-home" class="active" type="button">首页 Home</button>
           <button id="view-chat" type="button">聊天区 Chat</button>
+          <button id="view-orbit" type="button">追星桌宠</button>
         </div>
         <div class="badges" id="contrast-badges"></div>
       </div>
@@ -574,7 +657,7 @@
         <main class="sim-stage">
           <div class="stage-home" id="stage-home">
             <div class="home-glow-layer"></div>
-            <img class="home-wp" id="home-wp" alt="Home wallpaper preview" />
+            <img class="home-wp" id="home-wp" fetchpriority="high" alt="Home wallpaper preview" />
             <div class="home-content">
               <h2 class="home-greeting" id="home-greeting">今天想构建什么？</h2>
               <div class="composer">
@@ -616,6 +699,40 @@
               </div>
             </div>
           </div>
+          <section class="orbit-stage hidden" id="stage-orbit" aria-live="off">
+            <div class="orbit-row">
+              <div class="orbit-meta">
+                <strong>Gemini</strong>
+                <span class="pill" id="orbit-status" role="status"></span>
+              </div>
+              <select id="orbit-scenario" disabled>
+                <option value="normal" data-label="normal"></option>
+                <option value="short" data-label="short"></option>
+                <option value="failure" data-label="failure"></option>
+              </select>
+            </div>
+            <div class="orbit-conversation">
+              <div class="msg user" id="orbit-question"></div>
+              <div class="orbit-reply">
+                <img src="./assets/logo.svg" width="28" height="28" alt="" loading="lazy">
+                <p class="msg" id="orbit-answer"></p>
+              </div>
+            </div>
+            <div class="orbit-composer">
+              <canvas id="orbit-canvas" aria-hidden="true"></canvas>
+              <form id="orbit-form" class="composer" autocomplete="off">
+                <input id="orbit-input" maxlength="110" aria-label="模拟问题" spellcheck="false" disabled>
+                <div class="orbit-row">
+                  <span id="orbit-note"></span>
+                  <div class="orbit-actions">
+                    <button type="button" class="btn" id="orbit-cancel" data-label="cancel" hidden></button>
+                    <button type="button" class="btn" id="orbit-finish" data-label="finish" hidden></button>
+                    <button type="submit" id="orbit-send" class="btn primary" disabled></button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </section>
         </main>
       </div>
       <div class="status-err hidden" id="load-error"></div>
@@ -646,6 +763,7 @@
     </section>
   </div>
 
+  <script type="application/json" id="theme-data">null</script>
   <script>
     const PRESET_IDS = [
       { id: "01-gemini-hologram-dark", kind: "webp" },
@@ -693,6 +811,8 @@
         dl: "下载纯净 ZIP",
         viewHome: "首页 Home",
         viewChat: "聊天区 Chat",
+        viewOrbit: "追星桌宠", loading: "载入中…", loadFailed: "桌宠载入失败，请重新打开",
+        choose: "选择主题", all: "全部主题", collapse: "收起主题",
         greeting: "今天想构建什么？",
         ph: "输入任务或粘贴代码，Gemini 娘随时待命…",
         send: "发送",
@@ -717,6 +837,8 @@
         dl: "Runtime ZIP",
         viewHome: "Home",
         viewChat: "Chat",
+        viewOrbit: "Star chase", loading: "Loading…", loadFailed: "Reopen to retry loading the companion",
+        choose: "Choose a theme", all: "Browse all", collapse: "Collapse",
         greeting: "What would you like to build today?",
         ph: "Ask anything or paste code — Gemini-Chan is ready…",
         send: "Send",
@@ -738,7 +860,7 @@
 
     const state = {
       lang: "zh",
-      view: "home",
+      view: location.hash === "#orbit" ? "orbit" : "home",
       installTab: "ai",
       activeId: "04-gemini-overclock-dark",
       themes: {}
@@ -791,23 +913,8 @@
       root.setProperty("--syn-op", syn.operator);
 
       document.getElementById("win-title").textContent = `Antigravity — ${theme.label}`;
-      document.getElementById("home-wp").src = `./${theme.wallpapers.home.src}`;
-      const chatWp = theme.wallpapers.chat;
-      const chatEl = document.getElementById("chat-wp");
-      if (chatWp && chatWp.src) {
-        chatEl.classList.remove("hidden");
-        chatEl.src = `./${chatWp.src}`;
-        chatEl.style.opacity = String(chatWp.opacity ?? 1);
-      } else {
-        chatEl.classList.add("hidden");
-        chatEl.removeAttribute("src");
-        chatEl.style.opacity = "";
-      }
-      document.getElementById("chat-col-wp").src = `./${theme.wallpapers.chatColumn.src}`;
-      document.getElementById("sb-surface-info").textContent =
-        state.view === "home"
-          ? theme.wallpapers.home.src
-          : (chatWp ? chatWp.src : theme.wallpapers.chatColumn.src);
+      byId("theme-choice").value = id;
+      syncStage();
 
       const swatchGrid = document.getElementById("swatch-grid");
       swatchGrid.innerHTML = "";
@@ -836,20 +943,29 @@
     function renderPresetGrid() {
       const t = I18N[state.lang];
       const grid = document.getElementById("preset-grid");
-      grid.innerHTML = "";
+      const choice = byId("theme-choice");
+      choice.replaceChildren();
+      grid.replaceChildren();
       PRESET_IDS.forEach(({ id, kind }) => {
         const theme = state.themes[id];
         if (!theme) return;
+        choice.add(new Option(theme.label + " · " + t.kindLabel[kind], id));
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "preset-btn" + (id === state.activeId ? " active" : "");
         btn.dataset.id = id;
-        btn.innerHTML =
-          `<span class="preset-name">${theme.label}</span>` +
-          `<span class="preset-meta">` +
-          `<span class="pill">${t.modeLabel[theme.mode] || theme.mode}</span>` +
-          `<span class="pill">${t.kindLabel[kind]}</span>` +
-          `</span>`;
+        const name = document.createElement("span");
+        name.className = "preset-name";
+        name.textContent = theme.label;
+        const meta = document.createElement("span");
+        meta.className = "preset-meta";
+        for (const value of [t.modeLabel[theme.mode] || theme.mode, t.kindLabel[kind]]) {
+          const pill = document.createElement("span");
+          pill.className = "pill";
+          pill.textContent = value;
+          meta.append(pill);
+        }
+        btn.append(name, meta);
         btn.addEventListener("click", () => applyTheme(id));
         grid.appendChild(btn);
       });
@@ -876,6 +992,9 @@
       document.getElementById("ui-dl").textContent = t.dl;
       document.getElementById("view-home").textContent = t.viewHome;
       document.getElementById("view-chat").textContent = t.viewChat;
+      byId("view-orbit").textContent = t.viewOrbit;
+      byId("theme-choice").setAttribute("aria-label", t.choose);
+      byId("show-grid").textContent = byId("preset-grid").hidden ? t.all : t.collapse;
       document.getElementById("home-greeting").textContent = t.greeting;
       document.getElementById("composer-ph").textContent = t.ph;
       document.getElementById("composer-send").textContent = t.send;
@@ -890,21 +1009,130 @@
       applyTheme(state.activeId);
     }
 
+    const mediaQuery = matchMedia("(prefers-reduced-motion: reduce)");
+    const stage = document.querySelector(".sim-stage");
+    let onscreen, loadTimer = 0, mediaKey = "", surface = "";
+    const byId = id => document.getElementById(id);
+
+    function assignImage(image, src) {
+      if (!src) image.removeAttribute("src");
+      else if (image.getAttribute("src") !== "./" + src) image.src = "./" + src;
+    }
+
+    // display:none alone doesn't stop animated image downloads or decoding.
+    // When users browse quickly, only the last choice gets a full movie.
+    function syncMedia() {
+      const theme = state.themes[state.activeId];
+      // Before the first observer notification only request a small poster.
+      // Do not force synchronous layout or wait for a movie to show the UI.
+      const visible = onscreen !== false && !document.hidden;
+      const key = [state.activeId, state.view, onscreen, visible, mediaQuery.matches].join(":");
+      if (!theme || mediaKey === key) return;
+      mediaKey = key;
+      clearTimeout(loadTimer);
+      const home = byId("home-wp"), chat = byId("chat-wp"), column = byId("chat-col-wp");
+      const isHome = visible && state.view === "home";
+      const isChat = visible && state.view === "chat";
+      const walls = theme.wallpapers;
+      const fixed = theme.id.endsWith("-static");
+      const twin = fixed ? theme : state.themes[theme.id + "-static"];
+      // 01/02 have no static partner: use frame 1 extracted at build time.
+      const poster = twin?.wallpapers.home.src || walls.home.src.replace("assets/", "companion/").replace("-home.webp", ".webp");
+      const defer = !fixed && !mediaQuery.matches && visible && surface === state.view;
+      surface = visible && onscreen ? state.view : "";
+      const live = onscreen && !mediaQuery.matches && !defer;
+      assignImage(home, isHome ? (live ? walls.home.src : poster) : null);
+      assignImage(chat, isChat && walls.chat ? (live || fixed ? walls.chat.src : poster) : null);
+      assignImage(column, isChat ? (live ? walls : twin?.wallpapers)?.chatColumn.src : null);
+      chat.style.opacity = String(walls.chat?.opacity ?? 1);
+      if (!defer || !(isChat || isHome)) return;
+      loadTimer = setTimeout(() => {
+        if (isHome) assignImage(home, walls.home.src);
+        if (isChat) {
+          assignImage(chat, walls.chat?.src);
+          assignImage(column, walls.chatColumn.src);
+        }
+      }, 140);
+    }
+
+    let bundle, companion;
+    function loadCompanion() {
+      // Start fetching in parallel, but execute classic scripts in order.
+      if (!bundle) bundle = Promise.all(["turns", "motion", "paint", "player", "demo"].map(name =>
+        new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.async = false;
+          s.onload = resolve;
+          s.onerror = reject;
+          s.src = "./companion/" + name + ".js";
+          document.head.append(s);
+        })
+      ));
+      return bundle;
+    }
+
+    async function syncCompanion() {
+      const panel = byId("stage-orbit");
+      if (state.view !== "orbit") {
+        companion?.destroy();
+        companion = null;
+        panel.querySelectorAll("input, select").forEach(el => el.disabled = true);
+        return;
+      }
+      if (!state.themes[state.activeId]) return;
+      if (!companion) {
+        byId("orbit-status").textContent = I18N[state.lang].loading;
+        try { await loadCompanion(); }
+        catch {
+          bundle = null;
+          byId("orbit-status").textContent = I18N[state.lang].loadFailed;
+          return;
+        }
+      }
+      if (state.view !== "orbit") return;
+      const options = {
+        lang: state.lang,
+        light: state.themes[state.activeId].mode === "light",
+        still: state.activeId.endsWith("-static")
+      };
+      if (companion) companion.configure(options);
+      else companion = GeminiDemo.mount(panel, options);
+      byId("orbit-input").disabled = false;
+    }
+
+    function syncStage() {
+      const view = state.view;
+      for (const id of ["home", "chat", "orbit"]) {
+        byId("stage-" + id).classList.toggle("hidden", id !== view);
+        byId("view-" + id).classList.toggle("active", id === view);
+        byId("view-" + id).setAttribute("aria-pressed", String(id === view));
+      }
+      const walls = state.themes[state.activeId]?.wallpapers;
+      if (walls) byId("sb-surface-info").textContent = view === "orbit" ? I18N[state.lang].viewOrbit :
+        view === "home" ? walls.home.src : (walls.chat?.src || walls.chatColumn.src);
+      syncMedia();
+      syncCompanion();
+    }
+    new IntersectionObserver(([entry]) => {
+      onscreen = entry.isIntersecting;
+      syncMedia();
+    }).observe(stage);
+    document.addEventListener("visibilitychange", syncMedia);
+    mediaQuery.addEventListener("change", syncMedia);
+
     function setView(view) {
       state.view = view;
-      document.getElementById("stage-home").classList.toggle("hidden", view !== "home");
-      document.getElementById("stage-chat").classList.toggle("hidden", view !== "chat");
-      document.getElementById("view-home").classList.toggle("active", view === "home");
-      document.getElementById("view-chat").classList.toggle("active", view === "chat");
-      const theme = state.themes[state.activeId];
-      if (theme) {
-        const chatWp = theme.wallpapers.chat;
-        document.getElementById("sb-surface-info").textContent =
-          view === "home"
-            ? theme.wallpapers.home.src
-            : (chatWp ? chatWp.src : theme.wallpapers.chatColumn.src);
-      }
+      syncStage();
     }
+
+    byId("theme-choice").addEventListener("change", e => applyTheme(e.target.value));
+    byId("show-grid").addEventListener("click", () => {
+      const grid = byId("preset-grid");
+      grid.hidden = !grid.hidden;
+      byId("show-grid").setAttribute("aria-expanded", String(!grid.hidden));
+      byId("show-grid").textContent = grid.hidden ? I18N[state.lang].all : I18N[state.lang].collapse;
+    });
+    byId("view-orbit").addEventListener("click", () => setView("orbit"));
 
     document.getElementById("lang-toggle").addEventListener("click", () => {
       state.lang = state.lang === "zh" ? "en" : "zh";
@@ -941,14 +1169,15 @@
 
     async function boot() {
       try {
-        const entries = await Promise.all(
-          PRESET_IDS.map(async ({ id }) => {
+        // Built Pages (and local --out-dir previews) require no JSON round trips.
+        // Also support the original hand-staged layout with a themes/ directory.
+        state.themes = JSON.parse(byId("theme-data").textContent) || Object.fromEntries(
+          await Promise.all(PRESET_IDS.map(async ({ id }) => {
             const res = await fetch(`./themes/${id}.json`);
             if (!res.ok) throw new Error(`HTTP ${res.status} for themes/${id}.json`);
             return [id, await res.json()];
-          })
+          }))
         );
-        state.themes = Object.fromEntries(entries);
         applyLang();
       } catch (err) {
         const errBox = document.getElementById("load-error");
