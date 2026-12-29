@@ -35,7 +35,7 @@ Antigravity 将壁纸渲染在被动的 `<img>` 元素中，设计效果前请�
 | 锐利 3D 矢量线与边轨 | 原生矢量 | 光栅化 |
 | `prefers-reduced-motion` 控制 | 原生 CSS 媒体查询 | 不受 WebP 内 CSS 控制 |
 
-本仓库全部 17 套动态预设首页均已统一为 **`1280×800`（16:10）、`20–30 fps`** Animated WebP（达单插件上限 **`32 / 32` 预设 = `17` 动态 + `15` 静态**）：`01`/`02` 为 `6.0s @ 30 fps` 可灵 4.5 Preview + RIFE 4.6 精修动态镜头；`03a` 为单向无缝 `5.17s @ 24 fps` 晴空露台 DIS 闭环；`04` 已统一升至 `1280×800 @ 24 fps`（`6.0s`）宇宙舞台 Animated WebP；`03b` 与 `05–16`（`05–08` 突破构图、`09–12` 卧室特辑与 `13–16` 浴室特辑）使用 `20–24 fps` 高锐度双向轮廓光 + 连续光流动态壁纸；`03a`–`16` 各配了单帧 `-static` 静态省电预设。全部 17 套动态预设（`01`–`16`）的 `chat` 均复用满屏低透明度 WebP（`0.22–0.30`），`chatColumn` 挂载 **150 帧 `30 fps` 透明坐姿打字桌宠**（`assets/chibi-frames/pet.webp` + `pet-still.webp` 静态降级）与飘雪/樱花/咖啡馆/全息微粒 SVG（`*-column-pet.svg`），`-static` 预设使用轻量角落/低透明度静态背景与不变形双轨边轨（`*-column.svg`）。
+本仓库全部 17 套动态预设首页均已统一为 **`1280×800`（16:10）、`20–30 fps`** Animated WebP（达单插件上限 **`32 / 32` 预设 = `17` 动态 + `15` 静态**）：`01`/`02` 为 `6.0s @ 30 fps` 可灵 4.5 Preview + RIFE 4.6 精修动态镜头；`03a` 为单向无缝 `5.17s @ 24 fps` 晴空露台 DIS 闭环；`04` 已统一升至 `1280×800 @ 24 fps`（`6.0s`）宇宙舞台 Animated WebP；`03b` 与 `05–16`（`05–08` 突破构图、`09–12` 卧室特辑与 `13–16` 浴室特辑）使用 `20–24 fps` 高锐度双向轮廓光 + 连续光流动态壁纸；`03a`–`16` 各配了单帧 `-static` 静态省电预设。全部 17 套动态预设（`01`–`16`）的 `chat` 均复用满屏低透明度 WebP（`0.22–0.30`），`chatColumn` 挂载**原生 60fps 矢量 + `1024×512` `poses.webp`「追星桌宠」**（由 `site/companion/motion.js` 采样生成的 `10.5s` 闭环：待机眨眼 → 打字 → 抛星 → 双段 IK 无接缝双腿 3D 椭圆跑圈 → 欢呼起跳接星 → 微笑落座，`prefers-reduced-motion` 自动静止为坐姿首帧）与飘雪/樱花/咖啡馆/全息微粒 SVG（`*-column-pet.svg`，`430.9–431.5 KiB`），`-static` 预设使用轻量角落/低透明度静态背景与不变形双轨边轨（`*-column.svg`）。
 
 ## 纯 SVG 特效的安全写法
 
@@ -85,7 +85,7 @@ Antigravity 将 `wallpapers.chatColumn` 贴合阅读列两侧（比正文左右�
 
 在 `900×500` 宽窗口下每侧轨道缩至约 `24px`，在 `450×800` 窄窗口下约为 `38.4px`，均停留在最外侧边距内不干扰正文。
 
-此外，17 套动态预设的 `chatColumn` 均使用**输入框上方 150 帧 `30 fps` 透明坐姿打字桌宠伴侣模式**（见 `scripts/build_column_pets.py`）：根节点同样不写 `viewBox`，通过嵌套 `<svg x="4%" y="0" width="92%" height="100%" viewBox="0 0 780 260" preserveAspectRatio="xMidYMax meet">` 将桌宠与地面微光精确贴合在默认单行输入框上沿，同时在外侧叠加中央低对比度、遵循 `prefers-reduced-motion`（自动切回 `pet-still.webp`）的飘雪、樱花或散景微粒层。
+此外，17 套动态预设的 `chatColumn` 均使用**输入框上方原生 60fps「追星桌宠」伴侣模式**（见 `scripts/build_column_pets.py`）：根节点同样不写 `viewBox`，通过嵌套 `<svg x="4%" y="0" width="92%" height="100%" viewBox="0 0 780 260" preserveAspectRatio="xMidYMax meet">` 将角色、3D 椭圆星轨、投影、双段 IK 双腿与矢量四角星精确贴合在默认单行输入框上沿，同时在外侧叠加中央低对比度、遵循 `prefers-reduced-motion`（自动静止回坐姿首帧）的飘雪、樱花或散景微粒层。
 
 ## 将视频转为 `<= 4 MiB` Animated WebP
 

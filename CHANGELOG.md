@@ -5,11 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.10.0] - 2026-12-29
+
+### Added
+- **Native 60fps Star Chase `chatColumn` Companion Across All 17 Dynamic Themes (`01`–`16`)** — Ported PR #6's `site/companion/motion.js` + `paint.js` + `poses.webp` directly into all 17 native Antigravity `assets/*-column-pet.svg` composer companions (`430.9–431.5 KiB`, `<= 512 KiB`, smaller than the previous `476.3–476.8 KiB` typing pet while upgrading raster sharpness **2.67×** from `96×96` to the crisp `1024×512` 8-cell `poses.webp` atlas):
+  - **Seamless `10.5s` choreography** sampled directly from `site/companion/motion.js` at `30 Hz` and RDP-simplified into compositor-only CSS `@keyframes` (`transform`, `opacity`, `animation-timing-function`): idle at laptop → `155ms` closed-eyelid blink (`cp-eyelids`) → typing nod + mini-spark → star toss (`pose 7`, `cp-throw`) → full 3D perspective oval chase with articulated 2-segment seamless IK legs (circular ink+fill joints, sock bands, gold clasps, unmirrored heterochromia `cp-head`, evenodd `cp-shoulders`, `cp-sleeve`, `cp-hand`, `cp-front` pivots, `steps(1,end)` `cos==0` flip cuts) → steered return → victory cheer jump (`pose 6`) → beaming smile (`pose 1`) → calm rest.
+  - Infinite-resolution SVG vectors for the 3D orbit ring, contact shadow, radial halo, 4-point Gemini star, and 2 trailing mini-stars (light/dark palettes matching `paint.js`), preserving each theme's ambient particle layer and `@media (prefers-reduced-motion: reduce)` resting pose fallback.
+  - Visually verified 1:1 in headless Chrome (`<img src="data:image/svg+xml;base64,...">` vs Canvas `paint.js`, `(0,0) px` registration, Dark `MAE 0.28–0.49` / Light `MAE 0.26–0.47`, `blink t=0.73s` `cp-eyelids` confirmed clean, `reduced-motion` uncropped). All 17 `*-home.webp` and 15 `*-home-static.webp` files remain completely untouched.
+  - Refreshed `docs/preview-chat.png` (`1900×1522`, 4×5 grid showcasing staggered Star Chase poses across all 17 dynamic Chat cards), and synced `plugin.json`, `marketplace/marketplace.json`, `site/index.html`, `README.md`, `README.en.md`, `docs/GUIDE.md`, and `docs/GUIDE.zh-CN.md`.
 
 ### Changed
-- **Playground only**: stage the theme catalog with the page, show a compact picker, and load only visible wallpapers. Rapid switches use static posters; reduced motion never requests animated WebPs.
-- **Star chase / 追星桌宠**: opt-in, local-only composer demo with interruptible movement, typing, streaming, stop, retry and quiet states. No changes to the 32 native themes, their installers or host configuration.
+- **Playground (PR #6 by @TenshinZ)**: stage the theme catalog with the page, show a compact picker, and load only visible wallpapers. Rapid switches use static posters; reduced motion never requests animated WebPs.
+- **Web Star chase / 追星桌宠 (PR #6 by @TenshinZ)**: opt-in, local-only interactive composer demo with interruptible movement, typing, streaming, stop, retry and quiet states.
 
 ## [0.9.0] - 2026-12-27
 

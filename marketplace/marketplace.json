@@ -5,9 +5,9 @@
     {
       "name": "antigravity-gemini-chan-universe",
       "displayName": "Gemini娘 · 全套星穹宇宙 (Gemini-Chan Universe)",
-      "version": "0.9.0",
-      "description": "Gemini娘全套星穹宇宙电影级动态主题插件（32/32 满额典藏版）：内置 17 套统一 1280×800、20–30 fps 电影级 Animated WebP 动态首页（含 01/02 30 fps 精修镜头与 03a/03b/04/05–16 高锐度双向轮廓光与连续光流壁纸，聊天区配备低透明度背景与 150 帧 30 fps 透明坐姿输入桌宠，支持系统减少动画自动切静态首帧）及 15 套静态省电变体（共 32 套预设，全量通过 WCAG AA 高对比度护眼校验）。",
-      "logo": "https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/v0.9.0/assets/logo.svg",
+      "version": "0.10.0",
+      "description": "Gemini娘全套星穹宇宙电影级动态主题插件（32/32 满额典藏版）：内置 17 套统一 1280×800、20–30 fps 电影级 Animated WebP 动态首页与 15 套静态省电变体（共 32 套预设，全量通过 WCAG AA 高对比度护眼校验）；全部 17 套动态预设聊天区搭载原生 60fps 矢量+1024×512 高清图集「追星桌宠」（10.5s 待机眨眼→打字→抛星→3D 椭圆跑圈→欢呼接星→微笑落座闭环，支持系统减少动画自动切静态坐姿首帧）。",
+      "logo": "https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/v0.10.0/assets/logo.svg",
       "author": {
         "name": "thorzhu",
         "url": "https://github.com/thorzhu"
@@ -19,13 +19,13 @@
       },
       "suggestedPrompts": [
         "预览或微调「欧式玫瑰泡泡浴」「秘境月夜露天温泉」「高空赛博霓虹浴池」或「蒸汽雾镜浴后画心」浴室系列配色",
-        "调整聊天区 150 帧 30fps 坐姿打字输入桌宠与飘落雪花/樱花/咖啡馆光点/全息微粒效果",
+        "调整聊天区 60fps「追星桌宠」（10.5s 跑圈追星闭环）与飘落雪花/樱花/咖啡馆光点/全息微粒效果",
         "查看当前插件提供的全部 32/32 套 Gemini 娘满额主题预设（含 15 套静态省电变体）"
       ],
       "source": {
         "type": "archive",
-        "url": "https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/download/v0.9.0/antigravity-gemini-chan-universe-v0.9.0.zip",
-        "sha256": "dc94a0158d36a5cf6b6837d678e02e41e5e7250a188e746051ff2ffa327cba67"
+        "url": "https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/download/v0.10.0/antigravity-gemini-chan-universe-v0.10.0.zip",
+        "sha256": "e324e4d002fd25d099f8f77644e3dffc842402732b8811e68e83146b0ac9f7da"
       }
     }
   ]
