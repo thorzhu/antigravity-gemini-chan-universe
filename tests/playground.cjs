@@ -45,8 +45,8 @@ async function check(browser, width, quiet) {
   });
   await page.goto("https://preview.invalid/");
   await page.waitForSelector("#home-wp[src]");
-  assert.equal(await page.locator("#theme-choice option").count(), 32);
-  assert.equal(await page.locator(".preset-btn").count(), 32);
+  assert.equal(await page.locator("#theme-choice option").count(), 19);
+  assert.equal(await page.locator(".preset-btn").count(), 19);
   assert(!assets.some(a => a.name.endsWith(".json") || a.name.includes("column") || a.name.includes("poses")));
   await click("show-grid");
   await page.locator(".preset-btn").first().click();
@@ -161,13 +161,15 @@ async function check(browser, width, quiet) {
       below: box("#orbit-form").top - box("#orbit-canvas").bottom };
   });
   assert(rect.overflow <= 0 && rect.above >= 0 && rect.below >= 0, JSON.stringify(rect));
-  await page.selectOption("#theme-choice", quiet ? ids[0] : ids.find(id => id.endsWith("-static")));
-  await click("orbit-send");
-  await phase("answering");
-  const snapshot = () => page.locator("#orbit-canvas").evaluate(c => c.toDataURL());
-  const first = await snapshot();
-  await page.waitForTimeout(360);
-  assert.equal(first === await snapshot(), true, "Quiet animation moved");
+  if (quiet) {
+    await page.selectOption("#theme-choice", ids[0]);
+    await click("orbit-send");
+    await phase("answering");
+    const snapshot = () => page.locator("#orbit-canvas").evaluate(c => c.toDataURL());
+    const first = await snapshot();
+    await page.waitForTimeout(360);
+    assert.equal(first === await snapshot(), true, "Quiet animation moved");
+  }
   await click("view-chat");
   await click("view-orbit");
   await phase("idle");
@@ -185,7 +187,7 @@ async function check(browser, width, quiet) {
     assert(!assets.some(a => a.name.endsWith("-home.webp") || a.name.endsWith("-column-pet.svg")));
   }
   assert.deepEqual(errors, []);
-  console.log(width, "px | 32 selections, IME, replace, ESC, instant, error, retry, finish, quiet, return: PASS");
+  console.log(width, "px | 19 selections, IME, replace, ESC, instant, error, retry, finish, quiet, return: PASS");
   await page.close();
 }
 

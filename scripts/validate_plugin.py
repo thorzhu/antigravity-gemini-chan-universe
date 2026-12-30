@@ -158,6 +158,7 @@ def validate_themes(manifest: dict) -> set[str]:
     assert theme_files, "No theme JSON files found in themes/"
     assert len(theme_files) <= 32, f"Plugin has {len(theme_files)} themes (max 32)"
     seen_ids: set[str] = set()
+    label_modes: dict[str, set[str]] = {}
     for path in theme_files:
         raw = path.read_bytes()
         assert len(raw) <= MAX_THEME_JSON_BYTES, f"{path.name} exceeds 64 KiB"
@@ -167,6 +168,13 @@ def validate_themes(manifest: dict) -> set[str]:
         tid = data.get("id") or path.stem
         assert tid not in seen_ids, f"Duplicate theme id: {tid}"
         seen_ids.add(tid)
+
+        mode = str(data.get("mode", "")).lower()
+        assert mode in {"light", "dark"}, f"{path.name} invalid mode: {mode}"
+        label = data["label"]
+        modes = label_modes.setdefault(label, set())
+        assert mode not in modes, f"Duplicate (label, mode) pair: ({label}, {mode})"
+        modes.add(mode)
 
         s = data["seeds"]
         for bg_key in ("background", "sidebar", "card"):
@@ -188,6 +196,9 @@ def validate_themes(manifest: dict) -> set[str]:
             resolve_contained(entry["src"])
             referenced.add(entry["src"])
         print(f"OK theme {path.name}: {data['label']} [{data['mode']}] ({', '.join(wallpapers.keys())})")
+    for label, modes in label_modes.items():
+        if modes == {"light", "dark"}:
+            print(f"OK auto-pair '{label}': light + dark")
     return referenced
 
 

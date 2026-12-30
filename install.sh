@@ -159,6 +159,6 @@ else
 fi
 echo "接下来只需 3 步："
 echo "  1. 打开 Antigravity 左侧 Customizations / Plugins（插件）-> Gemini娘 · 全套星穹宇宙。"
-echo "  2. 打开 Themes，在 32 套预设（17 套动态 + 15 套静态省电）中任选一套点击 Apply（应用）。"
+echo "  2. 打开 Themes，在 19 套纯动态预设中任选一套点击 Apply（应用）。选择「Gemini娘 · 玻璃海景花房」并在 Settings > Appearance > Color mode 设为 System，可随系统浅色/深色自动切换晴海与星夜花房。"
 echo "  3. 打开 New chat 预览动态首页；随时可在 Settings > Appearance > Preset 切换或切回 Default。"
 echo "提示：如果刚装完列表里还没出现，刷新或重启一次 Antigravity 即可。"

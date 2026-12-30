@@ -122,7 +122,7 @@ try {
     }
     Write-Host "Next steps in Antigravity:"
     Write-Host "  1. Open Customizations / Plugins -> Gemini-Chan Universe -> Themes."
-    Write-Host "  2. Click Apply on any of the 32 presets (17 animated + 15 static)."
+    Write-Host "  2. Click Apply on any of the 19 dynamic presets. Pick Coastal Glass Conservatory with Color mode = System for automatic Light/Dark switching."
     Write-Host "  3. Open New chat to preview the Home wallpaper. Switch or revert to Default under Settings > Appearance > Preset."
     Write-Host "Tip: Refresh or restart Antigravity if the plugin does not appear immediately."
 } finally {

@@ -6,7 +6,7 @@
 
 - [ ] `python3 scripts/validate_plugin.py` 通过
 - [ ] `agy plugin validate --strict .` 通过
-- [ ] 动画 SVG 均包含 `@media (prefers-reduced-motion: reduce)` 降级（SMIL `<animateMotion>` 已包裹 `.smil-live`）；新增动态 WebP 同步提供静态省电版
+- [ ] 动画 SVG 均包含 `@media (prefers-reduced-motion: reduce)` 降级（SMIL `<animateMotion>` 已包裹 `.smil-live`）
 - [ ] `chat` / `chatColumn` 中央阅读区无遮挡，未引入 `feGaussianBlur`
 - [ ] 单个 SVG `<= 512 KiB`，单个 WebP/PNG `<= 4 MiB`，主题 JSON `<= 64 KiB`
 - [ ] 已同步更新 `CHANGELOG.md`（如有用户可见变化）

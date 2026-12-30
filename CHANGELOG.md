@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.0] - 2026-12-30
+
+### Added
+- **Auto Light/Dark Coastal Glass Conservatory Pair (`17-gemini-conservatory-day` / `17-gemini-conservatory-night`)** — Merged the standalone `antigravity-gemini-chan-conservatory` companion directly into the main plugin under a shared `label` (`"Gemini娘 · 玻璃海景花房"`) with opposite `"light"` and `"dark"` modes, so Antigravity switches automatically between sunlit turquoise ocean glasshouse (Day) and midnight Milky Way / crescent moon / fairy lights / fireflies glasshouse (Night) when **Settings → Appearance → Color mode** is set to **System**:
+  - `assets/17-conservatory-day-home.webp` (`1280×800`, `144f @ 24 fps`, `3.45 MiB`, `Loop Count: 0`) and `assets/17-conservatory-night-home.webp` (`1280×800`, `144f @ 24 fps`, `3.82 MiB`, `Loop Count: 0`), plus reproducible source script `scripts/build_conservatory_live.py`, `assets/17-conservatory-{day,night}-base.jpg`, and `assets/v5-keyframes/*.webp`.
+  - Extended `scripts/build_column_pets.py` with `hydrangea` (pastel petals) and `firefly` (emerald-gold rising glow motes) particle kinds and generated `assets/17-conservatory-day-column-pet.svg` (`432.6 KiB`) and `assets/17-conservatory-night-column-pet.svg` (`431.8 KiB`), while keeping all 17 existing `01`–`16` `*-column-pet.svg` byte-identical.
+  - Updated `scripts/validate_plugin.py` to allow shared `label` across opposite `light` + `dark` modes while still rejecting duplicate `(label, mode)` pairs.
+
+### Removed
+- **Removed all 15 static power-saving presets (`*-static.json`) and 33 static-only runtime assets** (`15` `*-home-static.webp`, `15` `*-column.svg`, and `3` `03a`/`03b`/`04-chat.svg`), streamlining the plugin to **19 pure dynamic presets** (`39` runtime assets, `62` total installed files, freeing `13 / 32` plugin preset slots for future additions).
+
+### Changed
+- Extracted frame-1 posters for all 19 dynamic WebPs into `site/companion/*.webp` (`scripts/build_companion_art.sh`), updated `site/index.html` for 19 presets with `auto` Day/Night badges and direct poster fallback (no `-static` twin lookup), updated `tests/playground.cjs` and `tests/compare.cjs` to `19` presets, refreshed all 4 `docs/preview-*.png` / `docs/social-preview.png` assets, and synced CI (`.github/workflows/ci.yml`), installers (`install.sh` / pure-ASCII `install.ps1`), issue templates, `marketplace/marketplace.json`, and documentation.
+
 ## [0.10.0] - 2026-12-29
 
 ### Added

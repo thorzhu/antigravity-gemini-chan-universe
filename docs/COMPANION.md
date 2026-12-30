@@ -1,8 +1,8 @@
 # 追星桌宠 · Star chase
 
-**只在试穿网站运行。** 在「追星桌宠」中输入几个字，发送示例问题，再试试立即完成、停止、连续提问、瞬时回复和异常重试。问题只显示在本页，示例回答来自本地。切回首页或聊天区就会释放桌宠。静态预设或系统减少动画模式保留状态反馈，不跑圈。
+**只在试穿网站运行。** 在「追星桌宠」中输入几个字，发送示例问题，再试试立即完成、停止、连续提问、瞬时回复和异常重试。问题只显示在本页，示例回答来自本地。切回首页或聊天区就会释放桌宠。系统减少动画模式保留状态反馈，不跑圈。
 
-**Playground only.** The existing theme wallpaper is a passive image, not a chat event source. This opt-in view demonstrates a composer with a local sample stream. It does not install a hook, read a transcript, contact a model or modify the native plugin. The 32 existing presets remain available in the picker and the expandable grid.
+**Playground only.** The existing theme wallpaper is a passive image, not a chat event source. This opt-in view demonstrates a composer with a local sample stream. It does not install a hook, read a transcript, contact a model or modify the native plugin. All 19 dynamic presets remain available in the picker and the expandable grid.
 
 ![Theme playground and Star chase preview](preview-companion.png)
 
@@ -60,7 +60,7 @@ async function displayReply(id, stream, signal) {
 
 ## Sources / 素材来源
 
-[Gemini-Chan Universe by thorzhu](https://github.com/thorzhu/antigravity-gemini-chan-universe) · [visual assets, CC BY-NC 4.0](../ASSETS-LICENSE.md). The 8-cell pose sheet repacks the existing `assets/chibi-frames/chibi-*.png` artwork. The two fallback posters are the first full frames of the 01 and 02 home WebPs. No outside character art or generation service is required. To rebuild these checked-in web-only assets, use `bash scripts/build_companion_art.sh` with FFmpeg (libwebp) and webpmux. Neither is required to run the demo.
+[Gemini-Chan Universe by thorzhu](https://github.com/thorzhu/antigravity-gemini-chan-universe) · [visual assets, CC BY-NC 4.0](../ASSETS-LICENSE.md). The 8-cell pose sheet repacks the existing `assets/chibi-frames/chibi-*.png` artwork. The fallback posters (`site/companion/<stem>.webp`) are the first full frames of each dynamic `assets/*-home.webp`. No outside character art or generation service is required. To rebuild these checked-in web-only assets, use `bash scripts/build_companion_art.sh` with FFmpeg (libwebp) and webpmux. Neither is required to run the demo.
 
 ## Checks / 复验
 

@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Gemini娘 · 全套星穹宇宙 — Live Theme Playground</title>
-  <meta name="description" content="Interactive live preview for all 32 animated &amp; static Gemini-Chan Universe themes for Google Antigravity." />
+  <meta name="description" content="Interactive live preview for all 19 pure dynamic Gemini-Chan Universe themes (including auto Light/Dark Coastal Conservatory) for Google Antigravity." />
   <meta property="og:title" content="Gemini娘 · 全套星穹宇宙 — Live Theme Playground" />
-  <meta property="og:description" content="Interactive live preview for all 32 animated &amp; static Gemini-Chan Universe themes for Google Antigravity." />
+  <meta property="og:description" content="Interactive live preview for all 19 pure dynamic Gemini-Chan Universe themes (including auto Light/Dark Coastal Conservatory) for Google Antigravity." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://thorzhu.github.io/antigravity-gemini-chan-universe/" />
   <meta property="og:image" content="https://thorzhu.github.io/antigravity-gemini-chan-universe/social-preview.png" />
@@ -613,7 +613,7 @@
         <img src="./assets/logo.svg" alt="Gemini-Chan Universe logo" />
         <div>
           <h1 id="ui-title">Gemini娘 · 全套星穹宇宙</h1>
-          <p id="ui-subtitle">在线试穿全部 32 套 Antigravity 动态与静态省电主题</p>
+          <p id="ui-subtitle">在线试穿全部 19 套 Antigravity 纯动态主题（含跟随系统亮/暗自动切换的玻璃海景花房）</p>
         </div>
       </div>
       <div class="topbar-actions">
@@ -663,7 +663,7 @@
               <div class="composer">
                 <div class="composer-placeholder" id="composer-ph">输入任务或粘贴代码，Gemini 娘随时待命…</div>
                 <div class="composer-footer">
-                  <span id="composer-meta">Antigravity · v0.10.0</span>
+                  <span id="composer-meta">Antigravity · v0.11.0</span>
                   <span class="send-pill" id="composer-send">发送</span>
                 </div>
               </div>
@@ -769,35 +769,22 @@
       { id: "01-gemini-hologram-dark", kind: "webp" },
       { id: "02-gemini-twin-theater-dark", kind: "webp" },
       { id: "03a-gemini-day-terrace-light", kind: "webp" },
-      { id: "03a-gemini-day-terrace-light-static", kind: "static" },
       { id: "03b-gemini-night-observatory-dark", kind: "webp" },
-      { id: "03b-gemini-night-observatory-dark-static", kind: "static" },
       { id: "04-gemini-overclock-dark", kind: "webp" },
-      { id: "04-gemini-overclock-dark-static", kind: "static" },
       { id: "05-gemini-rainy-cafe-dark", kind: "webp" },
-      { id: "05-gemini-rainy-cafe-dark-static", kind: "static" },
       { id: "06-gemini-sunset-train-dark", kind: "webp" },
-      { id: "06-gemini-sunset-train-dark-static", kind: "static" },
       { id: "07-gemini-sakura-study-light", kind: "webp" },
-      { id: "07-gemini-sakura-study-light-static", kind: "static" },
       { id: "08-gemini-cyber-rain-dark", kind: "webp" },
-      { id: "08-gemini-cyber-rain-dark-static", kind: "static" },
       { id: "09-gemini-morning-bed-light", kind: "webp" },
-      { id: "09-gemini-morning-bed-light-static", kind: "static" },
       { id: "10-gemini-velvet-boudoir-dark", kind: "webp" },
-      { id: "10-gemini-velvet-boudoir-dark-static", kind: "static" },
       { id: "11-gemini-vanity-mirror-dark", kind: "webp" },
-      { id: "11-gemini-vanity-mirror-dark-static", kind: "static" },
       { id: "12-gemini-gamer-canopy-dark", kind: "webp" },
-      { id: "12-gemini-gamer-canopy-dark-static", kind: "static" },
       { id: "13-gemini-rose-bubble-bath-light", kind: "webp" },
-      { id: "13-gemini-rose-bubble-bath-light-static", kind: "static" },
       { id: "14-gemini-moonlit-onsen-dark", kind: "webp" },
-      { id: "14-gemini-moonlit-onsen-dark-static", kind: "static" },
       { id: "15-gemini-penthouse-neon-spa-dark", kind: "webp" },
-      { id: "15-gemini-penthouse-neon-spa-dark-static", kind: "static" },
       { id: "16-gemini-steamy-mirror-dark", kind: "webp" },
-      { id: "16-gemini-steamy-mirror-dark-static", kind: "static" }
+      { id: "17-gemini-conservatory-day", kind: "auto" },
+      { id: "17-gemini-conservatory-night", kind: "auto" }
     ];
 
     const REPO_URL = "https://github.com/thorzhu/antigravity-gemini-chan-universe";
@@ -807,7 +794,7 @@
       zh: {
         langBtn: "English",
         title: "Gemini娘 · 全套星穹宇宙",
-        subtitle: "在线试穿全部 32 套 Antigravity 动态与静态省电主题",
+        subtitle: "在线试穿全部 19 套 Antigravity 纯动态主题（含跟随系统亮/暗自动切换的玻璃海景花房）",
         dl: "下载纯净 ZIP",
         viewHome: "首页 Home",
         viewChat: "聊天区 Chat",
@@ -826,14 +813,14 @@
         badgeText: "正文",
         badgeBtn: "按钮",
         badgeCmt: "注释",
-        kindLabel: { webp: "WebP 动态", static: "静态省电" },
+        kindLabel: { webp: "WebP 动态", auto: "昼夜自动" },
         modeLabel: { dark: "深色", light: "浅色" },
         aiPrompt: `请帮我安装 Antigravity 主题插件 ${REPO_URL} ：按仓库 README 的标准安装指令把插件装好（仅安装 plugin.json、themes/、assets/*.svg 与 *.webp、README.md、LICENSE、ASSETS-LICENSE.md），安装完成后检查文件完整，并告诉我怎么在插件页面点「应用」。`
       },
       en: {
         langBtn: "中文",
         title: "Gemini-Chan Universe",
-        subtitle: "Interactive live preview for all 32 animated & static Antigravity themes",
+        subtitle: "Interactive live preview for all 19 pure dynamic Antigravity themes (with auto Light/Dark Glass Conservatory)",
         dl: "Runtime ZIP",
         viewHome: "Home",
         viewChat: "Chat",
@@ -852,7 +839,7 @@
         badgeText: "Text",
         badgeBtn: "Button",
         badgeCmt: "Comment",
-        kindLabel: { webp: "WebP Anim", static: "Static" },
+        kindLabel: { webp: "WebP Anim", auto: "Auto Day/Night" },
         modeLabel: { dark: "Dark", light: "Light" },
         aiPrompt: `Please install the Antigravity theme plugin from ${REPO_URL} : follow the repository README's standard install instructions (install only plugin.json, themes/, assets/*.svg and *.webp, README.md, LICENSE, and ASSETS-LICENSE.md), verify the installed files, and tell me how to apply a preset on the plugin page.`
       }
@@ -949,7 +936,10 @@
       PRESET_IDS.forEach(({ id, kind }) => {
         const theme = state.themes[id];
         if (!theme) return;
-        choice.add(new Option(theme.label + " · " + t.kindLabel[kind], id));
+        const optLabel = kind === "auto"
+          ? `${theme.label} (${t.modeLabel[theme.mode] || theme.mode}) · ${t.kindLabel[kind]}`
+          : `${theme.label} · ${t.kindLabel[kind]}`;
+        choice.add(new Option(optLabel, id));
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "preset-btn" + (id === state.activeId ? " active" : "");
@@ -1034,16 +1024,13 @@
       const isHome = visible && state.view === "home";
       const isChat = visible && state.view === "chat";
       const walls = theme.wallpapers;
-      const fixed = theme.id.endsWith("-static");
-      const twin = fixed ? theme : state.themes[theme.id + "-static"];
-      // 01/02 have no static partner: use frame 1 extracted at build time.
-      const poster = twin?.wallpapers.home.src || walls.home.src.replace("assets/", "companion/").replace("-home.webp", ".webp");
-      const defer = !fixed && !mediaQuery.matches && visible && surface === state.view;
+      const poster = walls.home.src.replace("assets/", "companion/").replace("-home.webp", ".webp");
+      const defer = !mediaQuery.matches && visible && surface === state.view;
       surface = visible && onscreen ? state.view : "";
       const live = onscreen && !mediaQuery.matches && !defer;
       assignImage(home, isHome ? (live ? walls.home.src : poster) : null);
-      assignImage(chat, isChat && walls.chat ? (live || fixed ? walls.chat.src : poster) : null);
-      assignImage(column, isChat ? (live ? walls : twin?.wallpapers)?.chatColumn.src : null);
+      assignImage(chat, isChat && walls.chat ? (live ? walls.chat.src : poster) : null);
+      assignImage(column, isChat && live ? walls.chatColumn.src : null);
       chat.style.opacity = String(walls.chat?.opacity ?? 1);
       if (!defer || !(isChat || isHome)) return;
       loadTimer = setTimeout(() => {
@@ -1093,7 +1080,7 @@
       const options = {
         lang: state.lang,
         light: state.themes[state.activeId].mode === "light",
-        still: state.activeId.endsWith("-static")
+        still: false
       };
       if (companion) companion.configure(options);
       else companion = GeminiDemo.mount(panel, options);

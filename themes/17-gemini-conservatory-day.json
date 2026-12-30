@@ -1,0 +1,62 @@
+{
+  "id": "17-gemini-conservatory-day",
+  "label": "Gemini娘 · 玻璃海景花房",
+  "mode": "light",
+  "seeds": {
+    "background": "#F4FAFD",
+    "foreground": "#14263C",
+    "primary": "#0E6385",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#13415F",
+    "sidebar": "#E8F3F8",
+    "card": "#FFFFFF",
+    "homeGlow": "#7DD3FC42",
+    "border": "#1E4E6E24",
+    "cardBorder": "#1E4E6E30",
+    "sidebarStrong": "#DCEBF3",
+    "cardStrong": "#FBFDFF",
+    "borderStrong": "#1E4E6E47",
+    "cardBorderStrong": "#1E4E6E52",
+    "link": "#0B5C8A",
+    "success": "#0A6A52",
+    "warning": "#8A5000",
+    "error": "#B8224A"
+  },
+  "syntax": {
+    "comment": "#4B6079",
+    "punctuation": "#3C536B",
+    "property": "#006482",
+    "deleted": "#B8224A",
+    "inserted": "#0A6A52",
+    "tag": "#B8224A",
+    "constant": "#9F430F",
+    "number": "#9F430F",
+    "string": "#804C00",
+    "attrName": "#006482",
+    "builtin": "#0B5C8A",
+    "operator": "#2B4866",
+    "variable": "#006482",
+    "attrValue": "#0A6A52",
+    "keyword": "#B81D66",
+    "function": "#1453B8",
+    "className": "#6E35B8",
+    "regex": "#0A6A52"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/17-conservatory-day-home.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/17-conservatory-day-home.webp",
+      "rendering": "auto",
+      "opacity": 0.26
+    },
+    "chatColumn": {
+      "src": "assets/17-conservatory-day-column-pet.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

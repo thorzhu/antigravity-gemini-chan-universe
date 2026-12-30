@@ -1,0 +1,62 @@
+{
+  "id": "17-gemini-conservatory-night",
+  "label": "Gemini娘 · 玻璃海景花房",
+  "mode": "dark",
+  "seeds": {
+    "background": "#081220",
+    "foreground": "#E4F0FC",
+    "primary": "#245F9E",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#B8DCFF",
+    "sidebar": "#0D1B2F",
+    "card": "#13253E",
+    "homeGlow": "#4AB8E838",
+    "border": "#7CC4FA24",
+    "cardBorder": "#7CC4FA30",
+    "sidebarStrong": "#0A1626",
+    "cardStrong": "#172D4B",
+    "borderStrong": "#7CC4FA47",
+    "cardBorderStrong": "#7CC4FA52",
+    "link": "#79C2FF",
+    "success": "#5EE3B5",
+    "warning": "#F5C76A",
+    "error": "#FF85A1"
+  },
+  "syntax": {
+    "comment": "#8CA4C4",
+    "punctuation": "#A8C0DE",
+    "property": "#7DD3FC",
+    "deleted": "#FF85A1",
+    "inserted": "#5EE3B5",
+    "tag": "#FF85A1",
+    "constant": "#FFA07A",
+    "number": "#FFA07A",
+    "string": "#F5CC70",
+    "attrName": "#7DD3FC",
+    "builtin": "#7CA9FF",
+    "operator": "#B6CBE6",
+    "variable": "#8BE0FF",
+    "attrValue": "#5EE3B5",
+    "keyword": "#FF7BB8",
+    "function": "#7CA9FF",
+    "className": "#CFA6FF",
+    "regex": "#5EE3B5"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/17-conservatory-night-home.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/17-conservatory-night-home.webp",
+      "rendering": "auto",
+      "opacity": 0.26
+    },
+    "chatColumn": {
+      "src": "assets/17-conservatory-night-column-pet.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

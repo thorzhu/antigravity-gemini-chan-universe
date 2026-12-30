@@ -31,35 +31,22 @@ body:
         - 01-gemini-hologram-dark（全息星穹指挥舱）
         - 02-gemini-twin-theater-dark（双子剧场微缩生态）
         - 03a-gemini-day-terrace-light（彩虹晴空露台）
-        - 03a-gemini-day-terrace-light-static（彩虹晴空露台 · 静态省电）
         - 03b-gemini-night-observatory-dark（星穹观测站）
-        - 03b-gemini-night-observatory-dark-static（星穹观测站 · 静态省电）
         - 04-gemini-overclock-dark（超频律动舱）
-        - 04-gemini-overclock-dark-static（超频律动舱 · 静态省电）
         - 05-gemini-rainy-cafe-dark（暮色雨窗咖啡馆）
-        - 05-gemini-rainy-cafe-dark-static（暮色雨窗咖啡馆 · 静态省电）
         - 06-gemini-sunset-train-dark（落日海滨电车）
-        - 06-gemini-sunset-train-dark-static（落日海滨电车 · 静态省电）
         - 07-gemini-sakura-study-light（樱吹雪和风书斋）
-        - 07-gemini-sakura-study-light-static（樱吹雪和风书斋 · 静态省电）
         - 08-gemini-cyber-rain-dark（赛博霓虹雨夜天台）
-        - 08-gemini-cyber-rain-dark-static（赛博霓虹雨夜天台 · 静态省电）
         - 09-gemini-morning-bed-light（蜜桃晨光赖床）
-        - 09-gemini-morning-bed-light-static（蜜桃晨光赖床 · 静态省电）
         - 10-gemini-velvet-boudoir-dark（微醺丝绒床畔）
-        - 10-gemini-velvet-boudoir-dark-static（微醺丝绒床畔 · 静态省电）
         - 11-gemini-vanity-mirror-dark（香槟暮夜梳妆镜）
-        - 11-gemini-vanity-mirror-dark-static（香槟暮夜梳妆镜 · 静态省电）
         - 12-gemini-gamer-canopy-dark（霓虹纱帐夜猫窝）
-        - 12-gemini-gamer-canopy-dark-static（霓虹纱帐夜猫窝 · 静态省电）
         - 13-gemini-rose-bubble-bath-light（欧式玫瑰泡泡浴）
-        - 13-gemini-rose-bubble-bath-light-static（欧式玫瑰泡泡浴 · 静态省电）
         - 14-gemini-moonlit-onsen-dark（秘境月夜露天温泉）
-        - 14-gemini-moonlit-onsen-dark-static（秘境月夜露天温泉 · 静态省电）
         - 15-gemini-penthouse-neon-spa-dark（高空赛博霓虹浴池）
-        - 15-gemini-penthouse-neon-spa-dark-static（高空赛博霓虹浴池 · 静态省电）
         - 16-gemini-steamy-mirror-dark（蒸汽雾镜浴后画心）
-        - 16-gemini-steamy-mirror-dark-static（蒸汽雾镜浴后画心 · 静态省电）
+        - 17-gemini-conservatory-day（玻璃海景花房 · 晴海 Light）
+        - 17-gemini-conservatory-night（玻璃海景花房 · 星夜 Dark）
     validations:
       required: true
   - type: dropdown

@@ -7,7 +7,7 @@ body:
     id: idea
     attributes:
       label: 主题创意或改进建议
-      description: 提示：Antigravity 单个插件上限为 32/32 套预设（当前 17 套动态 + 15 套静态已满额），建议说明是替换/升级现有槽位，还是通过 Use this template 创建配套主题包。
+      description: 提示：Antigravity 单个插件上限为 32 套预设（当前 19 套纯动态，尚余 13 个空位），也支持用同一 label 配对 Light/Dark 跟随系统自动切换。
       placeholder: 描述你想要的视觉风格、深浅色模式、动态效果或配色调整
     validations:
       required: true

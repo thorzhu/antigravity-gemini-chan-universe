@@ -6,10 +6,10 @@
 - **以下视觉与角色素材**使用 **Creative Commons Attribution-NonCommercial 4.0 International（CC BY-NC 4.0）**：
   - `assets/*.png`
   - `assets/chibi-frames/*.png`, `assets/chibi-frames/*.webp`
-  - `assets/*.webp`（含动态与静态省电版）
+  - `assets/*.webp`（动态壁纸）
   - 内嵌于 `assets/*.svg` 中的角色位图画面
   - `docs/preview-*.png`、`docs/social-preview.png`
-  - `site/companion/*.webp`（网页试穿用的 Q 版动作图集及两张静态首帧，制作来源见 [COMPANION.md](docs/COMPANION.md)）
+  - `site/companion/*.webp`（网页试穿用的 Q 版动作图集及各动态首页的首帧海报，制作来源见 [COMPANION.md](docs/COMPANION.md)）
 
 协议全文：<https://creativecommons.org/licenses/by-nc/4.0/>
 

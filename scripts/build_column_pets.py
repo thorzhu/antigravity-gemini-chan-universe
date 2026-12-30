@@ -175,6 +175,36 @@ THEME_CONFIGS = [
         "particle_colors": ["#FF9E8A", "#FF7FA8", "#8CE2FF", "#FFD485"],
         "particle_opacity": 0.44,
     },
+    {
+        "id": "17-conservatory-day",
+        "out_svg": "17-conservatory-day-column-pet.svg",
+        "light": True,
+        "particle_kind": "hydrangea",
+        "particle_colors": ["#7EC8E3", "#F4A7C3", "#9BE0D5", "#F6D27C"],
+        "particle_opacity": 0.48,
+        "orbit_col": "#16789C",
+        "orbit_op": "0.30",
+        "shadow_col": "#133D58",
+        "shadow_op": "0.18",
+        "halo_col": "#3CC6E8",
+        "halo_op": "0.42",
+        "halo_fade_col": "#438eff",
+    },
+    {
+        "id": "17-conservatory-night",
+        "out_svg": "17-conservatory-night-column-pet.svg",
+        "light": False,
+        "particle_kind": "firefly",
+        "particle_colors": ["#66F0B8", "#FFD97D", "#7DD3FC", "#D0A9FF"],
+        "particle_opacity": 0.56,
+        "orbit_col": "#89D8FF",
+        "orbit_op": "0.28",
+        "shadow_col": "#020816",
+        "shadow_op": "0.42",
+        "halo_col": "#66F0B8",
+        "halo_op": "0.48",
+        "halo_fade_col": "#438eff",
+    },
 ]
 
 PARTICLE_SPECS = [
@@ -763,12 +793,39 @@ def render_particles(cfg: dict) -> str:
             sc *= 0.68
         col = colors[idx % len(colors)]
         style = f"animation-duration:{dur}s;animation-delay:{delay}s;"
+        y0 = sy - 260
+        cls = "amb-p"
         if kind == "sakura":
             rot = (idx * 37) % 180
             shape = f'<ellipse rx="{5.0 * sc:.1f}" ry="{2.7 * sc:.1f}" transform="rotate({rot})" fill="{col}"/>'
             if idx % 4 == 2:
                 s = 5.2 * sc
                 shape = f'<path d="M0 -{s:.1f}Q0 0 {s:.1f} 0Q0 0 0 {s:.1f}Q0 0 -{s:.1f} 0Q0 0 0 -{s:.1f}Z" fill="{col}"/>'
+        elif kind == "hydrangea":
+            rot = (idx * 37) % 180
+            if idx % 4 == 3:
+                shape = f'<circle r="{2.8 * sc:.1f}" fill="{col}" fill-opacity="0.72"/>'
+            else:
+                shape = (
+                    f'<g transform="rotate({rot})">'
+                    f'<ellipse rx="{5.2 * sc:.1f}" ry="{3.0 * sc:.1f}" fill="{col}"/>'
+                    f'<ellipse rx="{2.0 * sc:.1f}" ry="{1.1 * sc:.1f}" transform="translate(0,-0.4)" fill="#FFFFFF" fill-opacity="0.45"/>'
+                    f'</g>'
+                )
+        elif kind == "firefly":
+            fdur = round(7.5 + (idx % 5) * 1.4, 1)
+            fdel = round(-(idx * 1.13) % fdur, 2)
+            style = f"animation-duration:{fdur}s;animation-delay:{fdel}s;"
+            if idx % 4 == 0:
+                s = 5.2 * sc
+                shape = f'<path d="M0 -{s:.1f}Q0 0 {s:.1f} 0Q0 0 0 {s:.1f}Q0 0 -{s:.1f} 0Q0 0 0 -{s:.1f}Z" fill="{col}"/>'
+            else:
+                shape = (
+                    f'<circle r="{5.0 * sc:.1f}" fill="{col}" fill-opacity="0.22"/>'
+                    f'<circle r="{2.2 * sc:.1f}" fill="{col}"/>'
+                )
+            y0 = 420 + (idx * 37) % 480
+            cls = "amb-f"
         elif kind == "pixel":
             sz = f"{5.0 * sc:.1f}"
             half = f"{-2.5 * sc:.1f}"
@@ -800,7 +857,7 @@ def render_particles(cfg: dict) -> str:
             else:
                 shape = f'<circle r="{2.8 * sc:.1f}" fill="{col}"/>'
         op = ' opacity="0.42"' if 225 < x < 675 else ""
-        elems.append(f'<g transform="translate({x} {sy - 260})"{op}><g class="amb-p" style="{style}">{shape}</g></g>')
+        elems.append(f'<g transform="translate({x} {y0})"{op}><g class="{cls}" style="{style}">{shape}</g></g>')
     return (
         f'<svg class="amb-layer" x="0" y="0" width="100%" height="100%" '
         f'viewBox="0 0 900 1000" preserveAspectRatio="xMidYMid slice">'
@@ -870,9 +927,24 @@ def verify_svg_rules(path: Path) -> None:
 
 def build_svg(cfg: dict, poses_b64: str, css: str) -> bytes:
     light = cfg["light"]
-    orbit_col, orbit_op = ("#6c60ae", "0.31") if light else ("#acbaff", "0.27")
-    shadow_col, shadow_op = ("#443973", "0.19") if light else ("#00031c", "0.39")
-    halo_col, halo_op = ("#7973fc", "0.46") if light else ("#78cbff", "0.54")
+    default_orbit_col, default_orbit_op = ("#6c60ae", "0.31") if light else ("#acbaff", "0.27")
+    default_shadow_col, default_shadow_op = ("#443973", "0.19") if light else ("#00031c", "0.39")
+    default_halo_col, default_halo_op = ("#7973fc", "0.46") if light else ("#78cbff", "0.54")
+    orbit_col = cfg.get("orbit_col", default_orbit_col)
+    orbit_op = cfg.get("orbit_op", default_orbit_op)
+    shadow_col = cfg.get("shadow_col", default_shadow_col)
+    shadow_op = cfg.get("shadow_op", default_shadow_op)
+    halo_col = cfg.get("halo_col", default_halo_col)
+    halo_op = cfg.get("halo_op", default_halo_op)
+    halo_fade_col = cfg.get("halo_fade_col", "#8382ff")
+    extra_css = (
+        "\n@keyframes ff{0%{transform:translate(0,40px);opacity:0}20%{opacity:.95}"
+        "42%{transform:translate(18px,-120px);opacity:.28}68%{transform:translate(-16px,-290px);opacity:.96}"
+        "100%{transform:translate(10px,-480px);opacity:0}}\n"
+        ".amb-f{animation:ff 9s ease-in-out infinite}"
+        if cfg["particle_kind"] == "firefly"
+        else ""
+    )
 
     clips = "".join(f'<clipPath id="{cid}"><path d="{d}"/></clipPath>' for cid, d in CLIP_PATHS.items())
     clips += f'<clipPath id="cp-shoulders"><path clip-rule="evenodd" d="{SHOULDERS_D}"/></clipPath>'
@@ -883,14 +955,14 @@ def build_svg(cfg: dict, poses_b64: str, css: str) -> bytes:
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">'
         "<defs>"
-        f"<style>{css}</style>"
+        f"<style>{css}{extra_css}</style>"
         f"{clips}"
         '<linearGradient id="sg" x1="-1" y1="-1" x2="1" y2="1" gradientUnits="userSpaceOnUse">'
         '<stop offset="0" stop-color="#92f9ff"/><stop offset="0.333" stop-color="#438eff"/>'
         '<stop offset="0.667" stop-color="#9961fa"/><stop offset="1" stop-color="#ffb1d7"/>'
         "</linearGradient>"
         f'<radialGradient id="hg"><stop offset="0" stop-color="{halo_col}" stop-opacity="{halo_op}"/>'
-        '<stop offset="1" stop-color="#8382ff" stop-opacity="0"/></radialGradient>'
+        f'<stop offset="1" stop-color="{halo_fade_col}" stop-opacity="0"/></radialGradient>'
         '<linearGradient id="fthg" x1="0" y1="0" x2="62" y2="0" gradientUnits="userSpaceOnUse">'
         '<stop offset="0" stop-color="#827aac"/><stop offset="1" stop-color="#cec8e6"/></linearGradient>'
         '<linearGradient id="fshg" x1="0" y1="0" x2="62" y2="0" gradientUnits="userSpaceOnUse">'

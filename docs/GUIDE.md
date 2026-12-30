@@ -35,7 +35,7 @@ Use SVG when you need razor-sharp geometry, small file sizes (`2 KiB` to `180 Ki
 | Crisp 3D vector lines and rails | Native | Rasterized |
 | `prefers-reduced-motion` control | Native CSS media query | Not controlled by CSS inside WebP |
 
-This repository uses unified **`1280×800` (16:10), `20–30 fps`** Animated WebPs across all 17 dynamic presets (reaching the **`32 / 32` per-plugin preset cap: `17` animated + `15` static**): `01` and `02` run `6.0s @ 30 fps` Kling 4.5 Preview + RIFE 4.6 loops on `home`; `03a` runs a forward-only seamless `5.17s @ 24 fps` DIS loop; `04` runs a `6.0s @ 24 fps` cosmic-stage loop (`1280×800`); and `03b` and `05–16` (`05–08` breakthrough scenes, `09–12` Bedroom Series, and `13–16` Bathroom Series) run `20–24 fps` razor-sharp, rim-lit continuous bidirectional DIS optical-flow animations on `home`. In Chat, all 17 dynamic presets (`01`–`16`) reuse those full-bleed WebPs at low opacity (`0.22–0.30`) while mounting a **native 60fps vector + `1024×512` `poses.webp` Star Chase companion** (`10.5s` loop sampled from `site/companion/motion.js`: idle blink → typing → star toss → 3D oval chase with articulated 2-segment IK legs → cheer jump → smile, falling back to resting pose `0` under `prefers-reduced-motion`) with seasonal snow/petals/bokeh/holo particles in `chatColumn` (`*-column-pet.svg`, `430.9–431.5 KiB`, no side rails). The 15 `-static` presets pair still WebPs with reduced-motion static/corner backgrounds and `*-column.svg` rails.
+This repository uses unified **`1280×800` (16:10), `20–30 fps`** Animated WebPs across all 19 pure dynamic presets (`13 / 32` plugin slots free; legacy `-static` presets were removed in `v0.11.0`): `01` and `02` run `6.0s @ 30 fps` Kling 4.5 Preview + RIFE 4.6 loops on `home`; `03a` runs a forward-only seamless `5.17s @ 24 fps` DIS loop; `04` runs a `6.0s @ 24 fps` cosmic-stage loop (`1280×800`); `03b` and `05–16` run `20–24 fps` razor-sharp, rim-lit continuous bidirectional DIS optical-flow animations; and `17` (Coastal Glass Conservatory) pairs a sunlit Light WebP with a starry Dark WebP under one shared `label` for automatic OS Light/Dark switching. In Chat, all 19 presets (`01`–`17`) reuse those full-bleed WebPs at low opacity (`0.22–0.30`) while mounting a **native 60fps vector + `1024×512` `poses.webp` Star Chase companion** (`10.5s` loop sampled from `site/companion/motion.js`, falling back to resting pose `0` under `prefers-reduced-motion`) with seasonal snow/petals/hydrangea/fireflies/bokeh/holo particles in `chatColumn` (`*-column-pet.svg`, `430.9–432.6 KiB`).
 
 ## How to build pure SVG effects safely
 
@@ -85,7 +85,7 @@ Use a root `<svg>` with no `viewBox`, and place two narrow nested `<svg>` strips
 
 At `900x500` (wide), each rail scales to `24px` wide on the extreme outer edges. At `450x800` (narrow portrait), each rail scales to `38.4px` wide. Neither case touches the text inside the `48px` outer margin.
 
-All 17 dynamic presets additionally use the **native 60fps Star Chase companion layout** (`scripts/build_column_pets.py`): a root `<svg>` with no `viewBox` wraps `<svg x="4%" y="0" width="92%" height="100%" viewBox="0 0 780 260" preserveAspectRatio="xMidYMax meet">` so the character, orbit ring, shadow, articulated IK legs, and 4-point star sit flush above the single-line composer top border, paired with an ambient snow/petal/bokeh layer (dimmed over the center code column) and resting pose `0` fallback governed by `prefers-reduced-motion`.
+All 19 dynamic presets use the **native 60fps Star Chase companion layout** (`scripts/build_column_pets.py`): a root `<svg>` with no `viewBox` wraps `<svg x="4%" y="0" width="92%" height="100%" viewBox="0 0 780 260" preserveAspectRatio="xMidYMax meet">` so the character, orbit ring, shadow, articulated IK legs, and 4-point star sit flush above the single-line composer top border, paired with an ambient snow/petal/hydrangea/firefly/bokeh layer (dimmed over the center code column) and resting pose `0` fallback governed by `prefers-reduced-motion`.
 
 ## How to convert a video clip into an Animated WebP wallpaper
 
@@ -146,14 +146,13 @@ python3 scripts/build_video_wallpapers.py \
   --out-dir assets
 ```
 
-3. **Rebuild all SVGs, 15 static power-saving WebPs, 17 composer-top pets, and 32 theme JSONs** (requires `cwebp` and `webpmux`):
+3. **Rebuild all 19 composer-top Star Chase companion SVGs** (requires `node`):
 
 ```bash
 python3 scripts/build_column_pets.py
-python3 scripts/build_theme.py
 ```
 
-4. **Rebuild `03a` forward-only terrace WebP, `03b` multi-pose WebP, `04` ghost-free cosmic-stage WebP, and `05–16` 2.5D Live2D WebPs** (via `uv` with `pillow`, `numpy`, `scipy`, `opencv-python-headless`):
+4. **Rebuild `03a` forward-only terrace WebP, `03b` multi-pose WebP, `04` ghost-free cosmic-stage WebP, and `05–17` 2.5D Live2D WebPs** (via `uv` with `pillow`, `numpy`, `scipy`, `opencv-python-headless`):
 
 ```bash
 uv run --with pillow --with numpy --with opencv-python-headless \
@@ -168,6 +167,8 @@ uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
   python3 scripts/build_bedroom_scenes_live.py
 uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
   python3 scripts/build_bathroom_scenes_live.py
+uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
+  python3 scripts/build_conservatory_live.py
 ```
 
 5. **Build the deterministic runtime-only release ZIP** (excludes source PNGs, `docs/`, and `scripts/`):
@@ -176,9 +177,9 @@ uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
 python3 scripts/build_release.py --write-sha-file
 ```
 
-### Static power-saving presets for Animated WebP
+### Pairing Light and Dark presets for System auto-switching
 
-Because `@media (prefers-reduced-motion: reduce)` does not pause Animated WebP playback inside an `<img>` element, the build extracts frame 1 of each Animated WebP with `webpmux -get frame 1` into a lightweight still WebP (`26.3–114.0 KiB`) and registers a paired `-static` preset with reduced-motion `chat` and `chatColumn` layers.
+Antigravity registers presets by `(label, mode)`. Giving one `"light"` JSON and one `"dark"` JSON the exact same `"label"` (as `17-gemini-conservatory-day.json` and `17-gemini-conservatory-night.json` do with `"Gemini娘 · 玻璃海景花房"`) makes Antigravity switch between them automatically whenever **Settings → Appearance → Color mode** is set to **System**.
 
 ## How to validate and troubleshoot
 

@@ -25,8 +25,9 @@ ffmpeg -v error -nostdin -y "${inputs[@]}" -filter_complex_threads 1 \
   -filter_complex "${graph}${cells}xstack=inputs=8:grid=4x2,format=bgra[poses]" \
   -map '[poses]' -frames:v 1 -c:v libwebp -quality 93 -compression_level 6 "$out/poses.webp"
 
-# These two themes have no paired static preset. Preserve the first complete
-# 1280x800 frame byte-for-byte rather than decoding an animation in quiet mode.
-for id in 01-hologram 02-twin-theater; do
-  webpmux -get frame 1 "assets/$id-home.webp" -o "$out/$id.webp"
+# Extract the first complete 1280x800 frame of every dynamic home WebP byte-for-byte
+# as a lightweight static poster for reduced motion and rapid-switch deferral.
+for f in assets/*-home.webp; do
+  stem="$(basename "$f" -home.webp)"
+  webpmux -get frame 1 "$f" -o "$out/${stem}.webp"
 done
