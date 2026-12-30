@@ -35,7 +35,7 @@ Antigravity 将壁纸渲染在被动的 `<img>` 元素中，设计效果前请�
 | 锐利 3D 矢量线与边轨 | 原生矢量 | 光栅化 |
 | `prefers-reduced-motion` 控制 | 原生 CSS 媒体查询 | 不受 WebP 内 CSS 控制 |
 
-本仓库全部 19 套纯动态预设首页均已统一为 **`1280×800`（16:10）、`20–30 fps`** Animated WebP（保留 **`13 / 32`** 槽位余量，并已移除全部旧版 `-static` 静态变体）：`01`/`02` 为 `6.0s @ 30 fps` 可灵 4.5 Preview + RIFE 4.6 精修动态镜头；`03a` 为单向无缝 `5.17s @ 24 fps` 晴空露台 DIS 闭环；`04` 已统一升至 `1280×800 @ 24 fps`（`6.0s`）宇宙舞台 Animated WebP；`03b`、`05–16` 与 `17`（玻璃海景温室花房，同 `label` 双 `mode` 跟随系统亮/暗自动切换）使用 `20–24 fps` 高锐度双向轮廓光 + 连续光流动态壁纸。全部 19 套预设（`01`–`17`）的 `chat` 均复用满屏低透明度 WebP（`0.22–0.30`），`chatColumn` 挂载**原生 60fps 矢量 + `1024×512` `poses.webp`「追星桌宠」**（由 `site/companion/motion.js` 采样生成的 `10.5s` 闭环，`prefers-reduced-motion` 自动静止为坐姿首帧）与飘雪/樱花/绣球花瓣/萤火虫/咖啡馆/全息微粒 SVG（`*-column-pet.svg`，`430.9–432.6 KiB`）。
+本仓库全部 20 套纯动态预设首页均已统一为 **`1280×800`（16:10）、`20–30 fps`** Animated WebP（保留 **`12 / 32`** 槽位余量，并已移除全部旧版 `-static` 静态变体）：`01`/`02` 为 `6.0s @ 30 fps` 可灵 4.5 Preview + RIFE 4.6 精修动态镜头；`03a` 为单向无缝 `5.17s @ 24 fps` 晴空露台 DIS 闭环；`04` 已统一升至 `1280×800 @ 24 fps`（`6.0s`）宇宙舞台 Animated WebP；`03b`、`05–16`、`17`（玻璃海景温室花房，同 `label` 双 `mode` 跟随系统亮/暗自动切换）与 `18`（全身正中央绯樱雷庭千灯鸟居）使用 `20–24 fps` 高锐度双向轮廓光 + 连续光流动态壁纸。全部 20 套预设（`01`–`18`）的 `chat` 均复用满屏低透明度 WebP（`0.22–0.30`），`chatColumn` 挂载**原生 60fps 矢量 + `1024×512` `poses.webp`「追星桌宠」**（由 `site/companion/motion.js` 采样生成的 `10.5s` 闭环，`prefers-reduced-motion` 自动静止为坐姿首帧）与飘雪/樱花/绣球花瓣/萤火虫/雷樱火屑/咖啡馆/全息微粒 SVG（`*-column-pet.svg`，`430.9–432.6 KiB`）。
 
 ## 纯 SVG 特效的安全写法
 
@@ -85,7 +85,7 @@ Antigravity 将 `wallpapers.chatColumn` 贴合阅读列两侧（比正文左右�
 
 在 `900×500` 宽窗口下每侧轨道缩至约 `24px`，在 `450×800` 窄窗口下约为 `38.4px`，均停留在最外侧边距内不干扰正文。
 
-此外，全部 19 套动态预设的 `chatColumn` 均使用**输入框上方原生 60fps「追星桌宠」伴侣模式**（见 `scripts/build_column_pets.py`）：根节点同样不写 `viewBox`，通过嵌套 `<svg x="4%" y="0" width="92%" height="100%" viewBox="0 0 780 260" preserveAspectRatio="xMidYMax meet">` 将角色、3D 椭圆星轨、投影、双段 IK 双腿与矢量四角星精确贴合在默认单行输入框上沿，同时在外侧叠加中央低对比度、遵循 `prefers-reduced-motion`（自动静止回坐姿首帧）的飘雪、樱花、绣球花瓣、萤火虫或散景微粒层。
+此外，全部 20 套动态预设的 `chatColumn` 均使用**输入框上方原生 60fps「追星桌宠」伴侣模式**（见 `scripts/build_column_pets.py`）：根节点同样不写 `viewBox`，通过嵌套 `<svg x="4%" y="0" width="92%" height="100%" viewBox="0 0 780 260" preserveAspectRatio="xMidYMax meet">` 将角色、3D 椭圆星轨、投影、双段 IK 双腿与矢量四角星精确贴合在默认单行输入框上沿，同时在外侧叠加中央低对比度、遵循 `prefers-reduced-motion`（自动静止回坐姿首帧）的飘雪、樱花、绣球花瓣、萤火虫或散景微粒层。
 
 ## 将视频转为 `<= 4 MiB` Animated WebP
 
@@ -142,13 +142,13 @@ python3 scripts/build_video_wallpapers.py \
   --out-dir assets
 ```
 
-3. **重建全部 19 套输入框上方桌宠 SVG**（`cwebp` / `node`）：
+3. **重建全部 20 套输入框上方桌宠 SVG**（`cwebp` / `node`）：
 
 ```bash
 python3 scripts/build_column_pets.py
 ```
 
-4. **合成 `03a` 单向晴空露台、`03b` 多姿态动画 / `04` 无重影 `1280×800` 宇宙舞台 / `05–17` 全系列 2.5D Live2D 动态壁纸**（需 `uv` 自动拉取 `pillow`/`numpy`/`scipy`/`opencv-python-headless`）：
+4. **合成 `03a` 单向晴空露台、`03b` 多姿态动画 / `04` 无重影 `1280×800` 宇宙舞台 / `05–18` 全系列 2.5D Live2D 动态壁纸**（需 `uv` 自动拉取 `pillow`/`numpy`/`scipy`/`opencv-python-headless`）：
 
 ```bash
 uv run --with pillow --with numpy --with opencv-python-headless \
@@ -165,6 +165,8 @@ uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
   python3 scripts/build_bathroom_scenes_live.py
 uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
   python3 scripts/build_conservatory_live.py
+uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
+  python3 scripts/build_crimson_torii_live.py
 ```
 
 5. **构建确定性纯净运行时 Release ZIP**（不含源 PNG、`docs/`、`scripts/`）：

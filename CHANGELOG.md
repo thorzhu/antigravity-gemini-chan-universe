@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.12.0] - 2026-12-30
+
+### Added
+- **Theme #18: 「绯樱雷庭 · 千灯海上鸟居」 (`18-gemini-crimson-torii-dark`)** — Full-body dead-center flagship preset (`20` pure dynamic presets total, `41` runtime assets, `65` total installed files, `12 / 32` slots free):
+  - `assets/18-crimson-torii-home.webp` (`1280×800`, `120f @ 20 fps`, `6.00s`, `3.80 MiB`, `Loop Count: 0`, `q=64`), built from `assets/18-crimson-torii-base.jpg` + `assets/v6-keyframes/{torii_blink,torii_smile}.webp` via `scripts/build_crimson_torii_live.py` with two-stage donor-excluded inpainting behind the vermilion torii beams, weightless full-body levitation, storm-wind billowing sleeves/hair/skirt, twin violet-gold celestial lightning arcs with dual-tone rim lighting, 22 rising amber sky lanterns, 26 swirling crimson sakura petals, breathing golden halos across 10 orbiting ofuda talismans, and storm-lit ocean wave glints.
+  - Extended `scripts/build_column_pets.py` with the `crimson_storm` particle kind (crimson sakura petals, golden embers, violet-gold 4-pt sparks) and generated `assets/18-crimson-torii-column-pet.svg` (`431.2 KiB <= 512 KiB`), keeping all 19 existing `01`–`17` `*-column-pet.svg` byte-identical.
+  - Added WCAG AA `>= 4.5:1` crimson-indigo shrine palette `themes/18-gemini-crimson-torii-dark.json` (`chat` opacity `0.25`) and frame-1 poster `site/companion/18-crimson-torii.webp`.
+
+### Changed
+- Synced `site/index.html` (`20` presets, `v0.12.0`), `tests/playground.cjs`, `tests/compare.cjs`, `.github/workflows/ci.yml` (`theme_count: 20`, `asset_count: 41`), `install.sh`, pure-ASCII `install.ps1`, issue templates, `CONTRIBUTING.md`, `docs/COMPANION.md`, `docs/GUIDE.md`, `docs/GUIDE.zh-CN.md`, `README.md`, `README.en.md`, `marketplace/marketplace.json`, and all 4 refreshed `docs/preview-*.png` / `docs/social-preview.png` assets (20/20 full 4×5 grid).
+
 ## [0.11.0] - 2026-12-30
 
 ### Added

@@ -1,0 +1,62 @@
+{
+  "id": "18-gemini-crimson-torii-dark",
+  "label": "Gemini娘 · 绯樱雷庭千灯鸟居 (Crimson Dark)",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0B0915",
+    "foreground": "#F3EBF5",
+    "primary": "#B82E54",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#F8C9D8",
+    "sidebar": "#130F21",
+    "card": "#1B152D",
+    "homeGlow": "#FF52773B",
+    "border": "#F59AB324",
+    "cardBorder": "#F59AB333",
+    "sidebarStrong": "#0F0B1B",
+    "cardStrong": "#221A38",
+    "borderStrong": "#F59AB347",
+    "cardBorderStrong": "#F59AB357",
+    "link": "#FF8FB1",
+    "success": "#6EE7B7",
+    "warning": "#FCD36A",
+    "error": "#FF7E96"
+  },
+  "syntax": {
+    "comment": "#9E93B8",
+    "punctuation": "#B8ADC9",
+    "property": "#7EE0FF",
+    "deleted": "#FF7E96",
+    "inserted": "#6EE7B7",
+    "tag": "#FF7E96",
+    "constant": "#FFA577",
+    "number": "#FFA577",
+    "string": "#FCD36A",
+    "attrName": "#7EE0FF",
+    "builtin": "#93B4FF",
+    "operator": "#C4B9D8",
+    "variable": "#8BE8FF",
+    "attrValue": "#6EE7B7",
+    "keyword": "#FF6B9D",
+    "function": "#93B4FF",
+    "className": "#D6A8FF",
+    "regex": "#6EE7B7"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/18-crimson-torii-home.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/18-crimson-torii-home.webp",
+      "rendering": "auto",
+      "opacity": 0.25
+    },
+    "chatColumn": {
+      "src": "assets/18-crimson-torii-column-pet.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

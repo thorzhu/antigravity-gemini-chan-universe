@@ -7,15 +7,15 @@
 [![Code License: MIT](https://img.shields.io/badge/code-MIT-5561E0.svg)](LICENSE)
 [![Assets License: CC BY-NC 4.0](https://img.shields.io/badge/assets-CC%20BY--NC%204.0-FF66A8.svg)](ASSETS-LICENSE.md)
 
-Google Antigravity 的开源自定义纯动态主题插件（**`19` 套纯动态版 · `v0.11.0`**，保留 `13 / 32` 槽位余量）：内置 **19 套统一 `1280×800`、`20–30 fps` 的全量 Animated WebP 动态预设**——含 `01`/`02` `30 fps` 精修镜头、`03a` 单向无缝 `24 fps` 晴空露台、`04` 统一 `1280×800 @ 24 fps` 宇宙舞台、`03b`/`05–16` 高锐度轮廓光无重影闭环 2.5D Live2D / 连续光流动态壁纸，以及**支持跟随系统亮/暗外观自动切换的「玻璃海景花房」昼夜配对版**；全部 19 套预设聊天区均搭载**原生 60fps 矢量+高清图集「追星桌宠」**（`10.5s` 完整跑圈追星闭环，支持系统减少动画自动切静态坐姿首帧），全量通过 WCAG AA 高对比度护眼校验、不挡代码。
+Google Antigravity 的开源自定义纯动态主题插件（**`20` 套纯动态版 · `v0.12.0`**，保留 `12 / 32` 槽位余量）：内置 **20 套统一 `1280×800`、`20–30 fps` 的全量 Animated WebP 动态预设**——含 `01`/`02` `30 fps` 精修镜头、`03a` 单向无缝 `24 fps` 晴空露台、`04` 统一 `1280×800 @ 24 fps` 宇宙舞台、`03b`/`05–16` 高锐度轮廓光无重影闭环 2.5D Live2D / 连续光流动态壁纸、**跟随系统亮/暗自动切换的「玻璃海景花房」昼夜配对版 (`17`)**，以及**全身正中央史诗构图「绯樱雷庭千灯鸟居」 (`18`)**；全部 20 套预设聊天区均搭载**原生 60fps 矢量+高清图集「追星桌宠」**（`10.5s` 完整跑圈追星闭环，支持系统减少动画自动切静态坐姿首帧），全量通过 WCAG AA 高对比度护眼校验、不挡代码。
 
-> 已测试版本：Antigravity 桌面端 `2.42.0` / `agy` CLI `1.5.30` · 🌐 [在线试穿全部 19 套主题](https://thorzhu.github.io/antigravity-gemini-chan-universe/) · 📖 [中文制作指南](docs/GUIDE.zh-CN.md)
+> 已测试版本：Antigravity 桌面端 `2.42.0` / `agy` CLI `1.5.30` · 🌐 [在线试穿全部 20 套主题](https://thorzhu.github.io/antigravity-gemini-chan-universe/) · 📖 [中文制作指南](docs/GUIDE.zh-CN.md)
 
 **网页试穿 · [追星桌宠](https://thorzhu.github.io/antigravity-gemini-chan-universe/#orbit)**：输入文字、模拟提问，试试中途停止或连续提问。页面只播放本地示例，不向模型发送内容。它不会为客户端安装监听器。见[离线预览、事件接口与测试](docs/COMPANION.md)。
 
 ## 效果预览
 
-以下 19 张无重影闭环动态壁纸可在 GitHub 页面直接播放：
+以下 20 张无重影闭环动态壁纸可在 GitHub 页面直接播放：
 
 | 全息星穹指挥舱（深色 · 30fps） | 双子剧场微缩生态（深色 · 30fps） | 超频律动舱（深色） |
 | --- | --- | --- |
@@ -41,9 +41,9 @@ Google Antigravity 的开源自定义纯动态主题插件（**`19` 套纯动态
 | --- | --- | --- |
 | ![高空赛博霓虹浴池动态壁纸](assets/15-penthouse-neon-spa-home.webp) | ![蒸汽雾镜浴后画心动态壁纸](assets/16-steamy-mirror-home.webp) | ![玻璃海景花房晴海动态壁纸](assets/17-conservatory-day-home.webp) |
 
-| 玻璃海景花房 · 星夜（自动深色） |  |  |
+| 玻璃海景花房 · 星夜（自动深色） | 绯樱雷庭千灯鸟居（深色 · 全身中轴） |  |
 | --- | --- | --- |
-| ![玻璃海景花房星夜动态壁纸](assets/17-conservatory-night-home.webp) |  |  |
+| ![玻璃海景花房星夜动态壁纸](assets/17-conservatory-night-home.webp) | ![绯樱雷庭千灯鸟居动态壁纸](assets/18-crimson-torii-home.webp) |  |
 
 ## 安装（小白直接看这里）
 
@@ -73,8 +73,8 @@ When installing `https://github.com/thorzhu/antigravity-gemini-chan-universe` fo
      ```powershell
      irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/main/install.ps1 | iex
      ```
-2. If copying files manually instead of running the script, copy **only** `plugin.json`, `themes/` (19 `.json` files), top-level runtime `assets/*.svg` and `assets/*.webp` (39 files; skip `*.png`, `*-base.jpg`, `chibi-frames/`, and `*-keyframes/`), `README.md`, `LICENSE`, and `ASSETS-LICENSE.md` (62 files total) into `~/.gemini/config/plugins/antigravity-gemini-chan-universe` (Windows: `%USERPROFILE%\.gemini\config\plugins\antigravity-gemini-chan-universe`). Do **not** copy `docs/`, `scripts/`, `marketplace/`, or `.git/` into the plugin directory.
-3. Verify `plugin.json`, `themes/` (19 `.json` files), and `assets/` (39 `.svg`/`.webp` files) exist in the target directory. If `agy` is available, `agy plugin list` should show `antigravity-gemini-chan-universe`.
+2. If copying files manually instead of running the script, copy **only** `plugin.json`, `themes/` (20 `.json` files), top-level runtime `assets/*.svg` and `assets/*.webp` (41 files; skip `*.png`, `*-base.jpg`, `chibi-frames/`, and `*-keyframes/`), `README.md`, `LICENSE`, and `ASSETS-LICENSE.md` (65 files total) into `~/.gemini/config/plugins/antigravity-gemini-chan-universe` (Windows: `%USERPROFILE%\.gemini\config\plugins\antigravity-gemini-chan-universe`). Do **not** copy `docs/`, `scripts/`, `marketplace/`, or `.git/` into the plugin directory.
+3. Verify `plugin.json`, `themes/` (20 `.json` files), and `assets/` (41 `.svg`/`.webp` files) exist in the target directory. If `agy` is available, `agy plugin list` should show `antigravity-gemini-chan-universe`.
 4. Reply with the clickable plugin link `[Gemini娘 · 全套星穹宇宙 (Gemini-Chan Universe)](customization://antigravity-gemini-chan-universe)` and tell the user to open **Themes**, click **Apply** on any preset, and refresh or restart Antigravity if the plugin does not appear immediately.
 
 </details>
@@ -97,7 +97,7 @@ irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/m
 > - macOS / Linux：`curl -fsSL https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/main/install.sh | bash -s -- --uninstall`
 > - Windows PowerShell：`& ([scriptblock]::Create((irm 'https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/main/install.ps1'))) -Uninstall`
 
-> 如需锁定某个发布版本（如 `v0.11.0`），可加 `--ref v0.11.0`（Windows 加 `-Ref v0.11.0`）或直接到 [Releases 页面](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest)下载纯净运行时 ZIP。
+> 如需锁定某个发布版本（如 `v0.12.0`），可加 `--ref v0.12.0`（Windows 加 `-Ref v0.12.0`）或直接到 [Releases 页面](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest)下载纯净运行时 ZIP。
 
 ## 装完怎么切换主题（3 步）
 
@@ -107,7 +107,7 @@ irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/m
 
 > 如果刚装完插件列表里还没看到，刷新或重启一次 Antigravity 即可。
 
-## 19 套纯动态主题一览（保留 13/32 槽位余量）
+## 20 套纯动态主题一览（保留 12/32 槽位余量）
 
 | 主题名称 | 深/浅色 | 首页效果 | 聊天区效果 |
 | --- | --- | --- | --- |
@@ -130,22 +130,23 @@ irm https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/m
 | **蒸汽雾镜浴后画心** | 双色深色 | 暖珊瑚×冰蓝双色逆光 · `6.0s`（`1280×800`，144f @ 24 fps，`3.84 MiB`）：画心与淋浴双色轮廓光、水珠高光点、受惊 `"o"` 耸耳 → 温柔凝视 | 低透明度双色暗调背景（`0.26`）+ 原生 60fps「追星桌宠」与星光微粒 |
 | **玻璃海景花房（昼夜自动）** | 自动浅色 | 晴海玻璃温室 · `6.0s`（`1280×800`，144f @ 24 fps，`3.45 MiB`）：同 `label` 跟随系统自动切换浅色；丁达尔光束、绣球花瓣、海面碎光与茶雾 | 低透明度浅海动态背景（`0.26`）+ 原生 60fps「追星桌宠」与绣球花瓣 |
 | **玻璃海景花房（昼夜自动）** | 自动深色 | 星夜玻璃温室 · `6.0s`（`1280×800`，144f @ 24 fps，`3.82 MiB`）：同 `label` 跟随系统自动切换深色；银河新月、27 颗呼吸串灯、流星、翠金萤火虫与暖色茶雾 | 低透明度星海动态背景（`0.26`）+ 原生 60fps「追星桌宠」与翠金萤火虫 |
+| **绯樱雷庭千灯鸟居** | 深色 | 全身正中央对称海上鸟居 · `6.0s`（`1280×800`，120f @ 20 fps，`3.80 MiB`）：全身悬浮、雷樱振袖风浪、紫金双雷闪与双向轮廓光、22 盏天灯、10 张金符呼吸光环、`︶ ︶` 眨眼与 `^ ^` 微笑 | 低透明度深靛绯红动态背景（`0.25`）+ 原生 60fps「追星桌宠」与雷樱火屑 |
 
-19 套纯动态主视觉首页与聊天区总览：
+20 套纯动态主视觉首页与聊天区总览：
 
-![19 套纯动态首页总览](docs/preview-home.png)
+![20 套纯动态首页总览](docs/preview-home.png)
 
-![19 套纯动态聊天区总览](docs/preview-chat.png)
+![20 套纯动态聊天区总览](docs/preview-chat.png)
 
 ## 常见问题
 
 - **为什么不用 `npx` 安装？** `npx` 需要先装 Node.js，很多非开发用户没有这个环境；发一句话给 Antigravity 自动安装或跑一行免依赖脚本，零前置门槛。
-- **一键脚本安全吗？** [install.sh](install.sh) 与 [install.ps1](install.ps1) 完全开源，**仅写入** `~/.gemini/config/plugins/antigravity-gemini-chan-universe`（Windows 为 `%USERPROFILE%\.gemini\config\plugins\antigravity-gemini-chan-universe`），且仅复制运行时必需的 62 个文件（跳过源图、脚本与文档），不改系统配置、不收集或上报任何数据；覆盖前会先校验压缩包完整性。详见 [SECURITY.md](SECURITY.md)。
-- **我开启了系统「减少动画」怎么办？** 全部 19 套聊天区「追星桌宠」SVG 都原生遵循 `prefers-reduced-motion: reduce`（自动静止为坐姿首帧，隐藏星轨/星光/粒子）；Animated WebP 首页不受 CSS 媒体查询控制（本版已精简移除全部静态省电变体以保持列表清爽并留出 `13/32` 槽位余量）。
+- **一键脚本安全吗？** [install.sh](install.sh) 与 [install.ps1](install.ps1) 完全开源，**仅写入** `~/.gemini/config/plugins/antigravity-gemini-chan-universe`（Windows 为 `%USERPROFILE%\.gemini\config\plugins\antigravity-gemini-chan-universe`），且仅复制运行时必需的 65 个文件（跳过源图、脚本与文档），不改系统配置、不收集或上报任何数据；覆盖前会先校验压缩包完整性。详见 [SECURITY.md](SECURITY.md)。
+- **我开启了系统「减少动画」怎么办？** 全部 20 套聊天区「追星桌宠」SVG 都原生遵循 `prefers-reduced-motion: reduce`（自动静止为坐姿首帧，隐藏星轨/星光/粒子）；Animated WebP 首页不受 CSS 媒体查询控制（本版保留 `12/32` 槽位余量）。
 - **怎么让「玻璃海景花房」跟随系统自动切换亮/暗？** 本插件在同一个 `label`（`Gemini娘 · 玻璃海景花房`）下成对注册了 `light` 与 `dark` 两套 JSON；只需在 **Themes** 中应用它，并确保 **Settings → Appearance → Color mode** 为 **System**。
 - **怎么更新到最新版本？** 再执行一遍安装命令（会提示「已从 v旧版本 更新到 v新版本」），或再发一次方式一的提示词给 AI。
 - **怎么彻底卸载？** 执行上面的卸载命令（或手动删除插件目录），再在 **Settings → Appearance → Preset** 切回 `Default`。
-- **网络下载慢或打不开 `raw.githubusercontent.com` 怎么办？** 打开 [Releases 页面](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest)下载**纯净运行时 ZIP**（约 `78 MiB` / 62 个文件，不含源图与文档），解压到 `~/.gemini/config/plugins/antigravity-gemini-chan-universe`（Windows 为 `%USERPROFILE%\.gemini\config\plugins\antigravity-gemini-chan-universe`），然后重启 Antigravity。
+- **网络下载慢或打不开 `raw.githubusercontent.com` 怎么办？** 打开 [Releases 页面](https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/latest)下载**纯净运行时 ZIP**（约 `82 MiB` / 65 个文件，不含源图与文档），解压到 `~/.gemini/config/plugins/antigravity-gemini-chan-universe`（Windows 为 `%USERPROFILE%\.gemini\config\plugins\antigravity-gemini-chan-universe`），然后重启 Antigravity。
 
 ## 版权与免责声明
 
@@ -182,9 +183,11 @@ python3 scripts/build_release.py             # 生成确定性纯净运行时 ZI
 ```bash
 python3 scripts/extract_chibi_frames.py      # 从 2×2 Q 版图集抠出透明单帧
 python3 scripts/rebuild_chibi_sheet.py       # 无损重建 4 等分 Q 版 sprite sheet
-python3 scripts/build_column_pets.py         # 由 site/companion/ 合成 19 套原生 60fps「追星桌宠」与环境粒子 SVG
+python3 scripts/build_column_pets.py         # 由 site/companion/ 合成 20 套原生 60fps「追星桌宠」与环境粒子 SVG
 uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
   python3 scripts/build_conservatory_live.py # 由 assets/17-conservatory-*-base.jpg 合成玻璃海景花房昼夜 24fps 动态壁纸
+uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
+  python3 scripts/build_crimson_torii_live.py # 由 assets/18-crimson-torii-base.jpg 合成绯樱雷庭千灯鸟居 20fps 动态壁纸
 uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
   python3 scripts/build_v2_scenes_live.py    # 由 assets/05..08-*-base.jpg 合成 6.0s 20–24fps 2.5D Live2D 动态壁纸
 uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
@@ -211,8 +214,8 @@ uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
 
 | 资源类别 | 数量 | 分辨率 / 帧率 / 时长 | 体积范围 | 说明 |
 | --- | --- | --- | --- | --- |
-| Animated WebP 首页/聊天壁纸 | 19 | 全部统一 `1280×800`、`Loop Count: 0`：`01`/`02` 180f @ 30 fps；`03a` 124f @ 24 fps；`03b` 180f @ 24 fps；`04`/`05`/`07`/`09–13`/`15–17` 144f @ 24 fps；`06`/`08`/`14` 120f @ 20 fps | `3.42–3.92 MiB` | 聊天区低透明度（`0.22–0.30`）复用，中央代码区无遮挡 |
-| 原生「追星桌宠」SVG (`*-column-pet.svg`) | 19 | `xMidYMax meet` 自适应、矢量+`1024×512` `poses.webp`、`10.5s` / 60fps | `430.9–432.6 KiB` | 全部 19 套动态预设共用，含环境粒子并遵循减少动画 |
+| Animated WebP 首页/聊天壁纸 | 20 | 全部统一 `1280×800`、`Loop Count: 0`：`01`/`02` 180f @ 30 fps；`03a` 124f @ 24 fps；`03b` 180f @ 24 fps；`04`/`05`/`07`/`09–13`/`15–17` 144f @ 24 fps；`06`/`08`/`14`/`18` 120f @ 20 fps | `3.42–3.92 MiB` | 聊天区低透明度（`0.22–0.30`）复用，中央代码区无遮挡 |
+| 原生「追星桌宠」SVG (`*-column-pet.svg`) | 20 | `xMidYMax meet` 自适应、矢量+`1024×512` `poses.webp`、`10.5s` / 60fps | `430.9–432.6 KiB` | 全部 20 套动态预设共用，含环境粒子并遵循减少动画 |
 
 全部壁纸 SVG 均包含 `@media (prefers-reduced-motion: reduce)` 降级保护，所有预设的中央代码阅读区均保持干净高对比度。
 
@@ -246,23 +249,25 @@ uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
 
 ```text
 antigravity-gemini-chan-universe/
-  plugin.json                 # Antigravity 插件清单 (v0.11.0)
-  themes/                     # 19 套纯动态预设 JSON（含 1 对昼夜自动切换，余 13/32 槽位）
+  plugin.json                 # Antigravity 插件清单 (v0.12.0)
+  themes/                     # 20 套纯动态预设 JSON（含 1 对昼夜自动切换，余 12/32 槽位）
   assets/
     logo.svg                  # 插件图标
-    *-column-pet.svg          # 19 个聊天区原生 60fps「追星桌宠」SVG（含 logo.svg 共 20 个 SVG）
-    *-home.webp               # 19 张闭环 Animated WebP 首页/聊天壁纸
+    *-column-pet.svg          # 20 个聊天区原生 60fps「追星桌宠」SVG（含 logo.svg 共 21 个 SVG）
+    *-home.webp               # 20 张闭环 Animated WebP 首页/聊天壁纸
     *.png                     # 3 张透明源立绘与 Q 版图集（仅源码保留，不随安装复制）
-    03a..17-*-base.jpg        # 16 张场景 16:10 基础底图（仅源码保留）
+    03a..18-*-base.jpg        # 17 张场景 16:10 基础底图（仅源码保留）
     chibi-frames/             # 12 张透明 Q 版动作单帧 PNG + pet.webp / pet-still.webp
     night-keyframes/          # 5 张星穹观测站对齐关键帧 WebP
     v2-keyframes/             # 8 张 05–08 场景对齐关键帧 WebP
     v3-keyframes/             # 12 张 09–12 卧室系列对齐关键帧 WebP
     v4-keyframes/             # 12 张 13–16 浴室系列对齐关键帧 WebP
     v5-keyframes/             # 6 张 17 玻璃海景花房昼夜对齐关键帧 WebP
+    v6-keyframes/             # 2 张 18 绯樱雷庭千灯鸟居对齐关键帧 WebP
   scripts/
-    build_column_pets.py      # 19 套原生 60fps「追星桌宠」与环境粒子 SVG 生成脚本
+    build_column_pets.py      # 20 套原生 60fps「追星桌宠」与环境粒子 SVG 生成脚本
     build_conservatory_live.py # 17 玻璃海景花房昼夜 24fps 动态壁纸合成脚本
+    build_crimson_torii_live.py # 18 绯樱雷庭千灯鸟居 20fps 动态壁纸合成脚本
     build_v2_scenes_live.py   # 05–08 场景 2.5D Live2D 动态壁纸合成脚本
     build_bedroom_scenes_live.py  # 09–12 卧室系列动态壁纸合成脚本
     build_bathroom_scenes_live.py # 13–16 浴室系列动态壁纸合成脚本
@@ -274,25 +279,25 @@ antigravity-gemini-chan-universe/
     rebuild_chibi_sheet.py    # 4 等分 Q 版 sprite sheet 无损重建脚本
     video_to_webp.py          # 通用 MP4 -> <=4 MiB 循环 WebP 转换器
     validate_plugin.py        # Schema、零孤儿资源、SVG、WebP、自动配对与 WCAG AA 校验器
-    build_release.py          # 确定性纯净运行时 ZIP 打包器（62 个文件）
+    build_release.py          # 确定性纯净运行时 ZIP 打包器（65 个文件）
     init_template.py          # Use this template 一键脚手架重命名 CLI
   site/
-    index.html                # GitHub Pages 在线 19 预设试穿页
+    index.html                # GitHub Pages 在线 20 预设试穿页
   marketplace/
     marketplace.json          # 面向 Marketplace 的目录元数据（含 SHA-256 锁定）
   docs/
     GUIDE.md                  # 英文完整制作指南
     GUIDE.zh-CN.md            # 中文完整制作指南
-    preview-home.png          # 19 套纯动态首页总览（4×5）
-    preview-chat.png          # 19 套纯动态聊天区总览（4×5）
-    preview-webp-frames.png   # 19 张 Animated WebP 关键帧抽查（19×4）
+    preview-home.png          # 20 套纯动态首页总览（4×5 满格）
+    preview-chat.png          # 20 套纯动态聊天区总览（4×5 满格）
+    preview-webp-frames.png   # 20 张 Animated WebP 关键帧抽查（20×4）
     social-preview.png        # 1280×640 GitHub / OpenGraph 社交预览图
   .github/
     dependabot.yml            # GitHub Actions 依赖周更
     workflows/ci.yml          # Linux、macOS (macos-15-intel)、Windows (pwsh + 5.1) CI
     workflows/release.yml     # 标签触发的 GitHub Release 自动发布
     workflows/pages.yml       # GitHub Pages 自动部署（含 social-preview.png）
-    ISSUE_TEMPLATE/           # 覆盖全部 19 预设的 Bug 与新主题建议表单
+    ISSUE_TEMPLATE/           # 覆盖全部 20 预设的 Bug 与新主题建议表单
     PULL_REQUEST_TEMPLATE.md  # PR 检查清单
   install.sh                  # macOS / Linux 一键安装/升级/卸载脚本
   install.ps1                 # Windows PowerShell 纯 ASCII 安装/升级/卸载脚本

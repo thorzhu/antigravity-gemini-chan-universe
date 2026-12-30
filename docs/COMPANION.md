@@ -2,7 +2,7 @@
 
 **只在试穿网站运行。** 在「追星桌宠」中输入几个字，发送示例问题，再试试立即完成、停止、连续提问、瞬时回复和异常重试。问题只显示在本页，示例回答来自本地。切回首页或聊天区就会释放桌宠。系统减少动画模式保留状态反馈，不跑圈。
 
-**Playground only.** The existing theme wallpaper is a passive image, not a chat event source. This opt-in view demonstrates a composer with a local sample stream. It does not install a hook, read a transcript, contact a model or modify the native plugin. All 19 dynamic presets remain available in the picker and the expandable grid.
+**Playground only.** The existing theme wallpaper is a passive image, not a chat event source. This opt-in view demonstrates a composer with a local sample stream. It does not install a hook, read a transcript, contact a model or modify the native plugin. All 20 dynamic presets remain available in the picker and the expandable grid.
 
 ![Theme playground and Star chase preview](preview-companion.png)
 

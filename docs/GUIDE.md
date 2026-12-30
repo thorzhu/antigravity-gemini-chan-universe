@@ -35,7 +35,7 @@ Use SVG when you need razor-sharp geometry, small file sizes (`2 KiB` to `180 Ki
 | Crisp 3D vector lines and rails | Native | Rasterized |
 | `prefers-reduced-motion` control | Native CSS media query | Not controlled by CSS inside WebP |
 
-This repository uses unified **`1280×800` (16:10), `20–30 fps`** Animated WebPs across all 19 pure dynamic presets (`13 / 32` plugin slots free; legacy `-static` presets were removed in `v0.11.0`): `01` and `02` run `6.0s @ 30 fps` Kling 4.5 Preview + RIFE 4.6 loops on `home`; `03a` runs a forward-only seamless `5.17s @ 24 fps` DIS loop; `04` runs a `6.0s @ 24 fps` cosmic-stage loop (`1280×800`); `03b` and `05–16` run `20–24 fps` razor-sharp, rim-lit continuous bidirectional DIS optical-flow animations; and `17` (Coastal Glass Conservatory) pairs a sunlit Light WebP with a starry Dark WebP under one shared `label` for automatic OS Light/Dark switching. In Chat, all 19 presets (`01`–`17`) reuse those full-bleed WebPs at low opacity (`0.22–0.30`) while mounting a **native 60fps vector + `1024×512` `poses.webp` Star Chase companion** (`10.5s` loop sampled from `site/companion/motion.js`, falling back to resting pose `0` under `prefers-reduced-motion`) with seasonal snow/petals/hydrangea/fireflies/bokeh/holo particles in `chatColumn` (`*-column-pet.svg`, `430.9–432.6 KiB`).
+This repository uses unified **`1280×800` (16:10), `20–30 fps`** Animated WebPs across all 20 pure dynamic presets (`12 / 32` plugin slots free; legacy `-static` presets were removed in `v0.11.0`): `01` and `02` run `6.0s @ 30 fps` Kling 4.5 Preview + RIFE 4.6 loops on `home`; `03a` runs a forward-only seamless `5.17s @ 24 fps` DIS loop; `04` runs a `6.0s @ 24 fps` cosmic-stage loop (`1280×800`); `03b` and `05–16` run `20–24 fps` razor-sharp, rim-lit continuous bidirectional DIS optical-flow animations; `17` (Coastal Glass Conservatory) pairs a sunlit Light WebP with a starry Dark WebP under one shared `label` for automatic OS Light/Dark switching; and `18` (Crimson Torii Storm) delivers a full-body dead-center finale at `120f @ 20 fps`. In Chat, all 20 presets (`01`–`18`) reuse those full-bleed WebPs at low opacity (`0.22–0.30`) while mounting a **native 60fps vector + `1024×512` `poses.webp` Star Chase companion** (`10.5s` loop sampled from `site/companion/motion.js`, falling back to resting pose `0` under `prefers-reduced-motion`) with seasonal snow/petals/hydrangea/fireflies/crimson-storm/bokeh/holo particles in `chatColumn` (`*-column-pet.svg`, `430.9–432.6 KiB`).
 
 ## How to build pure SVG effects safely
 
@@ -85,7 +85,7 @@ Use a root `<svg>` with no `viewBox`, and place two narrow nested `<svg>` strips
 
 At `900x500` (wide), each rail scales to `24px` wide on the extreme outer edges. At `450x800` (narrow portrait), each rail scales to `38.4px` wide. Neither case touches the text inside the `48px` outer margin.
 
-All 19 dynamic presets use the **native 60fps Star Chase companion layout** (`scripts/build_column_pets.py`): a root `<svg>` with no `viewBox` wraps `<svg x="4%" y="0" width="92%" height="100%" viewBox="0 0 780 260" preserveAspectRatio="xMidYMax meet">` so the character, orbit ring, shadow, articulated IK legs, and 4-point star sit flush above the single-line composer top border, paired with an ambient snow/petal/hydrangea/firefly/bokeh layer (dimmed over the center code column) and resting pose `0` fallback governed by `prefers-reduced-motion`.
+All 20 dynamic presets use the **native 60fps Star Chase companion layout** (`scripts/build_column_pets.py`): a root `<svg>` with no `viewBox` wraps `<svg x="4%" y="0" width="92%" height="100%" viewBox="0 0 780 260" preserveAspectRatio="xMidYMax meet">` so the character, orbit ring, shadow, articulated IK legs, and 4-point star sit flush above the single-line composer top border, paired with an ambient snow/petal/hydrangea/firefly/bokeh layer (dimmed over the center code column) and resting pose `0` fallback governed by `prefers-reduced-motion`.
 
 ## How to convert a video clip into an Animated WebP wallpaper
 
@@ -146,13 +146,13 @@ python3 scripts/build_video_wallpapers.py \
   --out-dir assets
 ```
 
-3. **Rebuild all 19 composer-top Star Chase companion SVGs** (requires `node`):
+3. **Rebuild all 20 composer-top Star Chase companion SVGs** (requires `node`):
 
 ```bash
 python3 scripts/build_column_pets.py
 ```
 
-4. **Rebuild `03a` forward-only terrace WebP, `03b` multi-pose WebP, `04` ghost-free cosmic-stage WebP, and `05–17` 2.5D Live2D WebPs** (via `uv` with `pillow`, `numpy`, `scipy`, `opencv-python-headless`):
+4. **Rebuild `03a` forward-only terrace WebP, `03b` multi-pose WebP, `04` ghost-free cosmic-stage WebP, and `05–18` 2.5D Live2D WebPs** (via `uv` with `pillow`, `numpy`, `scipy`, `opencv-python-headless`):
 
 ```bash
 uv run --with pillow --with numpy --with opencv-python-headless \
@@ -169,6 +169,8 @@ uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
   python3 scripts/build_bathroom_scenes_live.py
 uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
   python3 scripts/build_conservatory_live.py
+uv run --with pillow --with numpy --with scipy --with opencv-python-headless \
+  python3 scripts/build_crimson_torii_live.py
 ```
 
 5. **Build the deterministic runtime-only release ZIP** (excludes source PNGs, `docs/`, and `scripts/`):

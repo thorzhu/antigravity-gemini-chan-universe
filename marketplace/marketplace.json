@@ -5,9 +5,9 @@
     {
       "name": "antigravity-gemini-chan-universe",
       "displayName": "Gemini娘 · 全套星穹宇宙 (Gemini-Chan Universe)",
-      "version": "0.11.0",
-      "description": "Gemini娘全套星穹宇宙电影级纯动态主题插件（19 套纯动态预设 · 含跟随系统亮/暗自动切换的「玻璃海景花房」昼夜配对版，保留 13/32 槽位余量）：内置统一 1280×800、20–30 fps 电影级 Animated WebP 动态首页，全部 19 套预设聊天区搭载原生 60fps 矢量+1024×512 高清图集「追星桌宠」（10.5s 跑圈追星闭环，支持系统减少动画自动切静态坐姿首帧），全量通过 WCAG AA 高对比度护眼校验。",
-      "logo": "https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/v0.11.0/assets/logo.svg",
+      "version": "0.12.0",
+      "description": "Gemini娘全套星穹宇宙电影级纯动态主题插件（20 套纯动态预设 · 含跟随系统亮/暗自动切换的「玻璃海景花房」昼夜配对与全身正中央旗舰「绯樱雷庭千灯鸟居」，保留 12/32 槽位余量）：内置统一 1280×800、20–30 fps 电影级 Animated WebP 动态首页，全部 20 套预设聊天区搭载原生 60fps 矢量+1024×512 高清图集「追星桌宠」（10.5s 跑圈追星闭环，支持系统减少动画自动切静态坐姿首帧），全量通过 WCAG AA 高对比度护眼校验。",
+      "logo": "https://raw.githubusercontent.com/thorzhu/antigravity-gemini-chan-universe/v0.12.0/assets/logo.svg",
       "author": {
         "name": "thorzhu",
         "url": "https://github.com/thorzhu"
@@ -19,13 +19,13 @@
       },
       "suggestedPrompts": [
         "如何开启系统自动亮/暗切换，让「Gemini娘 · 玻璃海景花房」随昼夜自动变色？",
-        "调整聊天区 60fps「追星桌宠」（10.5s 跑圈追星闭环）与绣球花瓣/萤火虫/飘雪/樱花微粒效果",
-        "查看当前插件提供的全部 19 套纯动态 Gemini 娘主题预设"
+        "微调全身正中央「绯樱雷庭千灯鸟居」配色或聊天区 60fps「追星桌宠」粒子效果",
+        "查看当前插件提供的全部 20 套纯动态 Gemini 娘主题预设"
       ],
       "source": {
         "type": "archive",
-        "url": "https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/download/v0.11.0/antigravity-gemini-chan-universe-v0.11.0.zip",
-        "sha256": "021e1493aa68dfd9404d8defb8ddc852952bc26d01d32f8498aa2066c53fbc53"
+        "url": "https://github.com/thorzhu/antigravity-gemini-chan-universe/releases/download/v0.12.0/antigravity-gemini-chan-universe-v0.12.0.zip",
+        "sha256": "35c9138cba7600740c9f2d9c1d56a890a806b1ad528e7b6da96b3580ccf55144"
       }
     }
   ]

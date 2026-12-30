@@ -47,6 +47,7 @@ body:
         - 16-gemini-steamy-mirror-dark（蒸汽雾镜浴后画心）
         - 17-gemini-conservatory-day（玻璃海景花房 · 晴海 Light）
         - 17-gemini-conservatory-night（玻璃海景花房 · 星夜 Dark）
+        - 18-gemini-crimson-torii-dark（绯樱雷庭千灯鸟居）
     validations:
       required: true
   - type: dropdown

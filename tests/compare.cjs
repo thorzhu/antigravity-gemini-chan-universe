@@ -18,7 +18,7 @@ async function measure(browser, directory) {
   await page.addInitScript(() => {
     window.timing = {};
     const observer = new MutationObserver(() => {
-      if (document.querySelectorAll(".preset-btn").length === 19) {
+      if (document.querySelectorAll(".preset-btn").length === 20) {
         timing.controlsMs = performance.now();
         observer.disconnect();
       }

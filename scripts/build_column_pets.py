@@ -205,6 +205,21 @@ THEME_CONFIGS = [
         "halo_op": "0.48",
         "halo_fade_col": "#438eff",
     },
+    {
+        "id": "18-crimson-torii",
+        "out_svg": "18-crimson-torii-column-pet.svg",
+        "light": False,
+        "particle_kind": "crimson_storm",
+        "particle_colors": ["#FF5C8A", "#FFD166", "#D6A8FF", "#FF8FB1"],
+        "particle_opacity": 0.52,
+        "orbit_col": "#FF9EB5",
+        "orbit_op": "0.30",
+        "shadow_col": "#120618",
+        "shadow_op": "0.42",
+        "halo_col": "#FFBA66",
+        "halo_op": "0.48",
+        "halo_fade_col": "#a855f7",
+    },
 ]
 
 PARTICLE_SPECS = [
@@ -826,6 +841,15 @@ def render_particles(cfg: dict) -> str:
                 )
             y0 = 420 + (idx * 37) % 480
             cls = "amb-f"
+        elif kind == "crimson_storm":
+            rot = (idx * 41) % 180
+            if idx % 3 == 0:
+                shape = f'<ellipse rx="{5.4 * sc:.1f}" ry="{2.8 * sc:.1f}" transform="rotate({rot})" fill="{col}"/>'
+            elif idx % 3 == 1:
+                shape = f'<circle r="{2.9 * sc:.1f}" fill="{col}" fill-opacity="0.78"/>'
+            else:
+                s = 5.4 * sc
+                shape = f'<path d="M0 -{s:.1f}Q0 0 {s:.1f} 0Q0 0 0 {s:.1f}Q0 0 -{s:.1f} 0Q0 0 0 -{s:.1f}Z" fill="{col}"/>'
         elif kind == "pixel":
             sz = f"{5.0 * sc:.1f}"
             half = f"{-2.5 * sc:.1f}"

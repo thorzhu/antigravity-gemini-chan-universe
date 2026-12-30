@@ -13,7 +13,7 @@
    > 注：不同版本的 `cwebp` 编码器可能产生细微的 base64 字节差异；若重新运行后仅 base64 载荷变动且视觉一致，请保留原有已提交 SVG，仅提交你确实修改的文件。
 2. **仅修改单个预设**：也可以直接编辑 `themes/<id>.json`。
 3. **基于视频或关键帧生成动态壁纸**：使用 `scripts/video_to_webp.py` 将自定义 MP4 裁剪并转换为 `<= 4 MiB` 的无缝循环 Animated WebP（详见 [中文制作指南](docs/GUIDE.zh-CN.md) 或 [English Guide](docs/GUIDE.md)）；复现 `03a`/`03b`/`04` 经典动态壁纸使用 `scripts/build_video_wallpapers.py --day-night-video <path> --overclock-video <path>`（原始视频未随仓库分发），复现 `05`–`16` 场景动态壁纸使用 `scripts/build_v2_scenes_live.py`、`scripts/build_bedroom_scenes_live.py` 与 `scripts/build_bathroom_scenes_live.py`。
-   > 提示：Antigravity 单插件上限为 `32` 套预设（当前 `19` 套纯动态，尚余 `13` 个槽位；同一 `label` 可成对注册 `light`/`dark` 跟随系统自动切换）。
+   > 提示：Antigravity 单插件上限为 `32` 套预设（当前 `20` 套纯动态，尚余 `12` 个槽位；同一 `label` 可成对注册 `light`/`dark` 跟随系统自动切换）。
 4. **重建 Q 版 sprite sheet**：`python3 scripts/rebuild_chibi_sheet.py`（从 `assets/chibi-frames/*.png` 无损拼接并校验 3 条接缝 `max_alpha == 0`）。
 5. **用本仓库模板开新角色主题**：点击 **Use this template** 后，运行脚手架批量替换插件 ID、作者与仓库地址：
    ```bash

@@ -45,8 +45,8 @@ async function check(browser, width, quiet) {
   });
   await page.goto("https://preview.invalid/");
   await page.waitForSelector("#home-wp[src]");
-  assert.equal(await page.locator("#theme-choice option").count(), 19);
-  assert.equal(await page.locator(".preset-btn").count(), 19);
+  assert.equal(await page.locator("#theme-choice option").count(), 20);
+  assert.equal(await page.locator(".preset-btn").count(), 20);
   assert(!assets.some(a => a.name.endsWith(".json") || a.name.includes("column") || a.name.includes("poses")));
   await click("show-grid");
   await page.locator(".preset-btn").first().click();
@@ -187,7 +187,7 @@ async function check(browser, width, quiet) {
     assert(!assets.some(a => a.name.endsWith("-home.webp") || a.name.endsWith("-column-pet.svg")));
   }
   assert.deepEqual(errors, []);
-  console.log(width, "px | 19 selections, IME, replace, ESC, instant, error, retry, finish, quiet, return: PASS");
+  console.log(width, "px | 20 selections, IME, replace, ESC, instant, error, retry, finish, quiet, return: PASS");
   await page.close();
 }
 
